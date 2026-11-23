@@ -123,8 +123,8 @@
 	margin-top: 1em;
 }
 
-.comms-row .text-link {
-	align-self: flex-end;
+.comms-services .modular-accordion {
+	margin-top: var(--space-16);
 }
 
 .comms-remote {

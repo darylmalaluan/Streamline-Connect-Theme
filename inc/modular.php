@@ -92,18 +92,31 @@ Streamline brings these requirements into the project from the start. We manufac
 	foreach ( slc_modular_jump_defaults() as $index => $jump ) {
 		$add( 'text', 'modular_jump_' . ( $index + 1 ), 'Jump link ' . ( $index + 1 ), $jump['label'] );
 	}
-	$add( 'text', 'modular_hero_button', 'Hero button', 'Discuss your Data Room project' );
+	$add( 'text', 'modular_hero_button', 'Hero button', 'Discuss your modular project' );
 
-	$add( 'tab', '', 'Modular rows' );
+	$add( 'tab', '', 'Modular panels' );
 	foreach ( slc_modular_row_defaults() as $index => $row ) {
 		$n = $index + 1;
-		$add( 'image', "modular_row_{$n}_image", $row['title'] . ' photograph' );
-		$add( 'text', "modular_row_{$n}_alt", $row['title'] . ' photograph description', $row['alt'] );
-		$add( 'wysiwyg', "modular_row_{$n}_title", $row['title'] . ' title', $row['title'], 'inline' );
-		$add( 'wysiwyg', "modular_row_{$n}_text", $row['title'] . ' text', $row['text'] );
-		$add( 'text', "modular_row_{$n}_link", $row['title'] . ' link label', $row['link'] );
-		$add( 'text', "modular_row_{$n}_url", $row['title'] . ' link', $row['url'], 'basic', 'Path or full URL. Use a hash for a place on this page.' );
+		$add( 'image', "modular_panel_{$n}_image", $row['title'] . ' photograph' );
+		$add( 'text', "modular_panel_{$n}_alt", $row['title'] . ' photograph description', $row['alt'] );
+		$add( 'text', "modular_panel_{$n}_title", $row['title'] . ' title', $row['title'] );
+		$add( 'wysiwyg', "modular_panel_{$n}_text", $row['title'] . ' text', $row['text'] );
+		foreach ( $row['links'] as $link_index => $link ) {
+			$link_number = $link_index + 1;
+			$add( 'text', "modular_panel_{$n}_link_{$link_number}", $row['title'] . ' link ' . $link_number, $link['label'] );
+			$add( 'text', "modular_panel_{$n}_url_{$link_number}", $row['title'] . ' link ' . $link_number . ' URL', $link['url'], 'basic', 'Path or full URL.' );
+		}
 	}
+
+	$add( 'tab', '', 'Modular Embleton' );
+	$add( 'image', 'modular_embleton_image', 'Photograph' );
+	$add( 'text', 'modular_embleton_alt', 'Photograph description', 'A welder working inside a modular room at Embleton.' );
+	$add( 'wysiwyg', 'modular_embleton_heading', 'Heading', 'Manufactured<br>at Embleton', 'inline' );
+	$add( 'wysiwyg', 'modular_embleton_text', 'Text', 'Before fabrication, our factory and site teams work through the module\'s layout, equipment requirements and connections at its destination. On combined projects, civil construction can progress while manufacturing continues at Embleton, with foundations and service connections prepared for the facility being produced.
+
+Factory inspections and testing provide an opportunity to investigate issues before dispatch. For Data Rooms, this includes Factory Acceptance Testing against the agreed requirements. Our teams coordinate transport and installation around site readiness, with final connections and commissioning completed at the destination.' );
+	$add( 'text', 'modular_embleton_link', 'Link label', 'See how we manufacture and deliver' );
+	$add( 'text', 'modular_embleton_url', 'Link', '#how_we_deliver', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular projects' );
 	$add( 'wysiwyg', 'modular_projects_heading', 'Heading', 'Modular projects', 'inline' );
@@ -136,16 +149,8 @@ Streamline brings these requirements into the project from the start. We manufac
 function slc_modular_jump_defaults() {
 	return array(
 		array(
-			'label' => __( 'Factory manufacturing', 'streamlineconnect' ),
-			'url'   => '#factory_manufacturing',
-		),
-		array(
-			'label' => __( 'Site delivery', 'streamlineconnect' ),
-			'url'   => '#site_delivery',
-		),
-		array(
-			'label' => __( 'Explore our Data Rooms', 'streamlineconnect' ),
-			'url'   => '#explore_our_data_rooms',
+			'label' => __( 'Modular facilities', 'streamlineconnect' ),
+			'url'   => '#modular_facilities',
 		),
 		array(
 			'label' => __( 'Modular projects', 'streamlineconnect' ),
@@ -178,62 +183,124 @@ function slc_modular_jumps() {
 }
 
 /**
- * The three service rows.
+ * The five vertical panels. The first is open.
  *
- * @return array<int, array<string, string>>
+ * @return array<int, array<string, mixed>>
  */
 function slc_modular_row_defaults() {
 	return array(
 		array(
-			'title'  => __( 'More completed before dispatch', 'streamlineconnect' ),
-			'anchor' => 'factory_manufacturing',
-			'text'   => __( 'Our container-based Communication Equipment Rooms and Modular Data Centres are fabricated and fitted out at Embleton, with electrical systems and specified equipment installed before delivery.
-
-Factory inspections and Factory Acceptance Testing allow the specified systems to be checked while the room is still at the manufacturing facility. Any problems identified can be investigated by the people responsible for its assembly, before the equipment makes the journey to site. For remote projects, completing this work at Embleton reduces the specialist installation and assembly tasks remaining at the destination.', 'streamlineconnect' ),
-			'link'   => __( 'Discuss your Data Room requirements', 'streamlineconnect' ),
-			'url'    => '/contact/',
-			'file'   => 'images/data-rooms/built.png',
-			'alt'    => __( 'A welder working inside a modular room.', 'streamlineconnect' ),
+			'title'  => __( 'Zero Emission Rooms', 'streamlineconnect' ),
+			'anchor' => 'zero_emission_rooms',
+			'text'   => __( 'Our Zero Emission Rooms (ZERs) provide offices, crib rooms, meeting spaces, first aid rooms and other facilities for remote and operational sites. Integrated solar generation, battery storage and intelligent power management can reduce or remove the need for permanent mains connections and diesel generators. The rooms can be configured around the space, amenities and power requirements of site teams. Our dedicated Zero Emission Rooms website provides more information about the available configurations and options.', 'streamlineconnect' ),
+			'file'   => 'images/modular/panel-1.jpg',
+			'alt'    => __( 'A white Zero Emission Room with rooftop solar panels.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Explore Zero Emission Rooms', 'streamlineconnect' ),
+					'url'   => '/products/facilities/#explore_our_facilities',
+				),
+			),
 		),
 		array(
-			'title'  => __( 'One team for the room and the site', 'streamlineconnect' ),
-			'anchor' => 'site_delivery',
-			'text'   => __( 'Clients can engage Streamline for the manufactured room or for a combined package of room and site works. On combined projects, our civil crews undertake ground preparation, foundations, trenching and conduit installation, while our electrical and communications teams provide the associated power and network connections.
+			'title'  => __( 'Communication Equipment Rooms', 'streamlineconnect' ),
+			'anchor' => 'communication_equipment_rooms',
+			'text'   => __( 'Communication Equipment Rooms (CERs) house the fibre, radios, switches, routers and communications racks that keep networks operating across mines, railways, telecommunications networks and remote sites. Each room is configured with the power, backup, cooling and protective systems its equipment requires.
 
-Requirements such as foundation positions, cable routes and connection points can be resolved directly between the teams responsible for the work. Site construction can also progress while the room is being manufactured, with delivery and installation scheduled around the readiness of the destination.', 'streamlineconnect' ),
-			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
-			'url'    => '#how_we_deliver',
-			'file'   => 'images/modular/site.png',
-			'alt'    => __( 'Construction plant on a site at dusk.', 'streamlineconnect' ),
+Streamline\'s communications experience informs how we plan cable entries, equipment positions and servicing access. On combined projects, our civil and technical crews can also deliver foundations, conduits and network connections, coordinating the room with the infrastructure around it.', 'streamlineconnect' ),
+			'file'   => 'images/modular/panel-2.png',
+			'alt'    => __( 'Communication equipment racks inside a modular room.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Explore Communication Equipment Rooms', 'streamlineconnect' ),
+					'url'   => '/products/data-rooms/#communication_equipment_rooms',
+				),
+				array(
+					'label' => __( 'Discuss your Communication Equipment Room requirements', 'streamlineconnect' ),
+					'url'   => '/contact/?capability=data-rooms',
+				),
+			),
 		),
 		array(
-			'title'  => __( 'Explore our Data Rooms', 'streamlineconnect' ),
-			'anchor' => 'explore_our_data_rooms',
-			'text'   => __( 'Communication Equipment Rooms support telecommunications and network equipment, while Modular Data Centres accommodate IT infrastructure. Both are configured around the equipment they house, with power, cooling, protection and servicing access planned for the application.', 'streamlineconnect' ),
-			'link'   => __( 'Explore Data Rooms', 'streamlineconnect' ),
-			'url'    => '/products/data-rooms/',
-			'file'   => 'images/data-rooms/cer.png',
-			'alt'    => __( 'A green communication equipment room on a prepared pad.', 'streamlineconnect' ),
+			'title'  => __( 'Modular Data Centres', 'streamlineconnect' ),
+			'anchor' => 'modular_data_centres',
+			'text'   => __( 'Modular Data Centres provide a controlled environment for servers and critical computing equipment, manufactured and fitted out before delivery. The intended IT load shapes the rack layout, power distribution, UPS and battery backup, and cooling requirements. Fire protection, security, monitoring and network connectivity are specified for the facility\'s operating requirements.
+
+At Embleton, clients can inspect their room and witness Factory Acceptance Testing before dispatch. The people who assembled it can investigate and resolve issues identified during testing, with final connections and commissioning completed after installation.', 'streamlineconnect' ),
+			'file'   => 'images/modular/panel-3.jpg',
+			'alt'    => __( 'A modular data centre on a prepared site.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Explore Modular Data Centres', 'streamlineconnect' ),
+					'url'   => '/products/data-rooms/#modular_data_centres',
+				),
+				array(
+					'label' => __( 'Discuss your Modular Data Centre project', 'streamlineconnect' ),
+					'url'   => '/contact/?capability=modular-infrastructure',
+				),
+			),
+		),
+		array(
+			'title'  => __( 'Custom Modular Buildings', 'streamlineconnect' ),
+			'anchor' => 'custom_modular_buildings',
+			'text'   => __( 'Some projects require a different layout, size or configuration from a standard 10-, 20- or 40-foot module. Streamline designs Custom Modular Buildings around the equipment, people and operating conditions they need to accommodate.
+
+These can include grid-connected offices and amenities, control rooms, cable landing stations, workshops and specialist Defence facilities. Larger projects may require multiple connected modules. We work through the space, services, access and transport requirements before manufacture, so the finished building is configured for its intended use and destination.', 'streamlineconnect' ),
+			'file'   => 'images/modular/panel-4.jpg',
+			'alt'    => __( 'A custom modular building on a remote site.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Discuss your custom modular building', 'streamlineconnect' ),
+					'url'   => '/contact/?capability=modular-infrastructure',
+				),
+			),
+		),
+		array(
+			'title'  => __( 'Switchrooms & Electrical Rooms', 'streamlineconnect' ),
+			'anchor' => 'switchrooms_and_electrical_rooms',
+			'text'   => __( 'Switchrooms and Electrical Rooms house the equipment used to receive, control and distribute electrical power across a site. Streamline designs these facilities around switchboards, motor control centres (MCCs), protection and control systems and associated electrical equipment.
+
+Cooling, fire protection, controls and cable management are specified according to the equipment\'s requirements, with space for inspection and servicing considered during design. On combined projects, our electrical and civil crews can also undertake the supporting infrastructure and coordinate the room\'s installation and site connections.', 'streamlineconnect' ),
+			'file'   => 'images/modular/panel-5.jpg',
+			'alt'    => __( 'A switchroom beside solar panels on a remote site.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Discuss your switchroom requirements', 'streamlineconnect' ),
+					'url'   => '/contact/?capability=power-and-energy',
+				),
+			),
 		),
 	);
 }
 
 /**
- * Service rows with saved copy.
+ * Panels with saved copy. Empty link labels are omitted.
  *
- * @return array<int, array<string, string>>
+ * @return array<int, array<string, mixed>>
  */
 function slc_modular_rows() {
 	$rows = slc_modular_row_defaults();
 	foreach ( $rows as $index => &$row ) {
 		$n            = $index + 1;
-		$row['image'] = "modular_row_{$n}_image";
-		$row['alt']   = slc_plain( "modular_row_{$n}_alt", $row['alt'] );
-		$row['title'] = slc_inline( "modular_row_{$n}_title", $row['title'] );
-		$row['text']  = slc_rich( "modular_row_{$n}_text", $row['text'] );
-		$row['link']  = slc_plain( "modular_row_{$n}_link", $row['link'] );
-		$fallback     = 0 === strpos( $row['url'], '#' ) ? $row['url'] : slc_url( $row['url'] );
-		$row['url']   = slc_href( "modular_row_{$n}_url", $fallback );
+		$row['number'] = str_pad( (string) $n, 2, '0', STR_PAD_LEFT );
+		$row['image']  = "modular_panel_{$n}_image";
+		$row['alt']    = slc_plain( "modular_panel_{$n}_alt", $row['alt'] );
+		$row['title']  = slc_plain( "modular_panel_{$n}_title", $row['title'] );
+		$row['text']   = slc_rich( "modular_panel_{$n}_text", $row['text'] );
+		$links         = array();
+		foreach ( $row['links'] as $link_index => $link ) {
+			$link_number = $link_index + 1;
+			$label       = slc_plain( "modular_panel_{$n}_link_{$link_number}", $link['label'] );
+			if ( '' === $label ) {
+				continue;
+			}
+			$fallback = 0 === strpos( $link['url'], '#' ) ? $link['url'] : slc_url( $link['url'] );
+			$links[]  = array(
+				'label' => $label,
+				'url'   => slc_href( "modular_panel_{$n}_url_{$link_number}", $fallback ),
+			);
+		}
+		$row['links'] = $links;
 	}
 	unset( $row );
 
@@ -244,7 +311,7 @@ function slc_modular_rows() {
  * Put the Figma photographs into the Modular Infrastructure image fields when those fields are empty.
  */
 function slc_seed_modular_images() {
-	if ( '1' === get_option( 'slc_modular_images_seeded' ) || ! function_exists( 'update_field' ) ) {
+	if ( '1' === get_option( 'slc_modular_embleton_seeded' ) || ! function_exists( 'update_field' ) ) {
 		return;
 	}
 
@@ -255,9 +322,12 @@ function slc_seed_modular_images() {
 
 	$assets = array(
 		'modular_hero_image'    => array( 'images/facilities/hero.jpg', 'Modular Infrastructure hero, modular rooms' ),
-		'modular_row_1_image'   => array( 'images/data-rooms/built.png', 'Modular Infrastructure, fabrication bay' ),
-		'modular_row_2_image'   => array( 'images/modular/site.png', 'Modular Infrastructure, site at dusk' ),
-		'modular_row_3_image'   => array( 'images/data-rooms/cer.png', 'Modular Infrastructure, equipment room' ),
+		'modular_panel_1_image' => array( 'images/modular/panel-1.jpg', 'Modular Infrastructure, Zero Emission Room' ),
+		'modular_panel_2_image' => array( 'images/modular/panel-2.png', 'Modular Infrastructure, communication equipment' ),
+		'modular_panel_3_image' => array( 'images/modular/panel-3.jpg', 'Modular Infrastructure, modular data centre' ),
+		'modular_panel_4_image' => array( 'images/modular/panel-4.jpg', 'Modular Infrastructure, custom modular building' ),
+		'modular_panel_5_image' => array( 'images/modular/panel-5.jpg', 'Modular Infrastructure, switchroom and solar' ),
+		'modular_embleton_image' => array( 'images/modular/embleton.png', 'Modular Infrastructure, welder at Embleton' ),
 		'modular_project_image' => array( 'images/facilities/project.jpg', 'Modular Infrastructure, Pilbara project' ),
 	);
 
@@ -275,6 +345,6 @@ function slc_seed_modular_images() {
 	}
 
 	if ( $ready ) {
-		update_option( 'slc_modular_images_seeded', '1', false );
+		update_option( 'slc_modular_embleton_seeded', '1', false );
 	}
 }

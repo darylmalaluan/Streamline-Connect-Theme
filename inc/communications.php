@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'slc_prepare_communications_page', 25 );
 add_action( 'acf/init', 'slc_seed_communications_images', 40 );
+add_action( 'acf/init', 'slc_seed_communications_panels', 41 );
 
 /**
  * The Communications page, under Capabilities.
@@ -130,20 +131,8 @@ When requirements change, clients can speak directly with experienced people who
 function slc_communications_jump_defaults() {
 	return array(
 		array(
-			'label' => __( 'Fibre networks', 'streamlineconnect' ),
-			'url'   => '#fibre_networks',
-		),
-		array(
-			'label' => __( 'Wireless infrastructure', 'streamlineconnect' ),
-			'url'   => '#wireless_infrastructure',
-		),
-		array(
-			'label' => __( 'Critical communications', 'streamlineconnect' ),
-			'url'   => '#critical_communications',
-		),
-		array(
-			'label' => __( 'Communications facilities', 'streamlineconnect' ),
-			'url'   => '#communications_facilities',
+			'label' => __( 'Solutions', 'streamlineconnect' ),
+			'url'   => '#solutions',
 		),
 		array(
 			'label' => __( 'How we deliver', 'streamlineconnect' ),
@@ -185,7 +174,7 @@ function slc_communications_service_defaults() {
 
 We install the fibre and provide OTDR and power meter testing through commissioning. Our work covers backbone routes, local access networks, expansions, upgrades and remediation, including networks serving mining, utility and industrial operations.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your fibre network project', 'streamlineconnect' ),
-			'file'   => 'images/communications/fibre.png',
+			'file'   => 'images/communications/panel-1.png',
 			'alt'    => __( 'Tracked machine laying cable from a large reel on red earth.', 'streamlineconnect' ),
 		),
 		array(
@@ -195,7 +184,7 @@ We install the fibre and provide OTDR and power meter testing through commission
 
 Our technicians commission private LTE, microwave, radio and other wireless systems, and provide fault finding, optimisation and network upgrades for industrial and operational networks. On remote deployments, our civil and technical teams plan site access alongside foundations, fibre lead-ins and power connections, accounting for how technicians will reach equipment for inspection and servicing.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your wireless project', 'streamlineconnect' ),
-			'file'   => 'images/communications/wireless.png',
+			'file'   => 'images/communications/panel-2.png',
 			'alt'    => __( 'Two people in high-visibility clothing working at a mast with antennas.', 'streamlineconnect' ),
 		),
 		array(
@@ -205,7 +194,7 @@ Our technicians commission private LTE, microwave, radio and other wireless syst
 
 Our teams have installed communications infrastructure on live mine sites and rail corridors, working around existing services and restricted access. We deliver mine and rail communications, public safety systems and operational network upgrades, with access planned for the technicians who will inspect and maintain the equipment after handover.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your critical communications project', 'streamlineconnect' ),
-			'file'   => 'images/communications/critical.png',
+			'file'   => 'images/communications/panel-3.jpg',
 			'alt'    => __( 'A service vehicle on a mine site at sunrise, with a tower behind it.', 'streamlineconnect' ),
 		),
 		array(
@@ -215,7 +204,7 @@ Our teams have installed communications infrastructure on live mine sites and ra
 
 We also design and manufacture equipment shelters and remote communications facilities. On combined projects, our civil and communications teams deliver the supporting site works and network connections.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your communications facility project', 'streamlineconnect' ),
-			'file'   => 'images/communications/facilities.png',
+			'file'   => 'images/communications/panel-4.png',
 			'alt'    => __( 'A green modular equipment room on a concrete pad.', 'streamlineconnect' ),
 		),
 	);
@@ -230,11 +219,17 @@ function slc_communications_services() {
 	$rows = slc_communications_service_defaults();
 	foreach ( $rows as $index => &$row ) {
 		$n            = $index + 1;
+		$row['number'] = str_pad( (string) $n, 2, '0', STR_PAD_LEFT );
 		$row['image'] = "comms_service_{$n}_image";
 		$row['alt']   = slc_plain( "comms_service_{$n}_alt", $row['alt'] );
-		$row['title'] = slc_inline( "comms_service_{$n}_title", $row['title'] );
+		$row['title'] = slc_plain( "comms_service_{$n}_title", $row['title'] );
 		$row['text']  = slc_rich( "comms_service_{$n}_text", $row['text'] );
-		$row['link']  = slc_plain( "comms_service_{$n}_link", $row['link'] );
+		$row['links'] = array(
+			array(
+				'label' => slc_plain( "comms_service_{$n}_link", $row['link'] ),
+				'url'   => slc_discuss_url(),
+			),
+		);
 	}
 	unset( $row );
 
@@ -256,10 +251,10 @@ function slc_seed_communications_images() {
 
 	$assets = array(
 		'comms_hero_image'        => array( 'images/communications/hero.jpg', 'Communications hero, tower and crane' ),
-		'comms_service_1_image'   => array( 'images/communications/fibre.png', 'Communications, fibre installation' ),
-		'comms_service_2_image'   => array( 'images/communications/wireless.png', 'Communications, wireless mast' ),
-		'comms_service_3_image'   => array( 'images/communications/critical.png', 'Communications, mine site at sunrise' ),
-		'comms_service_4_image'   => array( 'images/communications/facilities.png', 'Communications, equipment room' ),
+		'comms_service_1_image'   => array( 'images/communications/panel-1.png', 'Communications, fibre installation' ),
+		'comms_service_2_image'   => array( 'images/communications/panel-2.png', 'Communications, wireless mast' ),
+		'comms_service_3_image'   => array( 'images/communications/panel-3.jpg', 'Communications, mine site at sunrise' ),
+		'comms_service_4_image'   => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
 		'comms_remote_image'      => array( 'images/communications/remote.jpg', 'Communications, excavator on remote ground' ),
 	);
 
@@ -278,5 +273,38 @@ function slc_seed_communications_images() {
 
 	if ( $ready ) {
 		update_option( 'slc_communications_images_seeded', '1', false );
+	}
+}
+
+/**
+ * Point the four service photographs at the vertical-panel frames once.
+ */
+function slc_seed_communications_panels() {
+	if ( '1' === get_option( 'slc_communications_panels_seeded' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$page = slc_communications_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$assets = array(
+		'comms_service_1_image' => array( 'images/communications/panel-1.png', 'Communications, fibre installation' ),
+		'comms_service_2_image' => array( 'images/communications/panel-2.png', 'Communications, wireless mast' ),
+		'comms_service_3_image' => array( 'images/communications/panel-3.jpg', 'Communications, mine site at sunrise' ),
+		'comms_service_4_image' => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
+	);
+
+	$ready = true;
+	foreach ( $assets as $field => $asset ) {
+		$id = slc_import_theme_asset( $asset[0], $asset[1] );
+		if ( ! $id || ! update_field( $field, $id, $page->ID ) ) {
+			$ready = false;
+		}
+	}
+
+	if ( $ready ) {
+		update_option( 'slc_communications_panels_seeded', '1', false );
 	}
 }

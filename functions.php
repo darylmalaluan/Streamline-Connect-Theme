@@ -132,12 +132,27 @@ function slc_assets() {
 	}
 
 	if ( is_page( 'communications-infrastructure' ) || is_page_template( 'page-communications.php' ) ) {
-		$comms_css = get_theme_file_path( 'assets/css/communications.css' );
+		$comms_css   = get_theme_file_path( 'assets/css/communications.css' );
+		$modular_css = get_theme_file_path( 'assets/css/modular.css' );
+		$modular_js  = get_theme_file_path( 'assets/js/modular.js' );
 		wp_enqueue_style(
 			'slc-communications',
 			get_theme_file_uri( 'assets/css/communications.css' ),
 			array( 'slc-theme' ),
 			file_exists( $comms_css ) ? (string) filemtime( $comms_css ) : '1.0.0'
+		);
+		wp_enqueue_style(
+			'slc-modular',
+			get_theme_file_uri( 'assets/css/modular.css' ),
+			array( 'slc-communications' ),
+			file_exists( $modular_css ) ? (string) filemtime( $modular_css ) : '1.0.0'
+		);
+		wp_enqueue_script(
+			'slc-modular',
+			get_theme_file_uri( 'assets/js/modular.js' ),
+			array(),
+			file_exists( $modular_js ) ? (string) filemtime( $modular_js ) : '1.0.0',
+			true
 		);
 	}
 
@@ -163,11 +178,19 @@ function slc_assets() {
 
 	if ( is_page( 'modular-infrastructure' ) || is_page_template( 'page-modular.php' ) ) {
 		$modular_css = get_theme_file_path( 'assets/css/modular.css' );
+		$modular_js  = get_theme_file_path( 'assets/js/modular.js' );
 		wp_enqueue_style(
 			'slc-modular',
 			get_theme_file_uri( 'assets/css/modular.css' ),
 			array( 'slc-theme' ),
 			file_exists( $modular_css ) ? (string) filemtime( $modular_css ) : '1.0.0'
+		);
+		wp_enqueue_script(
+			'slc-modular',
+			get_theme_file_uri( 'assets/js/modular.js' ),
+			array(),
+			file_exists( $modular_js ) ? (string) filemtime( $modular_js ) : '1.0.0',
+			true
 		);
 	}
 

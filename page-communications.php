@@ -52,37 +52,48 @@ get_header();
 		</div>
 	</section>
 
-	<section class="section comms-services" aria-labelledby="comms_services_heading">
+	<section class="section comms-services" id="solutions" aria-labelledby="comms_services_heading">
 		<div class="wrap">
 			<div class="section-intro">
 				<h2 class="section-heading" id="comms_services_heading"><?php echo slc_inline( 'comms_services_heading', __( 'Communications<br>infrastructure solutions', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'comms_services_intro', __( 'Across mine sites, rail corridors, utility networks and industrial facilities, dependable communications support operational continuity, worker safety and remote operations. Your groundworks are planned with the technicians who will install and commission the network, so cable routes, foundations and site connections are prepared for the equipment arriving on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ul class="comms-rows">
-				<?php foreach ( slc_communications_services() as $service ) : ?>
-					<li class="comms-row" id="<?php echo esc_attr( $service['anchor'] ); ?>" tabindex="-1">
+			<div class="modular-accordion" data-modular-accordion>
+				<?php foreach ( slc_communications_services() as $index => $row ) : ?>
+					<?php $slc_open = 0 === $index; ?>
+					<article class="modular-panel<?php echo $slc_open ? ' is-open' : ''; ?>" id="<?php echo esc_attr( $row['anchor'] ); ?>" data-modular-panel>
 						<?php
 						echo slc_picture(
 							array(
-								'field'  => $service['image'],
-								'file'   => $service['file'],
-								'width'  => 716,
-								'height' => 477,
-								'alt'    => $service['alt'],
-								'class'  => 'comms-row-photo',
+								'field'  => $row['image'],
+								'file'   => $row['file'],
+								'width'  => 1350,
+								'height' => 680,
+								'alt'    => '',
+								'class'  => 'modular-panel-photo',
 							)
 						);
 						?>
-						<div class="comms-row-copy">
-							<div>
-								<h3><?php echo wp_kses_post( $service['title'] ); ?></h3>
-								<div class="comms-row-text"><?php echo wp_kses_post( $service['text'] ); ?></div>
-							</div>
-							<a class="text-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( $service['link'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+						<span class="modular-panel-scrim" aria-hidden="true"></span>
+						<span class="modular-panel-bar" aria-hidden="true"></span>
+						<button class="modular-panel-toggle" type="button" aria-expanded="<?php echo $slc_open ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $row['anchor'] . '_copy' ); ?>">
+							<span class="modular-panel-index"><?php echo esc_html( $row['number'] ); ?></span>
+							<span class="modular-panel-side"><?php echo esc_html( $row['title'] ); ?></span>
+						</button>
+						<div class="modular-panel-copy" id="<?php echo esc_attr( $row['anchor'] . '_copy' ); ?>">
+							<h2 class="modular-panel-title"><?php echo esc_html( $row['title'] ); ?></h2>
+							<div class="modular-panel-text"><?php echo wp_kses_post( $row['text'] ); ?></div>
+							<?php if ( ! empty( $row['links'] ) ) : ?>
+								<div class="modular-panel-links">
+									<?php foreach ( $row['links'] as $link ) : ?>
+										<a class="modular-panel-link" href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?><?php slc_icon( 'plus.svg' ); ?></a>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
 						</div>
-					</li>
+					</article>
 				<?php endforeach; ?>
-			</ul>
+			</div>
 		</div>
 		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'comms_services_bar', __( 'Discuss your project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>

@@ -164,36 +164,16 @@ function slc_power_jumps() {
 	$rows = array(
 		array(
 			'field' => 'power_jump_1',
-			'label' => __( 'Electrical infrastructure', 'streamlineconnect' ),
-			'url'   => '#electrical_infrastructure',
-		),
-		array(
-			'field' => 'power_jump_2',
-			'label' => __( 'Remote power', 'streamlineconnect' ),
-			'url'   => '#remote_power',
-		),
-		array(
-			'field' => 'power_jump_3',
-			'label' => __( 'Factory-tested fit-out', 'streamlineconnect' ),
-			'url'   => '#factory_tested_fitout',
-		),
-		array(
-			'field' => 'power_jump_4',
-			'label' => __( 'Zero Emission Rooms', 'streamlineconnect' ),
-			'url'   => '#zero_emission_rooms',
-		),
-		array(
-			'field' => 'power_jump_5',
 			'label' => __( 'Related projects', 'streamlineconnect' ),
 			'url'   => '#related_projects',
 		),
 		array(
-			'field' => 'power_jump_6',
+			'field' => 'power_jump_2',
 			'label' => __( 'How we deliver', 'streamlineconnect' ),
 			'url'   => '#how_we_deliver',
 		),
 		array(
-			'field' => 'power_jump_7',
+			'field' => 'power_jump_3',
 			'label' => __( 'Why Streamline', 'streamlineconnect' ),
 			'url'   => '#why_streamline',
 		),

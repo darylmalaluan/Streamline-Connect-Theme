@@ -48,39 +48,75 @@ Streamline brings these requirements into the project from the start. We manufac
 							<li><a href="<?php echo esc_url( $jump['url'] ); ?>"><?php echo esc_html( $jump['label'] ); ?><?php slc_icon( 'arrow.svg' ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="btn btn--block" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'modular_hero_button', __( 'Discuss your Data Room project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
+					<a class="btn btn--block" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'modular_hero_button', __( 'Discuss your modular project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
 				</nav>
 			</div>
 		</div>
 	</section>
 
-	<section class="section modular-rows" aria-label="<?php esc_attr_e( 'Modular infrastructure', 'streamlineconnect' ); ?>">
+	<section class="modular-accordion-section" id="modular_facilities" aria-label="<?php esc_attr_e( 'Modular facilities', 'streamlineconnect' ); ?>">
 		<div class="wrap">
-			<ul class="modular-list">
-				<?php foreach ( slc_modular_rows() as $row ) : ?>
-					<li class="modular-row" id="<?php echo esc_attr( $row['anchor'] ); ?>" tabindex="-1">
+			<div class="modular-accordion" data-modular-accordion>
+				<?php foreach ( slc_modular_rows() as $index => $row ) : ?>
+					<?php $slc_open = 0 === $index; ?>
+					<article class="modular-panel<?php echo $slc_open ? ' is-open' : ''; ?>" id="<?php echo esc_attr( $row['anchor'] ); ?>" data-modular-panel>
 						<?php
 						echo slc_picture(
 							array(
 								'field'  => $row['image'],
 								'file'   => $row['file'],
-								'width'  => 716,
-								'height' => 477,
-								'alt'    => $row['alt'],
-								'class'  => 'modular-row-photo',
+								'width'  => 1200,
+								'height' => 680,
+								'alt'    => '',
+								'class'  => 'modular-panel-photo',
 							)
 						);
 						?>
-						<div class="modular-row-copy">
-							<div>
-								<h2><?php echo wp_kses_post( $row['title'] ); ?></h2>
-								<div class="modular-row-text"><?php echo wp_kses_post( $row['text'] ); ?></div>
-							</div>
-							<a class="text-link" href="<?php echo esc_url( $row['url'] ); ?>"><?php echo esc_html( $row['link'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+						<span class="modular-panel-scrim" aria-hidden="true"></span>
+						<span class="modular-panel-bar" aria-hidden="true"></span>
+						<button class="modular-panel-toggle" type="button" aria-expanded="<?php echo $slc_open ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $row['anchor'] . '_copy' ); ?>">
+							<span class="modular-panel-index"><?php echo esc_html( $row['number'] ); ?></span>
+							<span class="modular-panel-side"><?php echo esc_html( $row['title'] ); ?></span>
+						</button>
+						<div class="modular-panel-copy" id="<?php echo esc_attr( $row['anchor'] . '_copy' ); ?>">
+							<h2 class="modular-panel-title"><?php echo esc_html( $row['title'] ); ?></h2>
+							<div class="modular-panel-text"><?php echo wp_kses_post( $row['text'] ); ?></div>
+							<?php if ( ! empty( $row['links'] ) ) : ?>
+								<div class="modular-panel-links">
+									<?php foreach ( $row['links'] as $link ) : ?>
+										<a class="modular-panel-link" href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?><?php slc_icon( 'plus.svg' ); ?></a>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
 						</div>
-					</li>
+					</article>
 				<?php endforeach; ?>
-			</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="modular-embleton" id="manufactured_at_embleton" aria-labelledby="modular_embleton_heading">
+		<?php
+		echo slc_picture(
+			array(
+				'field'   => 'modular_embleton_image',
+				'file'    => 'images/modular/embleton.png',
+				'width'   => 1920,
+				'height'  => 720,
+				'alt'     => '',
+				'class'   => 'modular-embleton-photo',
+			)
+		);
+		?>
+		<div class="modular-embleton-scrim" aria-hidden="true"></div>
+		<div class="wrap modular-embleton-body">
+			<h2 id="modular_embleton_heading"><?php echo slc_inline( 'modular_embleton_heading', __( 'Manufactured<br>at Embleton', 'streamlineconnect' ) ); ?></h2>
+			<div class="modular-embleton-copy">
+				<div><?php echo slc_rich( 'modular_embleton_text', __( 'Before fabrication, our factory and site teams work through the module\'s layout, equipment requirements and connections at its destination. On combined projects, civil construction can progress while manufacturing continues at Embleton, with foundations and service connections prepared for the facility being produced.
+
+Factory inspections and testing provide an opportunity to investigate issues before dispatch. For Data Rooms, this includes Factory Acceptance Testing against the agreed requirements. Our teams coordinate transport and installation around site readiness, with final connections and commissioning completed at the destination.', 'streamlineconnect' ) ); ?></div>
+				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'modular_embleton_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'modular_embleton_link', __( 'See how we manufacture and deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
+			</div>
 		</div>
 	</section>
 
