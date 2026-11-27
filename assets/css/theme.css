@@ -2296,13 +2296,29 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 }
 
 /* Footer link target size. */
-/* HOME-FIGMA-UPDATE: Break the contact email if the column is narrower than the address. */
 .footer-col a {
 	align-items: center;
 	display: inline-flex;
 	max-width: 100%;
 	min-height: var(--touch);
 	overflow-wrap: anywhere;
+}
+
+/* Keep the contact email whole. Break after @, or before the final dot, only when the column is too narrow. */
+.footer-col a[href^="mailto:"] {
+	display: inline-block;
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
+@media (min-width: 1024px) {
+	.footer-col:last-child {
+		min-width: 17.5rem;
+	}
+
+	.footer-col a[href^="mailto:"] {
+		white-space: nowrap;
+	}
 }
 
 /* Legal bar under the footer columns. */

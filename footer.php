@@ -142,7 +142,13 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 			<div class="footer-col">
 				<h2><?php esc_html_e( 'Contact', 'streamlineconnect' ); ?></h2>
 				<ul>
-					<li><a<?php echo slc_attr_html( 'footer_email' ); ?> href="mailto:<?php echo esc_attr( slc_plain( 'footer_email', 'hello@streamlineconnect.com.au' ) ); ?>"><?php echo esc_html( slc_plain( 'footer_email', 'hello@streamlineconnect.com.au' ) ); ?></a></li>
+					<?php
+					$slc_footer_email       = slc_plain( 'footer_email', 'hello@streamlineconnect.com.au' );
+					$slc_footer_email_label = esc_html( $slc_footer_email );
+					$slc_footer_email_label = preg_replace( '/@/', '@<wbr>', $slc_footer_email_label, 1 );
+					$slc_footer_email_label = preg_replace( '/\.(?=[^.]+$)/', '<wbr>.', $slc_footer_email_label, 1 );
+					?>
+					<li><a<?php echo slc_attr_html( 'footer_email' ); ?> href="mailto:<?php echo esc_attr( $slc_footer_email ); ?>"><?php echo $slc_footer_email_label; ?></a></li>
 					<?php
 					$slc_footer_phone = slc_plain( 'footer_phone', '' ); // HOME-FIGMA-UPDATE: hidden until a real number is saved
 					if ( '' !== $slc_footer_phone ) :
