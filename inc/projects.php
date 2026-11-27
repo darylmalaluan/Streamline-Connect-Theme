@@ -79,7 +79,7 @@ function slc_projects_field_catalog() {
 	$add( 'text', 'projects_heading', 'Heading', 'Projects' );
 	$add( 'wysiwyg', 'projects_intro', 'Introduction', 'From communications networks to power systems and modular facilities, see Streamline\'s experience on actual projects. These case studies cover the challenges clients faced, the work our teams undertook and what they delivered.' );
 	$add( 'image', 'projects_hero_image', 'Photograph' );
-	$add( 'text', 'projects_hero_alt', 'Photograph description', 'Modular facilities and solar arrays on a remote site.' );
+	$add( 'text', 'projects_hero_alt', 'Photograph description', 'Modular buildings, a solar array, and a communications tower on red outback ground.' );
 
 	$add( 'tab', '', 'Listing cards' );
 	$add( 'text', 'projects_list_heading', 'Heading', 'Project case studies' );
@@ -164,7 +164,7 @@ function slc_seed_projects_image() {
 		return;
 	}
 
-	$id = slc_import_theme_asset( 'images/projects/hero.jpg', 'Projects hero, modular facilities and solar arrays' );
+	$id = slc_import_theme_asset( 'images/projects/hero-outback.jpg', 'Projects hero, outback modular and communications site' );
 	if ( $id && update_field( 'projects_hero_image', $id, $page->ID ) ) {
 		update_option( 'slc_projects_image_seeded', '1', false );
 	}

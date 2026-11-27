@@ -120,7 +120,7 @@ function slc_nav_items() {
 			'url'     => slc_url( '/products/' ),
 			'root'    => 'products',
 			'menu'    => false,
-			'chevron' => true,
+			'chevron' => false,
 		),
 		array(
 			'label'   => __( 'Projects', 'streamlineconnect' ),
@@ -128,7 +128,7 @@ function slc_nav_items() {
 			'url'     => slc_url( '/projects/' ),
 			'root'    => 'projects',
 			'menu'    => false,
-			'chevron' => true,
+			'chevron' => false,
 		),
 		array(
 			'label'   => __( 'About', 'streamlineconnect' ),
@@ -355,14 +355,14 @@ function slc_nav_menus() {
 function slc_jumps() {
 	$rows = array(
 		array(
-			'label' => __( 'Where we deliver', 'streamlineconnect' ),
-			'field' => 'jump_1_label',
-			'url'   => '#where_we_deliver',
-		),
-		array(
 			'label' => __( 'What we deliver', 'streamlineconnect' ),
 			'field' => 'jump_2_label',
 			'url'   => '#what_we_deliver',
+		),
+		array(
+			'label' => __( 'Where we deliver', 'streamlineconnect' ),
+			'field' => 'jump_1_label',
+			'url'   => '#where_we_deliver',
 		),
 		array(
 			'label' => __( 'Why Streamline', 'streamlineconnect' ),
@@ -440,35 +440,61 @@ function slc_sectors() {
 }
 
 /**
- * Capability cards.
+ * Capability overlay cards, in the Home frame order.
+ *
+ * @return array<int, array<string, string>>
  */
-function slc_capabilities() {
-	$rows = array(
+function slc_capability_defaults() {
+	return array(
 		array(
 			'title' => __( 'Communications infrastructure', 'streamlineconnect' ),
-			'text'  => __( 'Fibre, wireless and critical communications, including the civil construction and technical installation that support them.', 'streamlineconnect' ),
-			'link'  => __( 'Explore communications infrastructure.', 'streamlineconnect' ),
+			'text'  => __( 'Our teams deliver fibre networks, wireless infrastructure and critical communications for mine sites, rail corridors and public safety. Take a fibre route from ground preparation through installation, testing and commissioning with Streamline.', 'streamlineconnect' ),
+			'link'  => __( 'Explore communications infrastructure', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/communications-infrastructure/' ),
-			'image' => 'images/home/capability-communications.jpg',
-			'alt'   => __( 'Lattice communications tower with antennas against a cloudy sky.', 'streamlineconnect' ),
-		),
-		array(
-			'title' => __( 'Power and energy', 'streamlineconnect' ),
-			'text'  => __( 'Electrical installations and upgrades, with renewable, hybrid and stand-alone power systems for networks and facilities.', 'streamlineconnect' ),
-			'link'  => __( 'Explore power and energy.', 'streamlineconnect' ),
-			'url'   => slc_url( '/capabilities/power-and-energy/' ),
-			'image' => 'images/home/capability-power.jpg',
-			'alt'   => __( 'Solar array beside a communications tower and equipment container.', 'streamlineconnect' ),
+			'image' => 'images/capabilities/communications.png',
+			'alt'   => __( 'Communications tower seen through tree branches against a blue sky.', 'streamlineconnect' ),
 		),
 		array(
 			'title' => __( 'Modular infrastructure', 'streamlineconnect' ),
-			'text'  => __( 'Data Rooms for communications and IT equipment, and Facilities for project crews, designed and manufactured by Streamline.', 'streamlineconnect' ),
-			'link'  => __( 'Explore modular infrastructure.', 'streamlineconnect' ),
+			'text'  => __( 'Specify a Data Room around the communications or IT equipment you need to house and the services available on site. We manufacture Communication Equipment Rooms and Modular Data Centres.', 'streamlineconnect' ),
+			'link'  => __( 'Explore modular infrastructure', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/modular-infrastructure/' ),
-			'image' => 'images/home/capability-modular.png',
-			'alt'   => __( 'Welder working inside a fabricated modular room.', 'streamlineconnect' ),
+			'image' => 'images/capabilities/modular.png',
+			'alt'   => __( 'Green modular equipment room on a prepared pad, with a crane beside it.', 'streamlineconnect' ),
+		),
+		array(
+			'title' => __( 'Power and energy', 'streamlineconnect' ),
+			'text'  => __( 'Upgrade your electrical supply or power a remote site. Our electricians install low-voltage systems and solar, battery or hybrid supplies. Monitoring and control give your operators system status and performance information to plan inspections and servicing.', 'streamlineconnect' ),
+			'link'  => __( 'Explore power and energy', 'streamlineconnect' ),
+			'url'   => slc_url( '/capabilities/power-and-energy/' ),
+			'image' => 'images/capabilities/power.png',
+			'alt'   => __( 'Solar array in front of an equipment container and a communications tower.', 'streamlineconnect' ),
 		),
 	);
+}
+
+/**
+ * Break an overlay title before its last word, matching the card in the Home frame.
+ *
+ * @param string $title Card title.
+ * @return string
+ */
+function slc_overlay_heading( $title ) {
+	$words = preg_split( '/\s+/', trim( wp_strip_all_tags( $title ) ) );
+	if ( ! is_array( $words ) || count( $words ) < 2 ) {
+		return esc_html( $title );
+	}
+
+	$last = (string) array_pop( $words );
+
+	return esc_html( implode( ' ', $words ) ) . '<br>' . esc_html( $last );
+}
+
+/**
+ * Capability cards.
+ */
+function slc_capabilities() {
+	$rows = slc_capability_defaults();
 
 	foreach ( $rows as $index => &$row ) {
 		$n                  = $index + 1;
@@ -486,6 +512,46 @@ function slc_capabilities() {
 	unset( $row );
 
 	return $rows;
+}
+
+/**
+ * Overlay capability cards. The home page draws this list twice.
+ *
+ * @param bool $identify Keep saved ids on the first list. The repeat omits them.
+ */
+function slc_the_capability_overlays( $identify = true ) {
+	echo '<ul class="deliver-cards">';
+	foreach ( slc_capabilities() as $card_index => $card ) {
+		$title_attrs = slc_content_attrs( $card['title_field'] );
+		$text_attrs  = slc_content_attrs( $card['text_field'] );
+		$link_attrs  = slc_content_attrs( $card['link_field'] );
+		$title_class = trim( $title_attrs['class'] );
+		$text_class  = trim( 'deliver-card-text ' . $text_attrs['class'] );
+		$link_class  = trim( 'text-link text-link--light ' . $link_attrs['class'] );
+		?>
+		<li data-reveal style="--i:<?php echo esc_attr( (string) ( $card_index + 1 ) ); ?>">
+			<a class="deliver-card" href="<?php echo esc_url( $card['url'] ); ?>">
+				<?php
+				echo slc_picture(
+					array(
+						'field'      => $card['image_field'],
+						'file'       => $card['image'],
+						'width'      => 880,
+						'height'     => 1164,
+						'alt'        => $card['alt'],
+						'class'      => 'deliver-card-photo',
+						'attr_field' => $identify ? $card['image_field'] : '',
+					)
+				);
+				?>
+				<h3<?php echo '' !== $title_class ? ' class="' . esc_attr( $title_class ) . '"' : ''; ?><?php echo $identify && '' !== $title_attrs['id'] ? ' id="' . esc_attr( $title_attrs['id'] ) . '"' : ''; ?>><?php echo slc_overlay_heading( $card['title'] ); ?></h3>
+				<div class="<?php echo esc_attr( $text_class ); ?>"<?php echo $identify && '' !== $text_attrs['id'] ? ' id="' . esc_attr( $text_attrs['id'] ) . '"' : ''; ?>><?php echo slc_rich( $card['text_field'], $card['text'] ); ?></div>
+				<span class="<?php echo esc_attr( $link_class ); ?>"<?php echo $identify && '' !== $link_attrs['id'] ? ' id="' . esc_attr( $link_attrs['id'] ) . '"' : ''; ?>><?php echo esc_html( $card['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></span>
+			</a>
+		</li>
+		<?php
+	}
+	echo '</ul>';
 }
 
 /**
@@ -879,6 +945,7 @@ function slc_footer_columns() {
 }
 
 add_action( 'acf/init', 'slc_seed_home_images', 40 );
+add_action( 'acf/init', 'slc_migrate_home_overlays', 41 );
 
 /**
  * Assign the Home frame photographs to the homepage image fields.
@@ -895,9 +962,9 @@ function slc_seed_home_images() {
 
 	$assets = array(
 		'hero_image'         => array( 'images/home/hero.jpg', 'Home hero, tracked trencher laying cable' ),
-		'capability_1_image' => array( 'images/home/capability-communications.jpg', 'Home, communications tower' ),
-		'capability_2_image' => array( 'images/home/capability-power.jpg', 'Home, solar array and tower' ),
-		'capability_3_image' => array( 'images/home/capability-modular.png', 'Home, welder inside a modular room' ),
+		'capability_1_image' => array( 'images/capabilities/communications.png', 'Home, communications tower' ),
+		'capability_2_image' => array( 'images/capabilities/modular.png', 'Home, modular equipment room' ),
+		'capability_3_image' => array( 'images/capabilities/power.png', 'Home, solar array and tower' ),
 		'project_1_image'    => array( 'images/home/project-regional.jpg', 'Home, regional communications tower' ),
 		'project_2_image'    => array( 'images/home/project-edge.jpg', 'Home, fabrication sparks' ),
 		'built_image'        => array( 'images/home/built-here.png', 'Home, fabrication bay welder' ),
@@ -913,5 +980,104 @@ function slc_seed_home_images() {
 
 	if ( $ready ) {
 		update_option( 'slc_home_images_seeded', '1', false );
+	}
+}
+
+/**
+ * Move the saved Home cards into the updated frame order and copy.
+ *
+ * Runs once. Custom text that no longer matches the previous defaults is left as saved.
+ */
+function slc_migrate_home_overlays() {
+	if ( '1' === get_option( 'slc_home_overlay_r05' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$front = (int) get_option( 'page_on_front' );
+	if ( ! $front ) {
+		return;
+	}
+
+	$title_2 = (string) get_post_meta( $front, 'capability_2_title', true );
+	$title_3 = (string) get_post_meta( $front, 'capability_3_title', true );
+	if ( 'Power and energy' === $title_2 && 'Modular infrastructure' === $title_3 ) {
+		$meta = get_post_meta( $front );
+		foreach ( array_keys( $meta ) as $key ) {
+			if ( 0 !== strpos( $key, 'capability_2_' ) ) {
+				continue;
+			}
+			$other = 'capability_3_' . substr( $key, strlen( 'capability_2_' ) );
+			$left  = get_post_meta( $front, $key, true );
+			$right = get_post_meta( $front, $other, true );
+			update_post_meta( $front, $key, $right );
+			update_post_meta( $front, $other, $left );
+		}
+	}
+
+	$replacements = array(
+		'capabilities_heading' => array(
+			'What we deliver.',
+			'What we deliver',
+		),
+		'capability_1_text'    => array(
+			'Fibre, wireless and critical communications, including the civil construction and technical installation that support them.',
+			'Our teams deliver fibre networks, wireless infrastructure and critical communications for mine sites, rail corridors and public safety. Take a fibre route from ground preparation through installation, testing and commissioning with Streamline.',
+		),
+		'capability_2_text'    => array(
+			'Data Rooms for communications and IT equipment, and Facilities for project crews, designed and manufactured by Streamline.',
+			'Specify a Data Room around the communications or IT equipment you need to house and the services available on site. We manufacture Communication Equipment Rooms and Modular Data Centres.',
+		),
+		'capability_3_text'    => array(
+			'Electrical installations and upgrades, with renewable, hybrid and stand-alone power systems for networks and facilities.',
+			'Upgrade your electrical supply or power a remote site. Our electricians install low-voltage systems and solar, battery or hybrid supplies. Monitoring and control give your operators system status and performance information to plan inspections and servicing.',
+		),
+		'capability_1_link'    => array(
+			'Explore communications infrastructure.',
+			'Explore communications infrastructure',
+		),
+		'capability_2_link'    => array(
+			'Explore modular infrastructure.',
+			'Explore modular infrastructure',
+		),
+		'capability_3_link'    => array(
+			'Explore power and energy.',
+			'Explore power and energy',
+		),
+		'capability_1_alt'     => array(
+			'Lattice communications tower with antennas against a cloudy sky.',
+			'Communications tower seen through tree branches against a blue sky.',
+		),
+		'capability_2_alt'     => array(
+			'Welder working inside a fabricated modular room.',
+			'Green modular equipment room on a prepared pad, with a crane beside it.',
+		),
+		'capability_3_alt'     => array(
+			'Solar array beside a communications tower and equipment container.',
+			'Solar array in front of an equipment container and a communications tower.',
+		),
+	);
+
+	foreach ( $replacements as $key => $pair ) {
+		$current = trim( wp_strip_all_tags( (string) get_post_meta( $front, $key, true ) ) );
+		if ( '' === $current || $current === $pair[0] ) {
+			update_post_meta( $front, $key, $pair[1] );
+		}
+	}
+
+	$photos = array(
+		'capability_1_image' => array( 'images/capabilities/communications.png', 'Home, communications tower' ),
+		'capability_2_image' => array( 'images/capabilities/modular.png', 'Home, modular equipment room' ),
+		'capability_3_image' => array( 'images/capabilities/power.png', 'Home, solar array and tower' ),
+	);
+	$ready  = true;
+	foreach ( $photos as $field => $asset ) {
+		$id = slc_import_theme_asset( $asset[0], $asset[1] );
+		if ( ! $id || ! update_field( $field, $id, $front ) ) {
+			$ready = false;
+		}
+	}
+
+	if ( $ready ) {
+		update_option( 'slc_home_overlay_r05', '1', false );
 	}
 }

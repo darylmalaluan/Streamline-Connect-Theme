@@ -63,7 +63,7 @@ if ( function_exists( 'slc_is_data_rooms_page' ) && slc_is_data_rooms_page() ) {
 
 if ( function_exists( 'slc_is_modular_page' ) && slc_is_modular_page() ) {
 	$slc_enquiry_heading_field = 'modular_enquiry_heading';
-	$slc_enquiry_heading       = __( 'Discuss your<br>Data Room project', 'streamlineconnect' );
+	$slc_enquiry_heading       = __( 'Tell us about your project', 'streamlineconnect' );
 	$slc_enquiry_body_field    = 'modular_enquiry_body';
 	$slc_enquiry_body          = __( 'Tell us what infrastructure you’re planning, where the room will operate and what services are already available. We’ll work through the manufacturing requirements and any site works needed for installation.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'modular_enquiry_label';

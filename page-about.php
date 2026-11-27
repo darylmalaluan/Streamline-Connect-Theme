@@ -39,7 +39,7 @@ $slc_explore = slc_about_explore();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1 class="about-hero-title"><?php echo slc_inline( 'about_heading', __( 'About Streamline', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'about_standfirst', __( 'Streamline Connect is a Western Australian contractor delivering communications networks, power systems and modular infrastructure across Australia. Our crews work in remote areas and around live mine and rail operations. Our head office is in Belmont, with manufacturing at Embleton and our plant maintenance yard in High Wycombe.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'about_standfirst', __( 'Streamline Connect delivers communications networks, power systems and modular infrastructure across Australia, including remote sites and live mine and rail operations. Our Belmont head office, Embleton manufacturing facility and High Wycombe plant maintenance yard are based in Western Australia.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'about_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>

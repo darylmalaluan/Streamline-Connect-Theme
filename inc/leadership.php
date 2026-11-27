@@ -85,7 +85,7 @@ function slc_leadership_field_catalog() {
 	$add( 'text', 'leadership_breadcrumb_parent', 'Breadcrumb parent', 'About' );
 	$add( 'text', 'leadership_breadcrumb_current', 'Breadcrumb current', 'Leadership' );
 	$add( 'wysiwyg', 'leadership_heading', 'Heading', 'Leadership', 'inline' );
-	$add( 'wysiwyg', 'leadership_standfirst', 'Standfirst', 'Streamline’s people have experience across construction, telecommunications, electrical systems and modular manufacturing, developed on site, in project teams and in the factory. That expertise extends throughout the business to the people supervising worksites, solving technical problems and delivering projects firsthand. Our directors and senior managers oversee Streamline’s development, projects and commercial relationships.' );
+	$add( 'wysiwyg', 'leadership_standfirst', 'Standfirst', 'Streamline’s leadership draws on experience in construction, telecommunications, electrical systems and modular manufacturing. Our directors and senior managers oversee projects and client relationships, working with supervisors and technical specialists who know the demands of delivery.' );
 
 	$add( 'tab', '', 'Leadership team' );
 	foreach ( slc_leadership_person_defaults() as $index => $person ) {

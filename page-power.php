@@ -37,9 +37,7 @@ get_header();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'power_heading', __( 'Power systems backed<br>by construction and manufacturing', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'power_standfirst', __( 'We install and upgrade low-voltage electrical infrastructure and deliver renewable, hybrid and stand-alone remote power systems, including monitoring and control. Streamline’s electricians work alongside our civil crews preparing sites and the technicians fitting out modular facilities. They understand the groundworks, equipment connections and maintenance access that an electrical installation depends on.
-
-Planning around those requirements before equipment reaches site reduces the risk of difficult, costly alterations after installation.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'power_standfirst', __( 'Streamline installs and upgrades low-voltage, renewable, hybrid and stand-alone power systems, including monitoring and control. Our electrical and civil crews understand the groundworks, equipment connections and maintenance access required, allowing us to resolve site requirements before installation.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php echo esc_attr( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?>">
 					<p><?php echo esc_html( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>

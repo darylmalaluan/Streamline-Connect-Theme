@@ -199,7 +199,7 @@ function slc_is_case_study( $post_id = 0 ) {
 }
 
 /**
- * Case study fields, in page order.
+ * Project fields, in the order of the project page.
  *
  * @return array<int, array<string, string>>
  */
@@ -218,44 +218,47 @@ function slc_case_field_catalog() {
 		);
 	};
 
-	$add( 'tab', '', 'Introduction' );
-	$add( 'text', 'case_kicker', 'Label', 'Project case study' );
-	$add( 'text', 'case_tagline', 'Tagline', 'Practical delivery. Proven capability. Connected outcomes.' );
-	$add( 'wysiwyg', 'case_heading', 'Heading', 'Use a clear, outcome-led heading of approximately 16 to 18 words.', 'inline', 'Outcome-led heading of approximately 16 to 18 words. Replace this prompt with approved case study content.' );
-
-	$add( 'tab', '', 'Snapshot' );
-	$add( 'taxonomy', 'case_category', 'Industry', '', 'basic', 'Select the industry for this project. Add a new industry here, or manage the list under Projects → Project Categories.' );
-	$add( 'text', 'case_capability', 'Capability', '', 'basic', 'Shown on the Projects listing card. Leave empty to hide.' );
-	$add( 'text', 'case_snapshot_heading', 'Heading', 'Project snapshot' );
-	$add( 'text', 'case_industry_label', 'Industry label', 'Industry' );
+	$add( 'tab', '', 'Project hero' );
 	$add( 'text', 'case_client_label', 'Client label', 'Client' );
 	$add( 'text', 'case_client', 'Client', 'Company name', 'basic', 'Approved client name.' );
-	$add( 'text', 'case_project_label', 'Project label', 'Project' );
-	$add( 'text', 'case_project', 'Project', 'Project name and reference', 'basic', 'Project name and reference.' );
-	$add( 'text', 'case_location_label', 'Location label', 'Location' );
-	$add( 'text', 'case_location', 'Location', 'Project location', 'basic', 'Project location. Shown as Region on the project detail page.' );
+	$add( 'text', 'case_capability', 'Capability', '', 'basic', 'Shown beside Client on the project page, and on the Projects listing card. Leave empty to hide.' );
+	$add( 'text', 'case_industry_label', 'Industry label', 'Industry' );
+	$add( 'taxonomy', 'case_category', 'Industry', '', 'basic', 'Select the industry for this project. Add a new industry here, or manage the list under Projects → Project Categories.' );
+	$add( 'text', 'case_location', 'Region', 'Project location', 'basic', 'Shown as Region on the project detail page.' );
 	$add( 'text', 'case_status', 'Status', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'basic', 'Shown on the project detail page.' );
 
-	$add( 'tab', '', 'Images' );
-	$add( 'text', 'case_images_heading', 'Heading', 'Project images' );
+	$add( 'tab', '', 'Project image' );
 	$add( 'image', 'case_feature_image', 'Feature photograph', '', 'basic', 'Large photograph under the title on the project detail page.' );
 	$add( 'text', 'case_feature_alt', 'Feature photograph description', 'Lorem ipsum dolor sit amet.' );
+
+	$add( 'tab', '', 'Overview' );
+	$add( 'wysiwyg', 'case_background', 'Body', 'Briefly explain who the client is, the operating context and what the client needed to achieve.', 'basic', 'Target: approximately 150 words. Replace this prompt with approved case study content.' );
+	$add( 'file', 'case_pdf', 'Project PDF', '', 'basic', 'Upload a PDF for this project. Only PDF files are accepted.' );
+	$add( 'text', 'case_pdf_label', 'PDF link label', 'Lorem ipsum dolor sit amet.' );
+
+	$add( 'tab', '', 'Gallery' );
+	$add( 'text', 'case_images_heading', 'Heading', 'Project images' );
 	foreach ( array( 1, 2, 3 ) as $image_number ) {
 		$add( 'image', 'case_image_' . $image_number, 'Image ' . $image_number, '', 'basic', 'Approved project photograph.' );
 		$add( 'text', 'case_image_' . $image_number . '_alt', 'Image ' . $image_number . ' description', 'Project image ' . $image_number );
 	}
 
-	$add( 'tab', '', 'Background' );
-	$add( 'text', 'case_background_heading', 'Heading', 'Background' );
-	$add( 'wysiwyg', 'case_background', 'Body', 'Briefly explain who the client is, the operating context and what the client needed to achieve.', 'basic', 'Target: approximately 150 words. Replace this prompt with approved case study content.' );
+	$add( 'tab', '', 'Other projects' );
+	$add( 'text', 'case_other_heading', 'Heading', 'Lorem ipsum dolor sit amet.' );
 
-	$add( 'tab', '', 'Challenge' );
-	$add( 'text', 'case_challenge_heading', 'Heading', 'The challenge' );
-	$add( 'wysiwyg', 'case_challenge', 'Body', 'Describe the delivery challenge, constraints, risks and why Streamline Connect was selected or suited to assist.', 'basic', 'Target: approximately 200 words. Replace this prompt with approved case study content.' );
-
-	$add( 'tab', '', 'Solution' );
-	$add( 'text', 'case_solution_heading', 'Heading', 'The solution' );
-	$add( 'wysiwyg', 'case_solution', 'Body', 'Explain what Streamline Connect designed, supplied, manufactured, constructed, installed, tested or commissioned.', 'basic', 'Replace this prompt with approved case study content.' );
+	$add( 'tab', '', 'Not shown on the page' );
+	$add( 'text', 'case_kicker', 'Label', 'Project case study' );
+	$add( 'text', 'case_tagline', 'Tagline', 'Practical delivery. Proven capability. Connected outcomes.' );
+	$add( 'wysiwyg', 'case_heading', 'Heading', 'Use a clear, outcome-led heading of approximately 16 to 18 words.', 'inline', 'Outcome-led heading of approximately 16 to 18 words. Replace this prompt with approved case study content.' );
+	$add( 'text', 'case_snapshot_heading', 'Heading', 'Project snapshot' );
+	$add( 'text', 'case_project_label', 'Project label', 'Project' );
+	$add( 'text', 'case_project', 'Project', 'Project name and reference', 'basic', 'Project name and reference.' );
+	$add( 'text', 'case_location_label', 'Location label', 'Location' );
+	$add( 'text', 'case_background_heading', 'Background heading', 'Background' );
+	$add( 'text', 'case_challenge_heading', 'Challenge heading', 'The challenge' );
+	$add( 'wysiwyg', 'case_challenge', 'Challenge', 'Describe the delivery challenge, constraints, risks and why Streamline Connect was selected or suited to assist.', 'basic', 'Target: approximately 200 words. Replace this prompt with approved case study content.' );
+	$add( 'text', 'case_solution_heading', 'Solution heading', 'The solution' );
+	$add( 'wysiwyg', 'case_solution', 'Solution', 'Explain what Streamline Connect designed, supplied, manufactured, constructed, installed, tested or commissioned.', 'basic', 'Replace this prompt with approved case study content.' );
 	$add( 'text', 'case_detail_heading', 'Detail heading', 'Solution detail' );
 	$add( 'text', 'case_programme_label', 'Programme label', 'Programme' );
 	$add( 'wysiwyg', 'case_programme', 'Programme', 'What delivery timeframe or key milestones applied?', 'basic', 'Delivery timeframe or key milestones.' );
@@ -265,13 +268,9 @@ function slc_case_field_catalog() {
 	$add( 'wysiwyg', 'case_technical', 'Technical highlight', 'What technical achievement, innovation or difficult interface can be evidenced?', 'basic', 'A technical achievement, innovation, or difficult interface that can be evidenced.' );
 	$add( 'text', 'case_scope_label', 'Scope boundaries label', 'Scope boundaries' );
 	$add( 'wysiwyg', 'case_scope', 'Scope boundaries', 'What was delivered by Streamline Connect and what remained by others?', 'basic', 'What Streamline Connect delivered, and what remained with others.' );
-
-	$add( 'tab', '', 'Outcomes' );
-	$add( 'text', 'case_outcomes_heading', 'Heading', 'Outcomes' );
-	$add( 'wysiwyg', 'case_outcomes', 'Body', 'State measurable or verifiable results: safety, programme, operational reliability, reduced risk, improved connectivity or client value.', 'basic', 'Target: approximately 150 words. Replace this prompt with approved case study content.' );
-
-	$add( 'tab', '', 'Voices' );
-	$add( 'text', 'case_voices_heading', 'Heading', 'Project voices' );
+	$add( 'text', 'case_outcomes_heading', 'Outcomes heading', 'Outcomes' );
+	$add( 'wysiwyg', 'case_outcomes', 'Outcomes', 'State measurable or verifiable results: safety, programme, operational reliability, reduced risk, improved connectivity or client value.', 'basic', 'Target: approximately 150 words. Replace this prompt with approved case study content.' );
+	$add( 'text', 'case_voices_heading', 'Voices heading', 'Project voices' );
 	$add( 'text', 'case_client_quote_label', 'Client quote label', 'Client quote' );
 	$add( 'wysiwyg', 'case_client_quote', 'Client quote', 'Insert an approved quote of up to approximately 60 words.', 'basic', 'Approved client quote, up to approximately 60 words.' );
 	$add( 'text', 'case_client_name', 'Client name', 'Name' );
@@ -282,11 +281,6 @@ function slc_case_field_catalog() {
 	$add( 'text', 'case_streamline_name', 'Streamline Connect name', 'Name' );
 	$add( 'text', 'case_streamline_position', 'Streamline Connect position', 'Position' );
 	$add( 'text', 'case_streamline_organisation', 'Streamline Connect organisation', 'Organisation' );
-
-	$add( 'tab', '', 'Project PDF' );
-	$add( 'file', 'case_pdf', 'Project PDF', '', 'basic', 'Upload a PDF for this project. Only PDF files are accepted.' );
-	$add( 'text', 'case_pdf_label', 'PDF link label', 'Lorem ipsum dolor sit amet.' );
-	$add( 'text', 'case_other_heading', 'Other projects heading', 'Lorem ipsum dolor sit amet.' );
 
 	return $items;
 }

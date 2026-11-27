@@ -73,7 +73,7 @@ function slc_about_field_catalog() {
 	$add( 'text', 'about_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'about_breadcrumb_current', 'Breadcrumb current', 'About' );
 	$add( 'wysiwyg', 'about_heading', 'Heading', 'About Streamline', 'inline' );
-	$add( 'wysiwyg', 'about_standfirst', 'Standfirst', 'Streamline Connect is a Western Australian contractor delivering communications networks, power systems and modular infrastructure across Australia. Our crews work in remote areas and around live mine and rail operations. Our head office is in Belmont, with manufacturing at Embleton and our plant maintenance yard in High Wycombe.' );
+	$add( 'wysiwyg', 'about_standfirst', 'Standfirst', 'Streamline Connect delivers communications networks, power systems and modular infrastructure across Australia, including remote sites and live mine and rail operations. Our Belmont head office, Embleton manufacturing facility and High Wycombe plant maintenance yard are based in Western Australia.' );
 	$add( 'text', 'about_jump_label', 'Jump panel label', 'On this page' );
 	$add( 'text', 'about_jump_1', 'Jump link 1', 'Proximity to the work' );
 	$add( 'text', 'about_jump_2', 'Jump link 2', 'Our people' );

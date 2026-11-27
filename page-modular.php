@@ -15,10 +15,10 @@ get_header();
 		echo slc_picture(
 			array(
 				'field'         => 'modular_hero_image',
-				'file'          => 'images/facilities/hero.jpg',
+				'file'          => 'images/modular/hero.jpg',
 				'width'         => 1920,
 				'height'        => 800,
-				'alt'           => slc_plain( 'modular_hero_alt', __( 'A row of white modular rooms with air conditioners.', 'streamlineconnect' ) ),
+				'alt'           => slc_plain( 'modular_hero_alt', __( 'Zero Emission Rooms in front of the Streamline Connect shed.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',
@@ -36,10 +36,8 @@ get_header();
 			</nav>
 			<div class="hero-copy">
 				<div class="hero-text">
-					<h1><?php echo slc_inline( 'modular_heading', __( 'Modular Data Rooms with the groundwork covered', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Communication Equipment Rooms (CERs) and Modular Data Centres (MDCs) house critical communications and IT equipment. Their power, cooling and protection systems must meet the equipment’s requirements, while foundations and site connections need to be ready when the room arrives.
-
-Streamline brings these requirements into the project from the start. We manufacture both room types at Embleton, Western Australia, with our own civil, electrical and communications crews available to undertake the supporting site infrastructure. The people preparing the destination understand what the room needs, and the manufacturing team knows what awaits it on site.', 'streamlineconnect' ) ); ?></div>
+					<h1><?php echo slc_inline( 'modular_heading', __( 'Modular Infrastructure', 'streamlineconnect' ) ); ?></h1>
+					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Streamline designs and manufactures modular facilities for people, communications, computing and electrical infrastructure at Embleton, Western Australia. We integrate and test the specified systems before dispatch, transport and install the modules on site, and can undertake the supporting civil and service connections.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'modular_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
@@ -124,7 +122,7 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 		<div class="wrap">
 			<div class="section-intro">
 				<h2 class="section-heading" id="modular_projects" tabindex="-1"><?php echo slc_inline( 'modular_projects_heading', __( 'Modular projects', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'modular_projects_intro', __( 'See how Streamline applies its modular manufacturing and construction capability on projects, from factory fit-out to installation and site connections.', 'streamlineconnect' ) ); ?></div>
+				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore the facilities Streamline has supplied for remote operations and critical infrastructure. See the requirements behind each project, what the manufacturing team delivered and how the finished facility was installed.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
 		<article class="project">
@@ -156,7 +154,7 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 				</dl>
 			</div>
 		</article>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'Explore our projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'View our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">

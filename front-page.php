@@ -50,6 +50,13 @@ get_header();
 			</div>
 		</div>
 	</section>
+	<!-- What we deliver: heading, then three overlay cards. A card is a photograph, a title, a summary, and a text link. -->
+	<section class="section section--grey capabilities" aria-labelledby="<?php echo esc_attr( slc_content_id( 'capabilities_heading', 'what_we_deliver' ) ); ?>">
+		<div class="wrap">
+			<h2<?php echo slc_attr_html( 'capabilities_heading', 'section-heading', 'what_we_deliver' ); ?> data-reveal style="--i:0" tabindex="-1"><?php echo slc_inline( 'capabilities_heading', __( 'What we deliver', 'streamlineconnect' ) ); ?></h2>
+			<?php slc_the_capability_overlays(); ?>
+		</div>
+	</section>
 	<!-- Where we deliver: heading, then one row per sector. Each row is a name, a summary, and an arrow. -->
 	<section class="section sectors" aria-labelledby="<?php echo esc_attr( slc_content_id( 'sectors_heading', 'where_we_deliver' ) ); ?>">
 		<div class="wrap sectors-layout">
@@ -57,24 +64,6 @@ get_header();
 			<ul class="sector-list">
 				<?php foreach ( slc_sectors() as $sector_index => $sector ) : ?>
 					<li data-reveal style="--i:<?php echo esc_attr( (string) ( $sector_index + 1 ) ); ?>"><a class="sector" href="<?php echo esc_url( $sector['url'] ); ?>"><span<?php echo slc_attr_html( $sector['title_field'], 'sector-name' ); ?>><?php echo esc_html( $sector['title'] ); ?></span><span<?php echo slc_attr_html( $sector['text_field'], 'sector-text' ); ?>><?php echo esc_html( $sector['text'] ); ?></span><?php slc_icon( 'arrow-sector.svg' ); ?></a></li>
-				<?php endforeach; ?>
-			</ul>
-		</div>
-	</section>
-	<!-- What we deliver: heading, then three cards. Each card is a photo, a title, a summary, and a text link. -->
-	<section class="section section--grey capabilities" aria-labelledby="<?php echo esc_attr( slc_content_id( 'capabilities_heading', 'what_we_deliver' ) ); ?>">
-		<div class="wrap">
-			<h2<?php echo slc_attr_html( 'capabilities_heading', 'section-heading', 'what_we_deliver' ); ?> data-reveal style="--i:0" tabindex="-1"><?php echo slc_inline( 'capabilities_heading', __( 'What we deliver', 'streamlineconnect' ) ); ?></h2>
-			<ul class="card-grid">
-				<?php foreach ( slc_capabilities() as $card_index => $card ) : ?>
-					<li class="card" data-reveal style="--i:<?php echo esc_attr( (string) ( $card_index + 1 ) ); ?>">
-						<a class="card-media" href="<?php echo esc_url( $card['url'] ); ?>"><?php echo slc_picture( array( 'field' => $card['image_field'], 'file' => $card['image'], 'width' => 1200, 'height' => 800, 'alt' => $card['alt'], 'attr_field' => $card['image_field'] ) ); ?></a>
-						<div class="card-body">
-							<h3<?php echo slc_attr_html( $card['title_field'] ); ?>><a href="<?php echo esc_url( $card['url'] ); ?>"><?php echo esc_html( $card['title'] ); ?></a></h3>
-							<div<?php echo slc_attr_html( $card['text_field'] ); ?>><?php echo slc_rich( $card['text_field'], $card['text'] ); ?></div>
-							<a<?php echo slc_attr_html( $card['link_field'], 'text-link' ); ?> href="<?php echo esc_url( $card['url'] ); ?>"><?php echo esc_html( $card['link'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
-						</div>
-					</li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -192,6 +181,12 @@ get_header();
 					<?php endforeach; ?>
 				</ul>
 			</div>
+		</div>
+	</section>
+	<!-- The same three capability overlays again, without a heading, ahead of Built here. -->
+	<section class="section capabilities capabilities--repeat" aria-label="<?php esc_attr_e( 'Capabilities', 'streamlineconnect' ); ?>">
+		<div class="wrap">
+			<?php slc_the_capability_overlays( false ); ?>
 		</div>
 	</section>
 	<!-- Built here: statement and link on the left, photograph and product links on the right. A product link is a title, a short line, and an arrow. -->

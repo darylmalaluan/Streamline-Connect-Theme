@@ -15,10 +15,10 @@ get_header();
 		echo slc_picture(
 			array(
 				'field'         => 'projects_hero_image',
-				'file'          => 'images/projects/hero.jpg',
+				'file'          => 'images/projects/hero-outback.jpg',
 				'width'         => 1920,
 				'height'        => 729,
-				'alt'           => slc_plain( 'projects_hero_alt', __( 'Modular facilities and solar arrays on a remote site.', 'streamlineconnect' ) ),
+				'alt'           => slc_plain( 'projects_hero_alt', __( 'Modular buildings, a solar array, and a communications tower on red outback ground.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',

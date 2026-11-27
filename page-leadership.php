@@ -40,7 +40,7 @@ $slc_total  = count( $slc_people );
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'leadership_heading', __( 'Leadership', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'leadership_standfirst', __( 'Streamline’s people have experience across construction, telecommunications, electrical systems and modular manufacturing, developed on site, in project teams and in the factory. That expertise extends throughout the business to the people supervising worksites, solving technical problems and delivering projects firsthand. Our directors and senior managers oversee Streamline’s development, projects and commercial relationships.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'leadership_standfirst', __( 'Streamline’s leadership draws on experience in construction, telecommunications, electrical systems and modular manufacturing. Our directors and senior managers oversee projects and client relationships, working with supervisors and technical specialists who know the demands of delivery.', 'streamlineconnect' ) ); ?></div>
 				</div>
 			</div>
 		</div>

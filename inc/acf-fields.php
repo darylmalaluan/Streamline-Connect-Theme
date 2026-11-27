@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '31';
+	$version  = '33';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -59,99 +59,142 @@ function slc_register_fields() {
 	if ( ! empty( $existing['ID'] ) ) {
 		$group['ID'] = (int) $existing['ID'];
 	}
-	acf_import_field_group( $group );
+	slc_import_field_group( $group );
 
 	$theme = slc_theme_settings_field_group();
 	if ( ! empty( $settings['ID'] ) ) {
 		$theme['ID'] = (int) $settings['ID'];
 	}
-	acf_import_field_group( $theme );
+	slc_import_field_group( $theme );
 
 	$case_group = slc_case_study_field_group();
 	if ( ! empty( $case['ID'] ) ) {
 		$case_group['ID'] = (int) $case['ID'];
 	}
-	acf_import_field_group( $case_group );
+	slc_import_field_group( $case_group );
 
 	$about_group = slc_about_field_group();
 	if ( ! empty( $about['ID'] ) ) {
 		$about_group['ID'] = (int) $about['ID'];
 	}
-	acf_import_field_group( $about_group );
+	slc_import_field_group( $about_group );
 
 	$capabilities_group = slc_capabilities_field_group();
 	if ( ! empty( $caps['ID'] ) ) {
 		$capabilities_group['ID'] = (int) $caps['ID'];
 	}
-	acf_import_field_group( $capabilities_group );
+	slc_import_field_group( $capabilities_group );
 
 	$story_group = slc_story_field_group();
 	if ( ! empty( $story['ID'] ) ) {
 		$story_group['ID'] = (int) $story['ID'];
 	}
-	acf_import_field_group( $story_group );
+	slc_import_field_group( $story_group );
 
 	$comms_group = slc_communications_field_group();
 	if ( ! empty( $comms['ID'] ) ) {
 		$comms_group['ID'] = (int) $comms['ID'];
 	}
-	acf_import_field_group( $comms_group );
+	slc_import_field_group( $comms_group );
 
 	$facility_group = slc_facilities_field_group();
 	if ( ! empty( $facility['ID'] ) ) {
 		$facility_group['ID'] = (int) $facility['ID'];
 	}
-	acf_import_field_group( $facility_group );
+	slc_import_field_group( $facility_group );
 
 	$data_rooms_group = slc_data_rooms_field_group();
 	if ( ! empty( $rooms['ID'] ) ) {
 		$data_rooms_group['ID'] = (int) $rooms['ID'];
 	}
-	acf_import_field_group( $data_rooms_group );
+	slc_import_field_group( $data_rooms_group );
 
 	$modular_group = slc_modular_field_group();
 	if ( ! empty( $modular['ID'] ) ) {
 		$modular_group['ID'] = (int) $modular['ID'];
 	}
-	acf_import_field_group( $modular_group );
+	slc_import_field_group( $modular_group );
 
 	$leadership_group = slc_leadership_field_group();
 	if ( ! empty( $leaders['ID'] ) ) {
 		$leadership_group['ID'] = (int) $leaders['ID'];
 	}
-	acf_import_field_group( $leadership_group );
+	slc_import_field_group( $leadership_group );
 
 	$contact_group = slc_contact_field_group();
 	if ( ! empty( $contact['ID'] ) ) {
 		$contact_group['ID'] = (int) $contact['ID'];
 	}
-	acf_import_field_group( $contact_group );
+	slc_import_field_group( $contact_group );
 
 	$power_group = slc_power_field_group();
 	if ( ! empty( $power['ID'] ) ) {
 		$power_group['ID'] = (int) $power['ID'];
 	}
-	acf_import_field_group( $power_group );
+	slc_import_field_group( $power_group );
 
 	$privacy_group = slc_privacy_field_group();
 	if ( ! empty( $privacy['ID'] ) ) {
 		$privacy_group['ID'] = (int) $privacy['ID'];
 	}
-	acf_import_field_group( $privacy_group );
+	slc_import_field_group( $privacy_group );
 
 	$terms_group = slc_terms_field_group();
 	if ( ! empty( $terms['ID'] ) ) {
 		$terms_group['ID'] = (int) $terms['ID'];
 	}
-	acf_import_field_group( $terms_group );
+	slc_import_field_group( $terms_group );
 
 	$projects_group = slc_projects_field_group();
 	if ( ! empty( $projects['ID'] ) ) {
 		$projects_group['ID'] = (int) $projects['ID'];
 	}
-	acf_import_field_group( $projects_group );
+	slc_import_field_group( $projects_group );
 
 	update_option( 'slc_field_group_version', $version, false );
+}
+
+/**
+ * Import a field group and drop tabs that are no longer in its definition.
+ *
+ * @param array<string, mixed> $group Field group.
+ */
+function slc_import_field_group( $group ) {
+	$imported = acf_import_field_group( $group );
+	$group_id = is_array( $imported ) && ! empty( $imported['ID'] ) ? (int) $imported['ID'] : (int) ( $group['ID'] ?? 0 );
+	if ( ! $group_id || empty( $group['fields'] ) || ! is_array( $group['fields'] ) ) {
+		return;
+	}
+
+	$keep = array();
+	foreach ( $group['fields'] as $field ) {
+		if ( ! empty( $field['key'] ) ) {
+			$keep[ $field['key'] ] = true;
+		}
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'      => 'acf-field',
+			'post_parent'    => $group_id,
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
+		)
+	);
+
+	$seen = array();
+	foreach ( $posts as $post ) {
+		$key = (string) $post->post_name;
+		if ( isset( $keep[ $key ] ) && ! isset( $seen[ $key ] ) ) {
+			$seen[ $key ] = true;
+			continue;
+		}
+		if ( function_exists( 'acf_delete_field' ) ) {
+			acf_delete_field( $post->ID );
+		}
+	}
 }
 
 /**
@@ -411,14 +454,6 @@ function slc_field_catalog() {
 	}
 	$add( 'text', 'discuss_hero_label', 'Hero button', 'Discuss your project' );
 
-	$add( 'tab', '', 'Where we deliver' );
-	$add( 'wysiwyg', 'sectors_heading', 'Heading', 'Where we deliver', 'inline' );
-	foreach ( slc_sectors() as $sector ) {
-		$add( 'text', $sector['title_field'], $sector['title'], $sector['title'] );
-		$add( 'text', $sector['text_field'], $sector['title'] . ' description', $sector['text'] );
-		$add( 'text', str_replace( '_title', '_url', $sector['title_field'] ), $sector['title'] . ' link', '', 'basic', true );
-	}
-
 	$add( 'tab', '', 'What we deliver' );
 	$add( 'wysiwyg', 'capabilities_heading', 'Heading', 'What we deliver', 'inline' );
 	foreach ( slc_capabilities() as $card ) {
@@ -428,6 +463,14 @@ function slc_field_catalog() {
 		$add( 'wysiwyg', $card['text_field'], $card['title'] . ' description', $card['text'] );
 		$add( 'text', $card['link_field'], $card['title'] . ' link label', $card['link'] );
 		$add( 'text', str_replace( '_title', '_url', $card['title_field'] ), $card['title'] . ' link', '', 'basic', true );
+	}
+
+	$add( 'tab', '', 'Where we deliver' );
+	$add( 'wysiwyg', 'sectors_heading', 'Heading', 'Where we deliver', 'inline' );
+	foreach ( slc_sectors() as $sector ) {
+		$add( 'text', $sector['title_field'], $sector['title'], $sector['title'] );
+		$add( 'text', $sector['text_field'], $sector['title'] . ' description', $sector['text'] );
+		$add( 'text', str_replace( '_title', '_url', $sector['title_field'] ), $sector['title'] . ' link', '', 'basic', true );
 	}
 
 	$add( 'tab', '', 'Why Streamline' );

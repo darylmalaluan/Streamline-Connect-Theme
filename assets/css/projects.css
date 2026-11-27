@@ -31,6 +31,10 @@
 	color: var(--navy-200);
 }
 
+.projects-hero .hero-photo {
+	object-position: center center;
+}
+
 .projects-hero .hero-text {
 	max-width: 892px;
 }

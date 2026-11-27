@@ -214,9 +214,7 @@ function slc_power_field_catalog() {
 	$add( 'text', 'power_breadcrumb_parent', 'Breadcrumb parent', 'Capabilities' );
 	$add( 'text', 'power_breadcrumb_current', 'Breadcrumb current', 'Power & Energy' );
 	$add( 'wysiwyg', 'power_heading', 'Heading', 'Power systems backed<br>by construction and manufacturing', 'inline' );
-	$add( 'wysiwyg', 'power_standfirst', 'Standfirst', 'We install and upgrade low-voltage electrical infrastructure and deliver renewable, hybrid and stand-alone remote power systems, including monitoring and control. Streamline’s electricians work alongside our civil crews preparing sites and the technicians fitting out modular facilities. They understand the groundworks, equipment connections and maintenance access that an electrical installation depends on.
-
-Planning around those requirements before equipment reaches site reduces the risk of difficult, costly alterations after installation.' );
+	$add( 'wysiwyg', 'power_standfirst', 'Standfirst', 'Streamline installs and upgrades low-voltage, renewable, hybrid and stand-alone power systems, including monitoring and control. Our electrical and civil crews understand the groundworks, equipment connections and maintenance access required, allowing us to resolve site requirements before installation.' );
 	$add( 'text', 'power_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_power_jumps() as $jump ) {
 		$add( 'text', $jump['field'], $jump['label'], $jump['label'] );

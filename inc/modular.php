@@ -80,14 +80,12 @@ function slc_modular_field_catalog() {
 
 	$add( 'tab', '', 'Modular hero' );
 	$add( 'image', 'modular_hero_image', 'Photograph', '', 'basic', 'Modular rooms behind the headline.' );
-	$add( 'text', 'modular_hero_alt', 'Photograph description', 'A row of white modular rooms with air conditioners.' );
+	$add( 'text', 'modular_hero_alt', 'Photograph description', 'Zero Emission Rooms in front of the Streamline Connect shed.' );
 	$add( 'text', 'modular_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'modular_breadcrumb_parent', 'Breadcrumb parent', 'Capabilities' );
 	$add( 'text', 'modular_breadcrumb_current', 'Breadcrumb current', 'Modular Infrastructure' );
-	$add( 'wysiwyg', 'modular_heading', 'Heading', 'Modular Data Rooms with the groundwork covered', 'inline' );
-	$add( 'wysiwyg', 'modular_standfirst', 'Standfirst', 'Communication Equipment Rooms (CERs) and Modular Data Centres (MDCs) house critical communications and IT equipment. Their power, cooling and protection systems must meet the equipment’s requirements, while foundations and site connections need to be ready when the room arrives.
-
-Streamline brings these requirements into the project from the start. We manufacture both room types at Embleton, Western Australia, with our own civil, electrical and communications crews available to undertake the supporting site infrastructure. The people preparing the destination understand what the room needs, and the manufacturing team knows what awaits it on site.' );
+	$add( 'wysiwyg', 'modular_heading', 'Heading', 'Modular Infrastructure', 'inline' );
+	$add( 'wysiwyg', 'modular_standfirst', 'Standfirst', 'Streamline designs and manufactures modular facilities for people, communications, computing and electrical infrastructure at Embleton, Western Australia. We integrate and test the specified systems before dispatch, transport and install the modules on site, and can undertake the supporting civil and service connections.' );
 	$add( 'text', 'modular_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_modular_jump_defaults() as $index => $jump ) {
 		$add( 'text', 'modular_jump_' . ( $index + 1 ), 'Jump link ' . ( $index + 1 ), $jump['label'] );
@@ -120,7 +118,7 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 
 	$add( 'tab', '', 'Modular projects' );
 	$add( 'wysiwyg', 'modular_projects_heading', 'Heading', 'Modular projects', 'inline' );
-	$add( 'wysiwyg', 'modular_projects_intro', 'Intro', 'See how Streamline applies its modular manufacturing and construction capability on projects, from factory fit-out to installation and site connections.' );
+	$add( 'wysiwyg', 'modular_projects_intro', 'Intro', 'Explore the facilities Streamline has supplied for remote operations and critical infrastructure. See the requirements behind each project, what the manufacturing team delivered and how the finished facility was installed.' );
 	$add( 'image', 'modular_project_image', 'Photograph' );
 	$add( 'text', 'modular_project_alt', 'Photograph description', 'Zero Emission Rooms lined along a red-dirt track at sunset.' );
 	$add( 'text', 'modular_project_title', 'Title', 'Rio Tinto rail operations' );
@@ -130,11 +128,11 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 	$add( 'text', 'modular_project_sector', 'Sector', 'Mining and resources' );
 	$add( 'text', 'modular_project_client', 'Client', 'Mining operator' );
 	$add( 'text', 'modular_project_location', 'Location', 'Pilbara, WA' );
-	$add( 'text', 'modular_projects_bar', 'Section button', 'Explore our projects' );
+	$add( 'text', 'modular_projects_bar', 'Section button', 'View our projects.' );
 	$add( 'text', 'modular_projects_url', 'Section button link', '/projects/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular enquiry' );
-	$add( 'wysiwyg', 'modular_enquiry_heading', 'Heading', 'Discuss your<br>Data Room project', 'inline' );
+	$add( 'wysiwyg', 'modular_enquiry_heading', 'Heading', 'Tell us about your project', 'inline' );
 	$add( 'wysiwyg', 'modular_enquiry_body', 'Body', 'Tell us what infrastructure you’re planning, where the room will operate and what services are already available. We’ll work through the manufacturing requirements and any site works needed for installation.' );
 	$add( 'text', 'modular_enquiry_label', 'Button', 'Discuss your project' );
 
@@ -321,7 +319,7 @@ function slc_seed_modular_images() {
 	}
 
 	$assets = array(
-		'modular_hero_image'    => array( 'images/facilities/hero.jpg', 'Modular Infrastructure hero, modular rooms' ),
+		'modular_hero_image'    => array( 'images/modular/hero.jpg', 'Modular Infrastructure hero, Zero Emission Rooms' ),
 		'modular_panel_1_image' => array( 'images/modular/panel-1.jpg', 'Modular Infrastructure, Zero Emission Room' ),
 		'modular_panel_2_image' => array( 'images/modular/panel-2.png', 'Modular Infrastructure, communication equipment' ),
 		'modular_panel_3_image' => array( 'images/modular/panel-3.jpg', 'Modular Infrastructure, modular data centre' ),

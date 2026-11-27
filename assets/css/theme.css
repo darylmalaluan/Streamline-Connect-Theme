@@ -1179,6 +1179,16 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	width: 20px;
 }
 
+/* Anchor arrows turn to point down the page. The Discuss button keeps its plus icon. */
+.jump li a .icon {
+	transition: transform var(--duration) var(--ease);
+}
+
+.jump li a:hover .icon,
+.jump li a:focus-visible .icon {
+	transform: rotate(90deg);
+}
+
 .jump .btn .icon {
 	height: 12px;
 	width: 12px;
@@ -1268,19 +1278,124 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	}
 }
 
-/* Arrow at the end of a sector row. */
+/* Arrow at the end of a sector row. It turns up-right on hover. */
 .sector .icon {
 	height: 16px;
+	transition: transform var(--duration) var(--ease);
 	width: 16px;
 }
 
-.sector:hover, .sector:focus-visible {
-	background: var(--grey-100);
+.sector:hover .icon,
+.sector:focus-visible .icon {
+	transform: rotate(-45deg);
 }
 
 /* Space under the What we deliver heading. */
 .capabilities .section-heading {
 	margin-bottom: var(--space-16);
+}
+
+/* The second capability band has no heading. Its padding is the page gutter. */
+.capabilities--repeat.section {
+	padding: var(--gutter) 0;
+}
+
+/* Three overlay cards. The photograph fills the card and the copy sits on the scrim. */
+.deliver-cards {
+	display: grid;
+	gap: var(--space-6);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.deliver-card {
+	color: var(--white);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	justify-content: flex-end;
+	min-height: 776px;
+	overflow: hidden;
+	padding: var(--space-8);
+	position: relative;
+	text-decoration: none;
+}
+
+.deliver-card:focus-visible {
+	outline: var(--focus-width) solid var(--orange-500);
+	outline-offset: var(--focus-offset);
+}
+
+.deliver-card-photo {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+}
+
+.deliver-card::after {
+	background: linear-gradient(to top, rgb(17 16 54 / 75%), rgb(17 16 54 / 0%));
+	content: "";
+	inset: 0;
+	position: absolute;
+}
+
+.deliver-card h3,
+.deliver-card-text,
+.deliver-card .text-link {
+	position: relative;
+	z-index: 1;
+}
+
+.deliver-card h3 {
+	color: var(--white);
+	font-family: var(--font-display);
+	font-size: var(--text-5xl);
+	font-weight: var(--weight-bold);
+	letter-spacing: var(--track-tight);
+	line-height: var(--leading-snug);
+}
+
+.deliver-card-text,
+.deliver-card-text p {
+	color: var(--white);
+	font-size: var(--text-lg);
+	line-height: 1.55;
+	margin: 0;
+}
+
+.deliver-card .text-link {
+	align-self: flex-start;
+	margin-top: var(--space-2);
+	min-height: 0;
+}
+
+.deliver-card:hover .text-link,
+.deliver-card:focus-visible .text-link {
+	color: var(--orange-500);
+}
+
+.deliver-card:hover .text-link .icon,
+.deliver-card:focus-visible .text-link .icon {
+	transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+	.deliver-cards {
+		grid-template-columns: 1fr;
+	}
+
+	.deliver-card {
+		min-height: 560px;
+	}
+
+	.deliver-card-text,
+	.deliver-card-text p {
+		font-size: var(--text-md);
+	}
 }
 
 /* Three capability cards. */
@@ -2019,11 +2134,17 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	text-decoration: none;
 }
 
-/* Arrow on a Built here product link. */
+/* Arrow on a Built here product link. It turns up-right on hover, like a sector row. */
 .product-links a .icon {
 	height: 20px;
 	margin-top: var(--space-0_5);
+	transition: transform var(--duration) var(--ease);
 	width: 20px;
+}
+
+.product-links a:hover .icon,
+.product-links a:focus-visible .icon {
+	transform: rotate(-45deg);
 }
 
 /* Built here product name. */
