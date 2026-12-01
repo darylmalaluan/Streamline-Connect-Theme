@@ -95,7 +95,12 @@ function slc_raw( $key ) {
 		return null;
 	}
 
-	$post_id = function_exists( 'slc_is_theme_setting' ) && slc_is_theme_setting( $key ) ? slc_settings_post_id() : slc_context_id();
+	$post_id = slc_context_id();
+	if ( function_exists( 'slc_is_theme_setting' ) && slc_is_theme_setting( $key ) ) {
+		$post_id = slc_settings_post_id();
+	} elseif ( function_exists( 'slc_is_global_section' ) && slc_is_global_section( $key ) ) {
+		$post_id = slc_global_sections_post_id();
+	}
 	if ( ! $post_id ) {
 		return null;
 	}

@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '33';
+	$version  = '37';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -49,9 +49,10 @@ function slc_register_fields() {
 	$privacy  = acf_get_field_group( 'group_slc_privacy' );
 	$terms    = acf_get_field_group( 'group_slc_terms' );
 	$projects = acf_get_field_group( 'group_slc_projects' );
+	$global   = acf_get_field_group( 'group_slc_global_sections' );
 	$taxonomy = function_exists( 'acf_get_taxonomy' ) ? acf_get_taxonomy( 'taxonomy_slc_project_category' ) : array();
 	$taxonomy = is_array( $taxonomy ) ? $taxonomy : array();
-	if ( get_option( 'slc_field_group_version' ) === $version && ! empty( $existing['ID'] ) && ! empty( $settings['ID'] ) && ! empty( $case['ID'] ) && ! empty( $about['ID'] ) && ! empty( $caps['ID'] ) && ! empty( $story['ID'] ) && ! empty( $comms['ID'] ) && ! empty( $facility['ID'] ) && ! empty( $rooms['ID'] ) && ! empty( $modular['ID'] ) && ! empty( $leaders['ID'] ) && ! empty( $contact['ID'] ) && ! empty( $power['ID'] ) && ! empty( $privacy['ID'] ) && ! empty( $terms['ID'] ) && ! empty( $projects['ID'] ) && ! empty( $taxonomy['ID'] ) ) {
+	if ( get_option( 'slc_field_group_version' ) === $version && ! empty( $existing['ID'] ) && ! empty( $settings['ID'] ) && ! empty( $case['ID'] ) && ! empty( $about['ID'] ) && ! empty( $caps['ID'] ) && ! empty( $story['ID'] ) && ! empty( $comms['ID'] ) && ! empty( $facility['ID'] ) && ! empty( $rooms['ID'] ) && ! empty( $modular['ID'] ) && ! empty( $leaders['ID'] ) && ! empty( $contact['ID'] ) && ! empty( $power['ID'] ) && ! empty( $privacy['ID'] ) && ! empty( $terms['ID'] ) && ! empty( $projects['ID'] ) && ! empty( $global['ID'] ) && ! empty( $taxonomy['ID'] ) ) {
 		return;
 	}
 
@@ -150,6 +151,12 @@ function slc_register_fields() {
 		$projects_group['ID'] = (int) $projects['ID'];
 	}
 	slc_import_field_group( $projects_group );
+
+	$global_group = slc_global_sections_field_group();
+	if ( ! empty( $global['ID'] ) ) {
+		$global_group['ID'] = (int) $global['ID'];
+	}
+	slc_import_field_group( $global_group );
 
 	update_option( 'slc_field_group_version', $version, false );
 }
@@ -278,6 +285,17 @@ function slc_collect_fields( $scope ) {
 				$field['instructions'] = $notes;
 			}
 			$fields[] = $field;
+		} elseif ( 'message' === $item['type'] ) {
+			$fields[] = array(
+				'key'       => $key,
+				'label'     => 'Section Screenshot',
+				'name'      => $item['name'],
+				'type'      => 'message',
+				'message'   => 'Preview',
+				'new_lines' => '',
+				'esc_html'  => 0,
+				'wrapper'   => array( 'class' => 'slc-global-preview' ),
+			);
 		} else {
 			$field = array(
 				'key'           => $key,
@@ -409,7 +427,7 @@ function slc_field_catalog() {
 	$add( 'text', 'discuss_header_label', 'Header button', 'Discuss your project', 'basic', false, 'theme' );
 	$add( 'text', 'discuss_url', 'Discuss your project link', '/contact/', 'basic', true, 'theme' );
 
-	$add( 'tab', '', 'Menu', '', 'basic', false, 'theme' );
+	$add( 'tab', '', 'Capabilities Menu', '', 'basic', false, 'theme' );
 	$add( 'text', 'menu_title', 'Title', 'Capabilities', 'basic', false, 'theme' );
 	$menu = slc_capability_menu();
 	$add( 'wysiwyg', 'menu_intro', 'Intro', $menu['intro'], 'basic', false, 'theme' );
@@ -473,29 +491,31 @@ function slc_field_catalog() {
 		$add( 'text', str_replace( '_title', '_url', $sector['title_field'] ), $sector['title'] . ' link', '', 'basic', true );
 	}
 
-	$add( 'tab', '', 'Why Streamline' );
-	$add( 'wysiwyg', 'why_heading', 'Heading', 'Why Streamline', 'inline' );
+	$add( 'tab', '', 'Why Streamline', '', 'basic', false, 'global' );
+	$add( 'message', 'global_why_preview', '', 'why-streamline.png', 'basic', false, 'global' );
+	$add( 'wysiwyg', 'why_heading', 'Heading', 'Why Streamline', 'inline', false, 'global' );
 	foreach ( slc_reasons() as $reason ) {
-		$add( 'text', $reason['index_field'], $reason['title'] . ' number', $reason['index'] );
-		$add( 'text', $reason['title_field'], $reason['title'], $reason['title'] );
-		$add( 'wysiwyg', $reason['text_field'], $reason['title'] . ' body', $reason['text'] );
+		$add( 'text', $reason['index_field'], $reason['title'] . ' number', $reason['index'], 'basic', false, 'global' );
+		$add( 'text', $reason['title_field'], $reason['title'], $reason['title'], 'basic', false, 'global' );
+		$add( 'wysiwyg', $reason['text_field'], $reason['title'] . ' body', $reason['text'], 'basic', false, 'global' );
 	}
 	foreach ( slc_stats() as $stat ) {
-		$add( 'text', $stat['prefix_field'], $stat['label'] . ' prefix', $stat['prefix'] );
-		$add( 'text', $stat['figure_field'], $stat['label'] . ' figure', $stat['figure'] );
-		$add( 'text', $stat['suffix_field'], $stat['label'] . ' suffix', $stat['suffix'] );
-		$add( 'text', $stat['label_field'], $stat['label'], $stat['label'] );
+		$add( 'text', $stat['prefix_field'], $stat['label'] . ' prefix', $stat['prefix'], 'basic', false, 'global' );
+		$add( 'text', $stat['figure_field'], $stat['label'] . ' figure', $stat['figure'], 'basic', false, 'global' );
+		$add( 'text', $stat['suffix_field'], $stat['label'] . ' suffix', $stat['suffix'], 'basic', false, 'global' );
+		$add( 'text', $stat['label_field'], $stat['label'], $stat['label'], 'basic', false, 'global' );
 	}
 
-	$add( 'tab', '', 'How we deliver' );
-	$add( 'wysiwyg', 'delivery_heading', 'Heading', 'How We Deliver', 'inline' );
-	$add( 'wysiwyg', 'delivery_intro', 'Intro', 'Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We’ll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.' ); // HOME-FIGMA-UPDATE
+	$add( 'tab', '', 'How we deliver', '', 'basic', false, 'global' );
+	$add( 'message', 'global_delivery_preview', '', 'how-we-deliver.png', 'basic', false, 'global' );
+	$add( 'wysiwyg', 'delivery_heading', 'Heading', 'How We Deliver', 'inline', false, 'global' );
+	$add( 'wysiwyg', 'delivery_intro', 'Intro', 'Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We’ll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.', 'basic', false, 'global' );
 	foreach ( slc_stages() as $stage ) {
-		$add( 'text', $stage['index_field'], $stage['title'] . ' number', $stage['index'] );
-		$add( 'text', $stage['title_field'], $stage['title'], $stage['title'] );
-		$add( 'wysiwyg', $stage['text_field'], $stage['title'] . ' body', $stage['text'] );
+		$add( 'text', $stage['index_field'], $stage['title'] . ' number', $stage['index'], 'basic', false, 'global' );
+		$add( 'text', $stage['title_field'], $stage['title'], $stage['title'], 'basic', false, 'global' );
+		$add( 'wysiwyg', $stage['text_field'], $stage['title'] . ' body', $stage['text'], 'basic', false, 'global' );
 	}
-	$add( 'text', 'discuss_delivery_label', 'Section button', 'Discuss your project' );
+	$add( 'text', 'discuss_delivery_label', 'Section button', 'Discuss your project', 'basic', false, 'global' );
 
 	$add( 'tab', '', 'Projects' );
 	$add( 'wysiwyg', 'projects_heading', 'Heading', 'Related projects', 'inline' );
@@ -1006,10 +1026,40 @@ function slc_projects_field_group() {
 	);
 }
 
+/**
+ * How We Deliver and Why Streamline. Shared by every page that shows them.
+ *
+ * @return array<string, mixed>
+ */
+function slc_global_sections_field_group() {
+	return array(
+		'key'                   => 'group_slc_global_sections',
+		'title'                 => 'Global Sections',
+		'fields'                => slc_collect_fields( 'global' ),
+		'location'              => array(
+			array(
+				array(
+					'param'    => 'post_type',
+					'operator' => '==',
+					'value'    => 'slc_settings',
+				),
+			),
+		),
+		'position'              => 'normal',
+		'style'                 => 'default',
+		'label_placement'       => 'top',
+		'instruction_placement' => 'label',
+		'active'                => true,
+	);
+}
 add_action( 'init', 'slc_register_settings_type' );
 add_action( 'admin_menu', 'slc_theme_settings_menu' );
-add_action( 'load-appearance_page_slc-theme-settings', 'slc_theme_settings_form_head' );
+add_action( 'admin_menu', 'slc_global_sections_menu' );
+add_action( 'load-toplevel_page_slc-theme-settings', 'slc_theme_settings_form_head' );
+add_action( 'load-toplevel_page_slc-global-sections', 'slc_theme_settings_form_head' );
 add_action( 'acf/init', 'slc_seed_theme_logos', 30 );
+add_filter( 'acf/prepare_field/name=global_why_preview', 'slc_global_preview_field' );
+add_filter( 'acf/prepare_field/name=global_delivery_preview', 'slc_global_preview_field' );
 add_filter( 'upload_mimes', 'slc_allow_svg_upload' );
 add_filter( 'wp_check_filetype_and_ext', 'slc_allow_svg_filetype', 10, 4 );
 
@@ -1090,6 +1140,158 @@ function slc_is_theme_setting( $key ) {
 	}
 
 	return 0 === strpos( $key, 'nav_' ) || 0 === strpos( $key, 'menu_' );
+}
+
+/**
+ * How We Deliver and Why Streamline are read from Global Sections.
+ *
+ * @param string $key Field name.
+ * @return bool
+ */
+function slc_is_global_section( $key ) {
+	$key = preg_replace( '/_(class|id)$/', '', (string) $key );
+
+	if ( in_array( $key, array( 'why_heading', 'delivery_heading', 'delivery_intro', 'discuss_delivery_label' ), true ) ) {
+		return true;
+	}
+
+	return 1 === preg_match( '/^(reason|stat|stage)_\d+_/', $key );
+}
+
+/**
+ * The record that stores How We Deliver and Why Streamline.
+ *
+ * @return int
+ */
+function slc_global_sections_post_id() {
+	$id = (int) get_option( 'slc_global_sections_id' );
+	if ( $id && 'slc_settings' === get_post_type( $id ) ) {
+		return $id;
+	}
+
+	$id = wp_insert_post(
+		array(
+			'post_type'   => 'slc_settings',
+			'post_status' => 'publish',
+			'post_title'  => 'Global sections',
+		)
+	);
+	if ( is_wp_error( $id ) || ! $id ) {
+		return 0;
+	}
+
+	update_option( 'slc_global_sections_id', (int) $id, false );
+	return (int) $id;
+}
+
+/**
+ * Static picture at the top of a Global Sections tab.
+ *
+ * @param array<string, mixed> $field Field settings.
+ * @return array<string, mixed>
+ */
+function slc_global_preview_field( $field ) {
+	$delivery = 'field_slc_global_delivery_preview' === $field['key'];
+	$file     = $delivery ? 'how-we-deliver.png' : 'why-streamline.png';
+	$alt      = $delivery ? __( 'How We Deliver section', 'streamlineconnect' ) : __( 'Why Streamline section', 'streamlineconnect' );
+	$url      = get_theme_file_uri( 'assets/images/admin/' . $file );
+	$field['label']   = __( 'Section Screenshot', 'streamlineconnect' );
+	$field['message'] = '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '">';
+
+	return $field;
+}
+
+add_action( 'acf/init', 'slc_seed_global_sections', 50 );
+
+/**
+ * Field names edited under Global Sections.
+ *
+ * @return string[]
+ */
+function slc_global_section_fields() {
+	$keys = array( 'why_heading', 'delivery_heading', 'delivery_intro', 'discuss_delivery_label' );
+	foreach ( array( 'reason', 'stage' ) as $prefix ) {
+		for ( $n = 1; $n <= 6; $n++ ) {
+			foreach ( array( 'index', 'title', 'text' ) as $part ) {
+				$keys[] = "{$prefix}_{$n}_{$part}";
+			}
+		}
+	}
+	for ( $n = 1; $n <= 5; $n++ ) {
+		foreach ( array( 'prefix', 'figure', 'suffix', 'label' ) as $part ) {
+			$keys[] = "stat_{$n}_{$part}";
+		}
+	}
+
+	return $keys;
+}
+
+/**
+ * Carry the Home copies of these blocks into Global Sections once.
+ */
+function slc_seed_global_sections() {
+	if ( '1' === get_option( 'slc_global_sections_copied' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$global = slc_global_sections_post_id();
+	$front  = (int) get_option( 'page_on_front' );
+	if ( ! $global || ! $front ) {
+		return;
+	}
+
+	foreach ( slc_global_section_fields() as $key ) {
+		$current = get_post_meta( $global, $key, true );
+		if ( is_string( $current ) && '' !== trim( wp_strip_all_tags( $current ) ) ) {
+			continue;
+		}
+		$saved = get_post_meta( $front, $key, true );
+		if ( ! is_string( $saved ) || '' === trim( wp_strip_all_tags( $saved ) ) ) {
+			continue;
+		}
+		update_field( $key, $saved, $global );
+	}
+
+	update_option( 'slc_global_sections_copied', '1', false );
+}
+
+/**
+ * Dashboard → Global Sections.
+ */
+function slc_global_sections_menu() {
+	add_menu_page(
+		__( 'Global Sections', 'streamlineconnect' ),
+		__( 'Global Sections', 'streamlineconnect' ),
+		'edit_theme_options',
+		'slc-global-sections',
+		'slc_render_global_sections',
+		'dashicons-layout',
+		58
+	);
+}
+
+/**
+ * How We Deliver and Why Streamline editor.
+ */
+function slc_render_global_sections() {
+	if ( ! function_exists( 'acf_form' ) ) {
+		echo '<div class="wrap"><h1>' . esc_html__( 'Global Sections', 'streamlineconnect' ) . '</h1><p>' . esc_html__( 'Advanced Custom Fields needs to be active.', 'streamlineconnect' ) . '</p></div>';
+		return;
+	}
+
+	echo '<div class="wrap">';
+	echo '<h1>' . esc_html__( 'Global Sections', 'streamlineconnect' ) . '</h1>';
+	echo '<p>' . esc_html__( 'How We Deliver and Why Streamline are shared by every page that shows them. Each tab starts with a reference picture of that section. The picture does not change when you save.', 'streamlineconnect' ) . '</p>';
+	echo '<style>.slc-global-preview .acf-label{margin-bottom:8px}.slc-global-preview .acf-label label{font-weight:600}.slc-global-preview img{display:block;width:100%;max-width:720px;height:auto;border:1px solid #d9dee5;background:#fff}</style>';
+	acf_form(
+		array(
+			'post_id'         => slc_global_sections_post_id(),
+			'field_groups'    => array( 'group_slc_global_sections' ),
+			'submit_value'    => __( 'Save global sections', 'streamlineconnect' ),
+			'updated_message' => __( 'Global sections saved.', 'streamlineconnect' ),
+		)
+	);
+	echo '</div>';
 }
 
 /**
@@ -1197,15 +1399,17 @@ function slc_seed_theme_logos() {
 }
 
 /**
- * Appearance → Theme settings.
+ * Dashboard menu, directly above Global Sections.
  */
 function slc_theme_settings_menu() {
-	add_theme_page(
+	add_menu_page(
 		__( 'Theme settings', 'streamlineconnect' ),
 		__( 'Theme settings', 'streamlineconnect' ),
 		'edit_theme_options',
 		'slc-theme-settings',
-		'slc_render_theme_settings'
+		'slc_render_theme_settings',
+		'dashicons-admin-customizer',
+		57
 	);
 }
 
