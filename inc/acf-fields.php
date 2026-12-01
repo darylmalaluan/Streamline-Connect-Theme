@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '37';
+	$version  = '38';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -219,6 +219,19 @@ function slc_collect_fields( $scope ) {
 				'label' => $item['label'],
 				'type'  => 'tab',
 			);
+			if ( 'Not shown on the page' !== $item['label'] ) {
+				$slug     = sanitize_key( $item['scope'] . '_' . $item['label'] );
+				$fields[] = array(
+					'key'       => 'field_slc_preview_' . $slug,
+					'label'     => 'Section Screenshot',
+					'name'      => 'preview_' . $slug,
+					'type'      => 'message',
+					'message'   => 'Preview',
+					'new_lines' => '',
+					'esc_html'  => 0,
+					'wrapper'   => array( 'class' => 'slc-global-preview' ),
+				);
+			}
 			continue;
 		}
 
@@ -288,13 +301,12 @@ function slc_collect_fields( $scope ) {
 		} elseif ( 'message' === $item['type'] ) {
 			$fields[] = array(
 				'key'       => $key,
-				'label'     => 'Section Screenshot',
+				'label'     => $item['label'],
 				'name'      => $item['name'],
 				'type'      => 'message',
-				'message'   => 'Preview',
+				'message'   => $item['default'],
 				'new_lines' => '',
 				'esc_html'  => 0,
-				'wrapper'   => array( 'class' => 'slc-global-preview' ),
 			);
 		} else {
 			$field = array(
@@ -492,7 +504,6 @@ function slc_field_catalog() {
 	}
 
 	$add( 'tab', '', 'Why Streamline', '', 'basic', false, 'global' );
-	$add( 'message', 'global_why_preview', '', 'why-streamline.png', 'basic', false, 'global' );
 	$add( 'wysiwyg', 'why_heading', 'Heading', 'Why Streamline', 'inline', false, 'global' );
 	foreach ( slc_reasons() as $reason ) {
 		$add( 'text', $reason['index_field'], $reason['title'] . ' number', $reason['index'], 'basic', false, 'global' );
@@ -507,7 +518,6 @@ function slc_field_catalog() {
 	}
 
 	$add( 'tab', '', 'How we deliver', '', 'basic', false, 'global' );
-	$add( 'message', 'global_delivery_preview', '', 'how-we-deliver.png', 'basic', false, 'global' );
 	$add( 'wysiwyg', 'delivery_heading', 'Heading', 'How We Deliver', 'inline', false, 'global' );
 	$add( 'wysiwyg', 'delivery_intro', 'Intro', 'Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We’ll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.', 'basic', false, 'global' );
 	foreach ( slc_stages() as $stage ) {
@@ -1058,8 +1068,8 @@ add_action( 'admin_menu', 'slc_global_sections_menu' );
 add_action( 'load-toplevel_page_slc-theme-settings', 'slc_theme_settings_form_head' );
 add_action( 'load-toplevel_page_slc-global-sections', 'slc_theme_settings_form_head' );
 add_action( 'acf/init', 'slc_seed_theme_logos', 30 );
-add_filter( 'acf/prepare_field/name=global_why_preview', 'slc_global_preview_field' );
-add_filter( 'acf/prepare_field/name=global_delivery_preview', 'slc_global_preview_field' );
+add_action( 'admin_head', 'slc_section_preview_css' );
+add_filter( 'acf/prepare_field/type=message', 'slc_section_preview_field' );
 add_filter( 'upload_mimes', 'slc_allow_svg_upload' );
 add_filter( 'wp_check_filetype_and_ext', 'slc_allow_svg_filetype', 10, 4 );
 
@@ -1185,18 +1195,33 @@ function slc_global_sections_post_id() {
 }
 
 /**
- * Static picture at the top of a Global Sections tab.
+ * Show the section reference pictures on every edit screen.
+ */
+function slc_section_preview_css() {
+	echo '<style>.slc-global-preview .acf-label{margin-bottom:8px}.slc-global-preview .acf-label label{font-weight:600}.slc-global-preview img{display:block;width:100%;max-width:720px;height:auto;border:1px solid #d9dee5;background:#fff}</style>';
+}
+
+/**
+ * Static picture at the top of a section tab.
  *
  * @param array<string, mixed> $field Field settings.
  * @return array<string, mixed>
  */
-function slc_global_preview_field( $field ) {
-	$delivery = 'field_slc_global_delivery_preview' === $field['key'];
-	$file     = $delivery ? 'how-we-deliver.png' : 'why-streamline.png';
-	$alt      = $delivery ? __( 'How We Deliver section', 'streamlineconnect' ) : __( 'Why Streamline section', 'streamlineconnect' );
-	$url      = get_theme_file_uri( 'assets/images/admin/' . $file );
+function slc_section_preview_field( $field ) {
+	if ( empty( $field['key'] ) || 0 !== strpos( $field['key'], 'field_slc_preview_' ) ) {
+		return $field;
+	}
+
+	$slug = substr( $field['key'], strlen( 'field_slc_preview_' ) );
+	$path = get_theme_file_path( 'assets/images/admin/' . $slug . '.png' );
+	if ( ! is_readable( $path ) ) {
+		$field['message'] = '<p>' . esc_html__( 'Section screenshot is not available yet.', 'streamlineconnect' ) . '</p>';
+		return $field;
+	}
+
+	$url = get_theme_file_uri( 'assets/images/admin/' . $slug . '.png' );
 	$field['label']   = __( 'Section Screenshot', 'streamlineconnect' );
-	$field['message'] = '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '">';
+	$field['message'] = '<img src="' . esc_url( $url ) . '" alt="' . esc_attr__( 'Section screenshot', 'streamlineconnect' ) . '">';
 
 	return $field;
 }
@@ -1282,7 +1307,6 @@ function slc_render_global_sections() {
 	echo '<div class="wrap">';
 	echo '<h1>' . esc_html__( 'Global Sections', 'streamlineconnect' ) . '</h1>';
 	echo '<p>' . esc_html__( 'How We Deliver and Why Streamline are shared by every page that shows them. Each tab starts with a reference picture of that section. The picture does not change when you save.', 'streamlineconnect' ) . '</p>';
-	echo '<style>.slc-global-preview .acf-label{margin-bottom:8px}.slc-global-preview .acf-label label{font-weight:600}.slc-global-preview img{display:block;width:100%;max-width:720px;height:auto;border:1px solid #d9dee5;background:#fff}</style>';
 	acf_form(
 		array(
 			'post_id'         => slc_global_sections_post_id(),
