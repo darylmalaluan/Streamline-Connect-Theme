@@ -89,8 +89,8 @@ function slc_data_rooms_field_catalog() {
 
 That experience informs the Communication Equipment Rooms (CERs) and Modular Data Centres (MDCs) we design and manufacture at Embleton, Western Australia. On combined projects, our civil, electrical and communications teams also undertake the supporting infrastructure, planning the factory fit-out and site connections together.' );
 	$add( 'text', 'dataroom_jump_label', 'Jump panel label', 'On this page' );
-	foreach ( slc_data_rooms_jump_defaults() as $index => $jump ) {
-		$add( 'text', 'dataroom_jump_' . ( $index + 1 ), 'Jump link ' . ( $index + 1 ), $jump['label'] );
+	foreach ( slc_data_rooms_jump_defaults() as $jump ) {
+		$add( 'text', $jump['field'], $jump['label'], $jump['label'] );
 	}
 	$add( 'text', 'dataroom_hero_button', 'Hero button', 'Discuss your Data Room project' );
 
@@ -144,18 +144,32 @@ That experience informs the Communication Equipment Rooms (CERs) and Modular Dat
 function slc_data_rooms_jump_defaults() {
 	return array(
 		array(
+			'field' => 'dataroom_jump_1',
 			'label' => __( 'Communication Equipment Rooms', 'streamlineconnect' ),
 			'url'   => '#communication_equipment_rooms',
 		),
 		array(
+			'field' => 'dataroom_jump_2',
 			'label' => __( 'Modular Data Centres', 'streamlineconnect' ),
 			'url'   => '#modular_data_centres',
 		),
 		array(
+			'field' => 'dataroom_jump_5',
+			'label' => __( 'Fibre Regeneration Rooms', 'streamlineconnect' ),
+			'url'   => '#fibre_regeneration_rooms',
+		),
+		array(
+			'field' => 'dataroom_jump_6',
+			'label' => __( 'Skids', 'streamlineconnect' ),
+			'url'   => '#skids',
+		),
+		array(
+			'field' => 'dataroom_jump_3',
 			'label' => __( 'How we deliver', 'streamlineconnect' ),
 			'url'   => '#how_we_deliver',
 		),
 		array(
+			'field' => 'dataroom_jump_4',
 			'label' => __( 'Why Streamline', 'streamlineconnect' ),
 			'url'   => '#why_streamline',
 		),
@@ -169,8 +183,8 @@ function slc_data_rooms_jump_defaults() {
  */
 function slc_data_rooms_jumps() {
 	$rows = slc_data_rooms_jump_defaults();
-	foreach ( $rows as $index => &$row ) {
-		$row['label'] = slc_plain( 'dataroom_jump_' . ( $index + 1 ), $row['label'] );
+	foreach ( $rows as &$row ) {
+		$row['label'] = slc_plain( $row['field'], $row['label'] );
 	}
 	unset( $row );
 
@@ -207,6 +221,24 @@ We fit structured cabling around your equipment layout, while fire protection, s
 			'url'    => '#modular_data_centres',
 			'file'   => 'images/data-rooms/mdc.png',
 			'alt'    => __( 'A white modular data centre with access stairs and safety signage.', 'streamlineconnect' ),
+		),
+		array(
+			'title'  => __( 'Fibre Regeneration Rooms', 'streamlineconnect' ),
+			'anchor' => 'fibre_regeneration_rooms',
+			'text'   => __( 'Fibre Regeneration Rooms house the optical amplifiers and associated equipment that extend a fibre route. We plan the room around that equipment, its power and cooling, and the cable entries the route needs. Manufacture and fit-out are completed at Embleton, with the site connections coordinated by the crews installing the network.', 'streamlineconnect' ),
+			'link'   => __( 'Discuss a Fibre Regeneration Room', 'streamlineconnect' ),
+			'url'    => '/contact/?capability=data-rooms',
+			'file'   => 'images/communications/fibre.png',
+			'alt'    => __( 'Tracked machine laying cable from a large reel on red earth.', 'streamlineconnect' ),
+		),
+		array(
+			'title'  => __( 'Skids', 'streamlineconnect' ),
+			'anchor' => 'skids',
+			'text'   => __( 'Skid-mounted communications and power equipment can be built, wired and tested before it leaves the factory, then set down on a prepared pad. We configure the skid around the equipment it carries and the connections it needs on site, so installation is a matter of placing it and completing the external services.', 'streamlineconnect' ),
+			'link'   => __( 'Discuss a skid-mounted system', 'streamlineconnect' ),
+			'url'    => '/contact/?capability=data-rooms',
+			'file'   => 'images/modular/panel-5.jpg',
+			'alt'    => __( 'A switchroom beside solar panels on a remote site.', 'streamlineconnect' ),
 		),
 	);
 }

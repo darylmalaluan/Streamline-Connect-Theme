@@ -1,0 +1,29 @@
+/* Products index. The menu panel itself is styled in theme.css. */
+
+.products-index {
+	padding-top: var(--space-16);
+}
+
+.products-crumb {
+	align-items: center;
+	color: var(--grey-700);
+	display: flex;
+	font-size: var(--text-xs);
+	gap: var(--space-3);
+	line-height: var(--leading-body);
+	margin-bottom: var(--space-8);
+	text-transform: uppercase;
+}
+
+.products-crumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.products-crumb [aria-current="page"] {
+	color: var(--navy-900);
+}
+
+.products-index .mega--static {
+	border-top: 0;
+}

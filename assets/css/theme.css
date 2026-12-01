@@ -1015,6 +1015,53 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	color: var(--orange-500);
 }
 
+/* Featured card in the Products menu. */
+.mega-feature {
+	color: inherit;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-width: 0;
+	padding: var(--space-10) var(--space-8);
+	text-decoration: none;
+}
+
+.mega-feature-media {
+	background: #a9cc46;
+	display: block;
+	height: 200px;
+	overflow: hidden;
+	width: 100%;
+}
+
+.mega-feature-photo {
+	display: block;
+	height: 200px;
+	object-fit: cover;
+	width: 100%;
+}
+
+.mega-feature-text,
+.mega-feature-text p {
+	color: var(--grey-700);
+	margin: 0;
+}
+
+/* Products index shows the same panel in the page, rather than under the header. */
+.mega--static {
+	position: static;
+}
+
+@media (max-width: 1439px) {
+	.mega-feature {
+		border-bottom: var(--border-width) solid var(--line);
+		flex: none;
+		padding: var(--space-6) var(--gutter) var(--space-8);
+		width: auto;
+	}
+}
+
 /* Home hero. The photograph, scrim, and copy stack in this frame. */
 /*
  * HOME-FIGMA-UPDATE: The hero fills exactly one viewport under the in-flow

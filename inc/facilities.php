@@ -228,6 +228,24 @@ function slc_facilities_card_defaults() {
 			'file'   => 'images/facilities/ablution.png',
 			'alt'    => __( 'The interior of an ablution block.', 'streamlineconnect' ),
 		),
+		array(
+			'title'  => __( 'Accommodation', 'streamlineconnect' ),
+			'anchor' => 'accommodation',
+			'text'   => __( 'Modular accommodation gives project crews a place to sleep on remote and operational sites. Rooms are planned around the number of people, the shift pattern and the services available, including power, water and waste. Layouts can be paired with offices, crib rooms and ablutions so a crew compound is delivered together.', 'streamlineconnect' ),
+			'link'   => __( 'Discuss accommodation', 'streamlineconnect' ),
+			'url'    => '/contact/?capability=facilities',
+			'file'   => 'images/facilities/respite.png',
+			'alt'    => __( 'An open modular room with a pale floor.', 'streamlineconnect' ),
+		),
+		array(
+			'title'  => __( 'Custom Facilities', 'streamlineconnect' ),
+			'anchor' => 'custom_facilities',
+			'text'   => __( 'Some sites need a layout, size or fitting that a standard module does not provide. Streamline designs custom facilities around the people, equipment and services they have to accommodate, including connected modules for a larger compound. The arrangement is settled before manufacture so the building arrives configured for its destination.', 'streamlineconnect' ),
+			'link'   => __( 'Discuss a custom facility', 'streamlineconnect' ),
+			'url'    => '/contact/?capability=facilities',
+			'file'   => 'images/modular/panel-4.jpg',
+			'alt'    => __( 'A custom modular building on a remote site.', 'streamlineconnect' ),
+		),
 	);
 }
 

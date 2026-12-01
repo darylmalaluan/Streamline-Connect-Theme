@@ -66,6 +66,7 @@ function slc_prepare_power_page() {
 function slc_power_service_defaults() {
 	return array(
 		array(
+			'number' => 1,
 			'anchor' => 'electrical_infrastructure',
 			'title'  => __( 'Electrical work around the<br>services you already use', 'streamlineconnect' ),
 			'text'   => __( 'Your new supply is planned around the services you already use and the equipment you need to connect. Our electricians install and upgrade the low-voltage distribution supplying communications equipment and facilities, and modify existing site electrical installations.', 'streamlineconnect' ),
@@ -79,6 +80,21 @@ function slc_power_service_defaults() {
 			),
 		),
 		array(
+			'number' => 5,
+			'anchor' => 'renewable_and_hybrid_energy',
+			'title'  => __( 'Renewable & Hybrid Energy', 'streamlineconnect' ),
+			'text'   => __( 'Streamline designs renewable and hybrid supplies around the load they need to carry and the power already available on site. Solar generation, battery storage and a backup source can be combined so communications equipment and facilities keep operating when mains power is limited or unavailable.', 'streamlineconnect' ),
+			'file'   => 'images/power/hero.jpg',
+			'alt'    => __( 'Solar array beside a communications tower and equipment building.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Discuss your renewable energy project', 'streamlineconnect' ),
+					'url'   => '/contact/?capability=power-and-energy',
+				),
+			),
+		),
+		array(
+			'number' => 2,
 			'anchor' => 'remote_power',
 			'title'  => __( 'Power designed for remote operation', 'streamlineconnect' ),
 			'text'   => __( 'We plan your solar, battery or hybrid supply around the equipment it needs to power and the electricity already available at the site.
@@ -94,6 +110,21 @@ Monitoring and control give your operators system status and performance informa
 			),
 		),
 		array(
+			'number' => 6,
+			'anchor' => 'battery_energy_storage',
+			'title'  => __( 'Battery Energy Storage', 'streamlineconnect' ),
+			'text'   => __( 'Battery storage keeps critical equipment running through a loss of mains power or a gap in generation. We size the storage around the equipment load, the backup time required and how the batteries will be inspected and serviced. On combined projects, the storage is planned with the electrical installation and the facility it supports.', 'streamlineconnect' ),
+			'file'   => 'images/power/project.jpg',
+			'alt'    => __( 'Zero Emission Rooms at a remote site in warm evening light.', 'streamlineconnect' ),
+			'links'  => array(
+				array(
+					'label' => __( 'Discuss your battery storage project', 'streamlineconnect' ),
+					'url'   => '/contact/?capability=power-and-energy',
+				),
+			),
+		),
+		array(
+			'number' => 3,
 			'anchor' => 'factory_tested_fitout',
 			'title'  => __( 'Electrical fit-out tested before deployment', 'streamlineconnect' ),
 			'text'   => __( 'We use the equipment load and cooling requirements to specify a Data Room’s power distribution and backup. At Embleton, we inspect and test the electrical fit-out before dispatch. Factory Acceptance Testing also checks how a Data Room’s power, cooling and controls operate together. Final connections to site power and networks are completed after installation, followed by integration and commissioning.
@@ -113,6 +144,7 @@ Explore the power and backup options within our Data Rooms.', 'streamlineconnect
 			),
 		),
 		array(
+			'number' => 4,
 			'anchor' => 'zero_emission_rooms',
 			'title'  => __( 'Solar and battery power<br>in Zero Emission Rooms', 'streamlineconnect' ),
 			'text'   => __( 'Our Zero Emission Rooms (ZER) give your crews offices and amenities with solar panels, battery storage and intelligent power management.
@@ -137,8 +169,8 @@ ZER began with a requirement from our own remote crews. We developed and used th
  */
 function slc_power_services() {
 	$rows = slc_power_service_defaults();
-	foreach ( $rows as $index => &$row ) {
-		$n             = $index + 1;
+	foreach ( $rows as &$row ) {
+		$n             = $row['number'];
 		$row['image']  = "power_service_{$n}_image";
 		$row['alt']    = slc_plain( "power_service_{$n}_alt", $row['alt'] );
 		$row['title']  = slc_inline( "power_service_{$n}_title", $row['title'] );
@@ -222,8 +254,8 @@ function slc_power_field_catalog() {
 	$add( 'text', 'power_hero_button', 'Hero button', 'Discuss your power project' );
 
 	$add( 'tab', '', 'Power services' );
-	foreach ( slc_power_service_defaults() as $index => $service ) {
-		$n = $index + 1;
+	foreach ( slc_power_service_defaults() as $service ) {
+		$n = $service['number'];
 		$add( 'image', "power_service_{$n}_image", "Photograph {$n}", '', 'basic', 'Leave empty where the frame has no photograph.' );
 		$add( 'text', "power_service_{$n}_alt", "Photograph {$n} description", $service['alt'] );
 		$add( 'wysiwyg', "power_service_{$n}_title", "Service {$n} title", $service['title'], 'inline' );

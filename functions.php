@@ -18,6 +18,7 @@ require get_template_directory() . '/inc/story.php';
 require get_template_directory() . '/inc/communications.php';
 require get_template_directory() . '/inc/facilities.php';
 require get_template_directory() . '/inc/data-rooms.php';
+require get_template_directory() . '/inc/products.php';
 require get_template_directory() . '/inc/modular.php';
 require get_template_directory() . '/inc/leadership.php';
 require get_template_directory() . '/inc/contact.php';
@@ -100,6 +101,16 @@ function slc_assets() {
 			get_theme_file_uri( 'assets/css/about.css' ),
 			array( 'slc-theme' ),
 			file_exists( $about_css ) ? (string) filemtime( $about_css ) : '1.0.0'
+		);
+	}
+
+	if ( is_page( 'products' ) || is_page_template( 'page-products.php' ) ) {
+		$products_css = get_theme_file_path( 'assets/css/products.css' );
+		wp_enqueue_style(
+			'slc-products',
+			get_theme_file_uri( 'assets/css/products.css' ),
+			array( 'slc-theme' ),
+			file_exists( $products_css ) ? (string) filemtime( $products_css ) : '1.0.0'
 		);
 	}
 

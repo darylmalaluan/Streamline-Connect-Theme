@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '38';
+	$version  = '39';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -445,7 +445,7 @@ function slc_field_catalog() {
 	$add( 'wysiwyg', 'menu_intro', 'Intro', $menu['intro'], 'basic', false, 'theme' );
 	$add( 'text', 'menu_all_label', 'All capabilities label', 'All capabilities', 'basic', false, 'theme' );
 	foreach ( $menu['columns'] as $index => $column ) {
-		$n = $index + 1;
+		$n = isset( $column['key'] ) ? $column['key'] : (string) ( $index + 1 );
 		$add( 'text', "menu_{$n}_title", $column['title'], $column['title'], 'basic', false, 'theme' );
 		$add( 'wysiwyg', "menu_{$n}_summary", $column['title'] . ' summary', $column['summary'], 'basic', false, 'theme' );
 		foreach ( $column['links'] as $link_index => $link ) {
@@ -453,6 +453,26 @@ function slc_field_catalog() {
 			$add( 'text', 'menu_' . $n . '_link_' . ( $link_index + 1 ) . '_url', $link['label'] . ' link', '', 'basic', true, 'theme' );
 		}
 	}
+
+	$add( 'tab', '', 'Products Menu', '', 'basic', false, 'theme' );
+	$products_menu = slc_products_menu();
+	$add( 'text', 'menu_products_title', 'Title', $products_menu['title'], 'basic', false, 'theme' );
+	$add( 'wysiwyg', 'menu_products_intro', 'Intro', $products_menu['intro'], 'basic', false, 'theme' );
+	$add( 'text', 'menu_products_all_label', 'All products label', $products_menu['all_label'], 'basic', false, 'theme' );
+	foreach ( $products_menu['columns'] as $index => $column ) {
+		$n = isset( $column['key'] ) ? $column['key'] : (string) ( $index + 1 );
+		$add( 'text', "menu_products_{$n}_title", $column['title'], $column['title'], 'basic', false, 'theme' );
+		$add( 'wysiwyg', "menu_products_{$n}_summary", $column['title'] . ' summary', $column['summary'], 'basic', false, 'theme' );
+		foreach ( $column['links'] as $link_index => $link ) {
+			$add( 'text', 'menu_products_' . $n . '_link_' . ( $link_index + 1 ), $link['label'], $link['label'], 'basic', false, 'theme' );
+			$add( 'text', 'menu_products_' . $n . '_link_' . ( $link_index + 1 ) . '_url', $link['label'] . ' link', '', 'basic', true, 'theme' );
+		}
+	}
+	$add( 'image', 'menu_products_feature_image', 'Featured photograph', '', 'basic', false, 'theme', 'Zero Emission Rooms photograph in the Products menu.' );
+	$add( 'text', 'menu_products_feature_alt', 'Featured photograph description', $products_menu['feature']['alt'], 'basic', false, 'theme' );
+	$add( 'text', 'menu_products_feature_title', 'Featured title', $products_menu['feature']['title'], 'basic', false, 'theme' );
+	$add( 'wysiwyg', 'menu_products_feature_text', 'Featured text', $products_menu['feature']['text'], 'basic', false, 'theme' );
+	$add( 'text', 'menu_products_feature_url', 'Featured link', '', 'basic', true, 'theme' );
 
 	$add( 'tab', '', 'About menu', '', 'basic', false, 'theme' );
 	$about_menu = slc_about_menu();
@@ -1151,6 +1171,81 @@ function slc_is_theme_setting( $key ) {
 
 	return 0 === strpos( $key, 'nav_' ) || 0 === strpos( $key, 'menu_' );
 }
+
+/**
+ * Plain text of a saved menu value.
+ *
+ * @param mixed $value Stored meta.
+ * @return string
+ */
+function slc_menu_plain_value( $value ) {
+	return trim( html_entity_decode( wp_strip_all_tags( (string) $value ), ENT_QUOTES, 'UTF-8' ) );
+}
+
+/**
+ * Replace a Theme Settings menu value when it is still the previous copy.
+ *
+ * @param int    $post_id Settings post.
+ * @param string $key     Field name.
+ * @param string $old     Previous copy. Empty allows a blank field to be filled.
+ * @param string $new     Replacement copy.
+ */
+function slc_replace_menu_value( $post_id, $key, $old, $new ) {
+	$plain = slc_menu_plain_value( get_post_meta( $post_id, $key, true ) );
+	if ( '' === $old ) {
+		if ( '' !== $plain ) {
+			return;
+		}
+	} elseif ( $plain !== $old ) {
+		return;
+	}
+
+	if ( function_exists( 'update_field' ) ) {
+		update_field( $key, $new, $post_id );
+		return;
+	}
+
+	update_post_meta( $post_id, $key, $new );
+}
+
+/**
+ * Bring the saved Capabilities menu in line with the reordered panels.
+ */
+function slc_refresh_capability_menu_copy() {
+	if ( '2' === get_option( 'slc_capability_menu_copy' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$post_id = slc_settings_post_id();
+	if ( ! $post_id ) {
+		return;
+	}
+
+	$replacements = array(
+		array( 'menu_intro', 'Streamline Connect delivers communications networks, power systems and modular facilities using its own crews, specialist plant and manufacturing capability.', 'Integrated infrastructure from design through to delivery.' ),
+		array( 'menu_1_title', 'Communications', 'Communications Infrastructure' ),
+		array( 'menu_1_summary', 'Fibre, wireless and critical communications, including the civil construction and technical installation that support them.', 'Connecting critical operations' ),
+		array( 'menu_1_link_1', 'Fibre Networks', 'Fibre Optic Cable' ),
+		array( 'menu_1_link_2', 'Wireless Infrastructure', 'Wireless Networks' ),
+		array( 'menu_2_title', 'Modular', 'Modular Infrastructure' ),
+		array( 'menu_2_summary', 'Data Rooms for communications and IT equipment, and Facilities for project crews, designed and manufactured by Streamline.', 'Factory-built infrastructure, ready for deployment' ),
+		array( 'menu_2_link_2', 'Facilities', 'Site Facilities' ),
+		array( 'menu_2_link_3', '', 'Custom Modular Solutions' ),
+		array( 'menu_2_link_4', '', 'Zero Emission Rooms' ),
+		array( 'menu_3_summary', 'Electrical installations and upgrades, with renewable, hybrid and stand-alone power systems for networks and facilities.', 'Reliable power for critical infrastructure' ),
+		array( 'menu_3_link_1', 'Electrical infrastructure', 'Electrical Infrastructure' ),
+		array( 'menu_3_link_2', 'Remote power', 'Renewable & Hybrid Energy' ),
+		array( 'menu_3_link_3', 'Zero Emission Rooms', 'Remote Power' ),
+		array( 'menu_3_link_4', '', 'Battery Energy Storage' ),
+	);
+
+	foreach ( $replacements as $replacement ) {
+		slc_replace_menu_value( $post_id, $replacement[0], $replacement[1], $replacement[2] );
+	}
+
+	update_option( 'slc_capability_menu_copy', '2', false );
+}
+add_action( 'acf/init', 'slc_refresh_capability_menu_copy', 60 );
 
 /**
  * How We Deliver and Why Streamline are read from Global Sections.

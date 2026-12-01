@@ -102,7 +102,7 @@ function slc_icon( $file ) {
 }
 
 /**
- * Primary navigation. Capabilities and About open a panel.
+ * Primary navigation. Capabilities, Products, and About open a panel.
  */
 function slc_nav_items() {
 	$items = array(
@@ -119,8 +119,8 @@ function slc_nav_items() {
 			'field'   => 'nav_products_label',
 			'url'     => slc_url( '/products/' ),
 			'root'    => 'products',
-			'menu'    => false,
-			'chevron' => false,
+			'panel'   => 'products',
+			'chevron' => true,
 		),
 		array(
 			'label'   => __( 'Projects', 'streamlineconnect' ),
@@ -196,22 +196,23 @@ function slc_capability_menu() {
 		'id'        => 'capabilities_menu',
 		'prefix'    => 'menu',
 		'title'     => __( 'Capabilities', 'streamlineconnect' ),
-		'intro'     => __( 'Streamline Connect delivers communications networks, power systems and modular facilities using its own crews, specialist plant and manufacturing capability.', 'streamlineconnect' ),
+		'intro'     => __( 'Integrated infrastructure from design through to delivery.', 'streamlineconnect' ),
 		'all_label' => __( 'All capabilities', 'streamlineconnect' ),
 		'all_url'   => slc_url( '/capabilities/' ),
 		'sections'  => array(),
 		'columns'   => array(
 			array(
-				'title'   => __( 'Communications', 'streamlineconnect' ),
+				'key'     => '1',
+				'title'   => __( 'Communications Infrastructure', 'streamlineconnect' ),
 				'url'     => slc_url( '/capabilities/communications-infrastructure/' ),
-				'summary' => __( 'Fibre, wireless and critical communications, including the civil construction and technical installation that support them.', 'streamlineconnect' ),
+				'summary' => __( 'Connecting critical operations', 'streamlineconnect' ),
 				'links'   => array(
 					array(
-						'label' => __( 'Fibre Networks', 'streamlineconnect' ),
+						'label' => __( 'Fibre Optic Cable', 'streamlineconnect' ),
 						'url'   => slc_url( '/capabilities/communications-infrastructure/#fibre_networks' ),
 					),
 					array(
-						'label' => __( 'Wireless Infrastructure', 'streamlineconnect' ),
+						'label' => __( 'Wireless Networks', 'streamlineconnect' ),
 						'url'   => slc_url( '/capabilities/communications-infrastructure/#wireless_infrastructure' ),
 					),
 					array(
@@ -225,39 +226,133 @@ function slc_capability_menu() {
 				),
 			),
 			array(
-				'title'   => __( 'Modular', 'streamlineconnect' ),
+				'key'     => '3',
+				'title'   => __( 'Power & Energy', 'streamlineconnect' ),
+				'url'     => slc_url( '/capabilities/power-and-energy/' ),
+				'summary' => __( 'Reliable power for critical infrastructure', 'streamlineconnect' ),
+				'links'   => array(
+					array(
+						'label' => __( 'Electrical Infrastructure', 'streamlineconnect' ),
+						'url'   => slc_url( '/capabilities/power-and-energy/#electrical_infrastructure' ),
+					),
+					array(
+						'label' => __( 'Renewable & Hybrid Energy', 'streamlineconnect' ),
+						'url'   => slc_url( '/capabilities/power-and-energy/#renewable_and_hybrid_energy' ),
+					),
+					array(
+						'label' => __( 'Remote Power', 'streamlineconnect' ),
+						'url'   => slc_url( '/capabilities/power-and-energy/#remote_power' ),
+					),
+					array(
+						'label' => __( 'Battery Energy Storage', 'streamlineconnect' ),
+						'url'   => slc_url( '/capabilities/power-and-energy/#battery_energy_storage' ),
+					),
+				),
+			),
+			array(
+				'key'     => '2',
+				'title'   => __( 'Modular Infrastructure', 'streamlineconnect' ),
 				'url'     => slc_url( '/capabilities/modular-infrastructure/' ),
-				'summary' => __( 'Data Rooms for communications and IT equipment, and Facilities for project crews, designed and manufactured by Streamline.', 'streamlineconnect' ),
+				'summary' => __( 'Factory-built infrastructure, ready for deployment', 'streamlineconnect' ),
 				'links'   => array(
 					array(
 						'label' => __( 'Data Rooms', 'streamlineconnect' ),
 						'url'   => slc_url( '/products/data-rooms/' ),
 					),
 					array(
-						'label' => __( 'Facilities', 'streamlineconnect' ),
+						'label' => __( 'Site Facilities', 'streamlineconnect' ),
 						'url'   => slc_url( '/products/facilities/' ),
+					),
+					array(
+						'label' => __( 'Custom Modular Solutions', 'streamlineconnect' ),
+						'url'   => slc_url( '/capabilities/modular-infrastructure/#custom_modular_buildings' ),
+					),
+					array(
+						'label' => __( 'Zero Emission Rooms', 'streamlineconnect' ),
+						'url'   => slc_url( '/capabilities/modular-infrastructure/#zero_emission_rooms' ),
+					),
+				),
+			),
+		),
+	);
+}
+
+/**
+ * Products menu. Data Rooms and Facilities stay under Products.
+ *
+ * @return array<string, mixed>
+ */
+function slc_products_menu() {
+	$zer = slc_url( '/capabilities/modular-infrastructure/#zero_emission_rooms' );
+
+	return array(
+		'id'        => 'products_menu',
+		'prefix'    => 'menu_products',
+		'title'     => __( 'Products', 'streamlineconnect' ),
+		'intro'     => __( 'Factory-built infrastructure designed for deployment in demanding environments.', 'streamlineconnect' ),
+		'all_label' => __( 'All products', 'streamlineconnect' ),
+		'all_url'   => slc_url( '/products/' ),
+		'sections'  => array(),
+		'columns'   => array(
+			array(
+				'key'     => '1',
+				'title'   => __( 'Data Rooms', 'streamlineconnect' ),
+				'url'     => slc_url( '/products/data-rooms/' ),
+				'summary' => __( 'Purpose-built environments for critical communications and IT infrastructure.', 'streamlineconnect' ),
+				'links'   => array(
+					array(
+						'label' => __( 'Communication Equipment Rooms', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/data-rooms/#communication_equipment_rooms' ),
+					),
+					array(
+						'label' => __( 'Modular Data Centres', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/data-rooms/#modular_data_centres' ),
+					),
+					array(
+						'label' => __( 'Fibre Regeneration Rooms', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/data-rooms/#fibre_regeneration_rooms' ),
+					),
+					array(
+						'label' => __( 'Skids', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/data-rooms/#skids' ),
 					),
 				),
 			),
 			array(
-				'title'   => __( 'Power & Energy', 'streamlineconnect' ),
-				'url'     => slc_url( '/capabilities/power-and-energy/' ),
-				'summary' => __( 'Electrical installations and upgrades, with renewable, hybrid and stand-alone power systems for networks and facilities.', 'streamlineconnect' ),
+				'key'     => '2',
+				'title'   => __( 'Facilities', 'streamlineconnect' ),
+				'url'     => slc_url( '/products/facilities/' ),
+				'summary' => __( 'Modular facilities designed around people, operations and site requirements.', 'streamlineconnect' ),
 				'links'   => array(
 					array(
-						'label' => __( 'Electrical infrastructure', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/power-and-energy/#electrical_infrastructure' ),
-					),
-					array(
-						'label' => __( 'Remote power', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/power-and-energy/#remote_power' ),
-					),
-					array(
 						'label' => __( 'Zero Emission Rooms', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/power-and-energy/#zero_emission_rooms' ),
+						'url'   => $zer,
+					),
+					array(
+						'label' => __( 'Offices & Crib Rooms', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/facilities/#site_offices' ),
+					),
+					array(
+						'label' => __( 'Ablutions & Amenities', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/facilities/#ablution_facilities' ),
+					),
+					array(
+						'label' => __( 'Accommodation', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/facilities/#accommodation' ),
+					),
+					array(
+						'label' => __( 'Custom Facilities', 'streamlineconnect' ),
+						'url'   => slc_url( '/products/facilities/#custom_facilities' ),
 					),
 				),
 			),
+		),
+		'feature'   => array(
+			'title' => __( 'Zero Emission Rooms', 'streamlineconnect' ),
+			'text'  => __( 'Off-grid facilities without dependence on diesel generation.', 'streamlineconnect' ),
+			'url'   => $zer,
+			'file'  => 'images/modular/panel-1.jpg',
+			'alt'   => __( 'A white Zero Emission Room with rooftop solar panels.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -345,8 +440,73 @@ function slc_about_menu() {
 function slc_nav_menus() {
 	return array(
 		'capabilities' => slc_capability_menu(),
+		'products'     => slc_products_menu(),
 		'about'        => slc_about_menu(),
 	);
+}
+
+/**
+ * One mega menu panel. A static panel stays in the page flow on the Products index.
+ *
+ * @param array<string, mixed> $menu Menu definition.
+ */
+function slc_render_mega_menu( $menu ) {
+	$prefix = $menu['prefix'];
+	$class  = 'mega' . ( empty( $menu['static'] ) ? '' : ' mega--static' );
+	?>
+	<div class="<?php echo esc_attr( $class ); ?>"<?php echo empty( $menu['static'] ) ? ' id="' . esc_attr( $menu['id'] ) . '" hidden' : ''; ?>>
+		<div class="mega-intro">
+			<p<?php echo slc_attr_html( $prefix . '_title', 'mega-title' ); ?>><?php echo slc_inline( $prefix . '_title', $menu['title'] ); ?></p>
+			<div<?php echo slc_attr_html( $prefix . '_intro' ); ?>><?php echo slc_rich( $prefix . '_intro', $menu['intro'] ); ?></div>
+			<a<?php echo slc_attr_html( $prefix . '_all_label', 'mega-all' ); ?> href="<?php echo esc_url( $menu['all_url'] ); ?>"><?php echo esc_html( slc_plain( $prefix . '_all_label', $menu['all_label'] ) ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+			<?php if ( ! empty( $menu['sections'] ) ) : ?>
+				<ul class="mega-list">
+					<?php foreach ( $menu['sections'] as $section_index => $section ) : ?>
+						<?php $section_field = $prefix . '_section_' . ( $section_index + 1 ); ?>
+						<li><a<?php echo slc_attr_html( $section_field ); ?> href="<?php echo esc_url( slc_href( $section_field . '_url', $section['url'] ) ); ?>"><span aria-hidden="true">›</span><?php echo esc_html( slc_plain( $section_field, $section['label'] ) ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</div>
+		<?php foreach ( $menu['columns'] as $column_index => $column ) : ?>
+			<?php $column_key = isset( $column['key'] ) ? $column['key'] : (string) ( $column_index + 1 ); ?>
+			<div class="mega-col">
+				<a<?php echo slc_attr_html( $prefix . '_' . $column_key . '_title', 'mega-heading' ); ?> href="<?php echo esc_url( slc_href( $prefix . '_' . $column_key . '_url', $column['url'] ) ); ?>"><?php echo esc_html( slc_plain( $prefix . '_' . $column_key . '_title', $column['title'] ) ); ?></a>
+				<div<?php echo slc_attr_html( $prefix . '_' . $column_key . '_summary' ); ?>><?php echo slc_rich( $prefix . '_' . $column_key . '_summary', $column['summary'] ); ?></div>
+				<ul class="mega-list">
+					<?php foreach ( $column['links'] as $link_index => $link ) : ?>
+						<?php $link_field = $prefix . '_' . $column_key . '_link_' . ( $link_index + 1 ); ?>
+						<li><a<?php echo slc_attr_html( $link_field ); ?> href="<?php echo esc_url( slc_href( $link_field . '_url', $link['url'] ) ); ?>"><span aria-hidden="true">›</span><?php echo esc_html( slc_plain( $link_field, $link['label'] ) ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		<?php endforeach; ?>
+		<?php if ( ! empty( $menu['feature'] ) ) : ?>
+			<?php
+			$feature        = $menu['feature'];
+			$feature_prefix = $prefix . '_feature';
+			?>
+			<a class="mega-feature" href="<?php echo esc_url( slc_href( $feature_prefix . '_url', $feature['url'] ) ); ?>">
+				<span class="mega-feature-media">
+					<?php
+					echo slc_picture(
+						array(
+							'field'  => $feature_prefix . '_image',
+							'file'   => $feature['file'],
+							'width'  => 468,
+							'height' => 200,
+							'alt'    => slc_plain( $feature_prefix . '_alt', $feature['alt'] ),
+							'class'  => 'mega-feature-photo',
+						)
+					);
+					?>
+				</span>
+				<span<?php echo slc_attr_html( $feature_prefix . '_title', 'mega-heading' ); ?>><?php echo esc_html( slc_plain( $feature_prefix . '_title', $feature['title'] ) ); ?></span>
+				<div<?php echo slc_attr_html( $feature_prefix . '_text', 'mega-feature-text' ); ?>><?php echo slc_rich( $feature_prefix . '_text', $feature['text'] ); ?></div>
+			</a>
+		<?php endif; ?>
+	</div>
+	<?php
 }
 
 /**
@@ -902,12 +1062,12 @@ function slc_footer_columns() {
 					'url'   => slc_url( '/capabilities/communications-infrastructure/' ),
 				),
 				array(
-					'label' => __( 'Modular', 'streamlineconnect' ),
-					'url'   => slc_url( '/capabilities/modular-infrastructure/' ),
-				),
-				array(
 					'label' => __( 'Power & Energy', 'streamlineconnect' ),
 					'url'   => slc_url( '/capabilities/power-and-energy/' ),
+				),
+				array(
+					'label' => __( 'Modular', 'streamlineconnect' ),
+					'url'   => slc_url( '/capabilities/modular-infrastructure/' ),
 				),
 			),
 		),
