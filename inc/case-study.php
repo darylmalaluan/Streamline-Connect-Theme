@@ -25,6 +25,10 @@ add_action( 'init', 'slc_migrate_project_posts', 30 );
 add_action( 'acf/init', 'slc_seed_project_detail_images', 40 );
 add_action( 'template_redirect', 'slc_redirect_legacy_project_url' );
 add_action( 'template_redirect', 'slc_limit_project_editor_pages', 1 );
+add_action( 'admin_menu', 'slc_hide_project_editor_profile', 999 );
+add_action( 'admin_bar_menu', 'slc_hide_project_editor_profile_bar', 99999 );
+add_action( 'admin_bar_menu', 'slc_trim_project_editor_toolbar', 99999 );
+add_action( 'admin_init', 'slc_block_project_editor_profile' );
 
 /**
  * Temporary. Project pages stay self-contained while the client fills them in.
@@ -59,6 +63,72 @@ function slc_limit_project_editor_pages() {
 
 	$projects = function_exists( 'slc_is_projects_page' ) && slc_is_projects_page();
 	if ( ! is_front_page() && ! $projects ) {
+		return;
+	}
+
+	wp_safe_redirect( admin_url( 'edit.php?post_type=project' ) );
+	exit;
+}
+
+/**
+ * Hide Profile from a Project Editor. Logout stays in the account menu.
+ */
+function slc_hide_project_editor_profile() {
+	if ( ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	remove_menu_page( 'profile.php' );
+}
+
+/**
+ * Remove the account menu's profile link for a Project Editor.
+ *
+ * @param WP_Admin_Bar $bar Admin bar.
+ */
+function slc_hide_project_editor_profile_bar( $bar ) {
+	if ( ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	$bar->remove_node( 'edit-profile' );
+	$bar->remove_node( 'user-info' );
+
+	$account = $bar->get_node( 'my-account' );
+	if ( $account ) {
+		$account->href = admin_url( 'edit.php?post_type=project' );
+		$bar->add_node( $account );
+	}
+}
+
+/**
+ * Keep a Project Editor inside Projects from the top bar.
+ *
+ * The Streamline logo keeps its name. Visit Site, search, and New are removed.
+ *
+ * @param WP_Admin_Bar $bar Admin bar.
+ */
+function slc_trim_project_editor_toolbar( $bar ) {
+	if ( ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	$bar->remove_node( 'view-site' );
+	$bar->remove_node( 'search' );
+	$bar->remove_node( 'command-palette' );
+	$bar->remove_node( 'new-content' );
+}
+
+/**
+ * Send a Project Editor who opens Profile back to Projects.
+ */
+function slc_block_project_editor_profile() {
+	if ( wp_doing_ajax() || ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	global $pagenow;
+	if ( 'profile.php' !== $pagenow ) {
 		return;
 	}
 
@@ -111,7 +181,7 @@ function slc_register_project_type() {
 }
 
 /**
- * Let a project editor assign categories without opening Posts or Pages.
+ * Let a Project Editor manage Industry and Capability without opening Posts or Pages.
  *
  * @param array<string, mixed> $args     Taxonomy arguments.
  * @param string               $taxonomy Taxonomy name.
@@ -123,9 +193,9 @@ function slc_project_category_capabilities( $args, $taxonomy ) {
 	}
 
 	$args['capabilities'] = array(
-		'manage_terms' => 'manage_categories',
-		'edit_terms'   => 'manage_categories',
-		'delete_terms' => 'manage_categories',
+		'manage_terms' => 'edit_projects',
+		'edit_terms'   => 'edit_projects',
+		'delete_terms' => 'edit_projects',
 		'assign_terms' => 'edit_projects',
 	);
 
