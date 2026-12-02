@@ -2974,3 +2974,68 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	color: inherit;
 	text-decoration: none;
 }
+
+/* Temporary front page. The photograph and scrim follow the home hero. */
+.holding {
+	background: var(--navy-900);
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	min-height: 100dvh;
+	place-items: center;
+	position: relative;
+}
+
+.holding-photo {
+	height: 100%;
+	inset: 0;
+	max-width: none;
+	object-fit: cover;
+	object-position: 62% 46%;
+	position: absolute;
+	width: 100%;
+}
+
+.holding-scrim {
+	background: var(--overlay);
+	inset: 0;
+	position: absolute;
+}
+
+.holding-card {
+	background: var(--white);
+	color: var(--ink);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	margin: var(--gutter);
+	padding: var(--space-12) var(--space-10);
+	position: relative;
+	width: min(560px, calc(100% - (var(--gutter) * 2)));
+	z-index: var(--z-base);
+}
+
+.holding-logo {
+	display: block;
+	height: auto;
+	width: 240px;
+}
+
+.holding-card h1 {
+	margin: 0;
+}
+
+.holding-card p {
+	color: var(--text-muted);
+	margin: 0;
+}
+
+@media (max-width: 767px) {
+	.holding-card {
+		padding: var(--space-8) var(--space-6);
+	}
+
+	.holding-logo {
+		width: 200px;
+	}
+}

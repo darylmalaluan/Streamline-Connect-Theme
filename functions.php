@@ -445,6 +445,7 @@ function slc_create_pages() {
 }
 add_action( 'init', 'slc_create_pages', 20 );
 add_action( 'init', 'slc_ensure_legal_pages', 21 );
+add_action( 'init', 'slc_publish_under_construction_front', 30 );
 
 /**
  * Publish Terms and Accessibility when the footer links have no page yet.
@@ -461,4 +462,49 @@ function slc_ensure_legal_pages() {
 		}
 		slc_ensure_page( $title, $slug, '<p>' . esc_html( $title ) . '</p>' );
 	}
+}
+
+/**
+ * Whether this page uses the under-construction template.
+ *
+ * @param int $post_id Page id. Defaults to the queried page.
+ * @return bool
+ */
+function slc_is_under_construction_page( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_queried_object_id();
+	return $post_id && 'page-under-construction.php' === get_page_template_slug( $post_id );
+}
+
+/**
+ * Publish the under-construction page once and show it at the front.
+ * The Home page and its template stay in place for when this is turned off.
+ */
+function slc_publish_under_construction_front() {
+	if ( '1' === get_option( 'slc_under_construction_front' ) ) {
+		return;
+	}
+
+	$page = get_page_by_path( 'under-construction' );
+	if ( $page instanceof WP_Post ) {
+		$page_id = (int) $page->ID;
+	} else {
+		$created = wp_insert_post(
+			array(
+				'post_title'  => 'Under Construction',
+				'post_name'   => 'under-construction',
+				'post_status' => 'publish',
+				'post_type'   => 'page',
+			),
+			true
+		);
+		if ( is_wp_error( $created ) || ! $created ) {
+			return;
+		}
+		$page_id = (int) $created;
+	}
+
+	update_post_meta( $page_id, '_wp_page_template', 'page-under-construction.php' );
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $page_id );
+	update_option( 'slc_under_construction_front', '1', false );
 }
