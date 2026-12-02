@@ -29,6 +29,14 @@ add_action( 'admin_menu', 'slc_hide_project_editor_profile', 999 );
 add_action( 'admin_bar_menu', 'slc_hide_project_editor_profile_bar', 99999 );
 add_action( 'admin_bar_menu', 'slc_trim_project_editor_toolbar', 99999 );
 add_action( 'admin_init', 'slc_block_project_editor_profile' );
+add_action( 'pre_get_posts', 'slc_limit_project_editor_media_query' );
+add_filter( 'ajax_query_attachments_args', 'slc_limit_project_editor_media_ajax' );
+add_filter( 'wp_count_attachments', 'slc_project_editor_attachment_counts', 10, 2 );
+add_filter( 'media_library_months_with_files', 'slc_project_editor_media_months' );
+add_filter( 'rest_attachment_query', 'slc_limit_project_editor_rest_media' );
+add_action( 'admin_init', 'slc_block_project_editor_attachment_screen' );
+add_action( 'wp_ajax_get_attachment', 'slc_block_project_editor_foreign_attachment', 0 );
+add_filter( 'map_meta_cap', 'slc_project_editor_attachment_caps', 10, 4 );
 
 /**
  * Temporary. Project pages stay self-contained while the client fills them in.
@@ -134,6 +142,237 @@ function slc_block_project_editor_profile() {
 
 	wp_safe_redirect( admin_url( 'edit.php?post_type=project' ) );
 	exit;
+}
+
+/**
+ * User ids for Project Editor accounts. Administrator accounts are left out.
+ *
+ * @return int[]
+ */
+function slc_project_editor_media_author_ids() {
+	static $ids = null;
+	if ( null !== $ids ) {
+		return $ids;
+	}
+
+	$ids   = array();
+	$users = get_users(
+		array(
+			'role'   => 'project_editor',
+			'fields' => array( 'ID' ),
+		)
+	);
+	foreach ( $users as $user ) {
+		if ( user_can( $user->ID, 'manage_options' ) ) {
+			continue;
+		}
+		$ids[] = (int) $user->ID;
+	}
+
+	return $ids;
+}
+
+/**
+ * Whether this file was uploaded by a Project Editor account.
+ *
+ * @param WP_Post $post Attachment.
+ * @return bool
+ */
+function slc_project_editor_uploaded_attachment( $post ) {
+	return in_array( (int) $post->post_author, slc_project_editor_media_author_ids(), true );
+}
+
+/**
+ * Let a Project Editor open and delete files uploaded by that role.
+ *
+ * @param string[] $caps    Required capabilities.
+ * @param string   $cap     Capability being checked.
+ * @param int      $user_id User id.
+ * @param mixed[]  $args    Extra arguments, starting with the attachment id.
+ * @return string[]
+ */
+function slc_project_editor_attachment_caps( $caps, $cap, $user_id, $args ) {
+	if ( ! in_array( $cap, array( 'edit_post', 'delete_post', 'read_post' ), true ) || empty( $args[0] ) ) {
+		return $caps;
+	}
+
+	$post = get_post( $args[0] );
+	if ( ! $post || 'attachment' !== $post->post_type ) {
+		return $caps;
+	}
+
+	$user = get_userdata( $user_id );
+	if ( ! $user || ! in_array( 'project_editor', (array) $user->roles, true ) || user_can( $user, 'manage_options' ) ) {
+		return $caps;
+	}
+
+	if ( ! slc_project_editor_uploaded_attachment( $post ) ) {
+		return array( 'do_not_allow' );
+	}
+
+	return array( 'upload_files' );
+}
+
+/**
+ * Media library lists show files uploaded by the Project Editor role.
+ *
+ * @param WP_Query $query Attachment query.
+ */
+function slc_limit_project_editor_media_query( $query ) {
+	if ( ! is_admin() || ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	$types = (array) $query->get( 'post_type' );
+	if ( ! in_array( 'attachment', $types, true ) ) {
+		return;
+	}
+
+	if ( $query->get( 'p' ) || $query->get( 'attachment_id' ) ) {
+		return;
+	}
+
+	$ids = slc_project_editor_media_author_ids();
+	$query->set( 'author', '' );
+	$query->set( 'author__in', $ids ? $ids : array( 0 ) );
+}
+
+/**
+ * The media picker uses the same author limit.
+ *
+ * @param array<string, mixed> $query Attachment query args.
+ * @return array<string, mixed>
+ */
+function slc_limit_project_editor_media_ajax( $query ) {
+	if ( ! slc_is_project_editor_user() ) {
+		return $query;
+	}
+
+	$ids = slc_project_editor_media_author_ids();
+	unset( $query['author'] );
+	$query['author__in'] = $ids ? $ids : array( 0 );
+
+	return $query;
+}
+
+/**
+ * Attachment counts follow the files this role can see.
+ *
+ * @param stdClass        $counts    Counts by mime type.
+ * @param string|string[] $mime_type Mime filter.
+ * @return stdClass
+ */
+function slc_project_editor_attachment_counts( $counts, $mime_type ) {
+	if ( ! slc_is_project_editor_user() ) {
+		return $counts;
+	}
+
+	global $wpdb;
+
+	$ids        = slc_project_editor_media_author_ids();
+	$author_sql = $ids ? 'AND post_author IN (' . implode( ',', array_map( 'intval', $ids ) ) . ')' : 'AND 1=0';
+	$and        = wp_post_mime_type_where( $mime_type );
+	$rows       = $wpdb->get_results( "SELECT post_mime_type, COUNT(*) AS num_posts FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_status != 'trash' {$and} {$author_sql} GROUP BY post_mime_type", ARRAY_A );
+	$fresh      = array();
+	foreach ( (array) $rows as $row ) {
+		$fresh[ $row['post_mime_type'] ] = $row['num_posts'];
+	}
+	$fresh['trash'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_status = 'trash' {$and} {$author_sql}" );
+
+	return (object) $fresh;
+}
+
+/**
+ * Month filter lists only months with Project Editor uploads.
+ *
+ * @param stdClass[]|null $months Default month list.
+ * @return stdClass[]|null
+ */
+function slc_project_editor_media_months( $months ) {
+	if ( ! slc_is_project_editor_user() ) {
+		return $months;
+	}
+
+	global $wpdb;
+
+	$ids = slc_project_editor_media_author_ids();
+	if ( ! $ids ) {
+		return array();
+	}
+
+	$in = implode( ',', array_map( 'intval', $ids ) );
+
+	return $wpdb->get_results(
+		"SELECT DISTINCT YEAR( post_date ) AS year, MONTH( post_date ) AS month
+		FROM {$wpdb->posts}
+		WHERE post_type = 'attachment' AND post_author IN ({$in})
+		ORDER BY post_date DESC"
+	);
+}
+
+/**
+ * REST media queries use the same author limit.
+ *
+ * @param array<string, mixed> $args Query args.
+ * @return array<string, mixed>
+ */
+function slc_limit_project_editor_rest_media( $args ) {
+	if ( ! slc_is_project_editor_user() ) {
+		return $args;
+	}
+
+	$ids = slc_project_editor_media_author_ids();
+	unset( $args['author'] );
+	$args['author__in'] = $ids ? $ids : array( 0 );
+
+	return $args;
+}
+
+/**
+ * Send a Project Editor away from a file uploaded by someone else.
+ */
+function slc_block_project_editor_attachment_screen() {
+	if ( wp_doing_ajax() || ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	global $pagenow;
+	if ( ! in_array( $pagenow, array( 'post.php', 'upload.php' ), true ) ) {
+		return;
+	}
+
+	$id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+	if ( ! $id && isset( $_GET['item'] ) ) {
+		$id = absint( wp_unslash( $_GET['item'] ) );
+	}
+	if ( ! $id ) {
+		return;
+	}
+
+	$post = get_post( $id );
+	if ( ! $post || 'attachment' !== $post->post_type || slc_project_editor_uploaded_attachment( $post ) ) {
+		return;
+	}
+
+	wp_safe_redirect( admin_url( 'upload.php' ) );
+	exit;
+}
+
+/**
+ * The attachment modal cannot open a file uploaded outside this role.
+ */
+function slc_block_project_editor_foreign_attachment() {
+	if ( ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	$id   = isset( $_REQUEST['id'] ) ? absint( wp_unslash( $_REQUEST['id'] ) ) : 0;
+	$post = $id ? get_post( $id ) : null;
+	if ( $post && 'attachment' === $post->post_type && slc_project_editor_uploaded_attachment( $post ) ) {
+		return;
+	}
+
+	wp_send_json_error();
 }
 
 /**
