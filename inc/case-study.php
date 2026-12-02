@@ -37,6 +37,11 @@ add_filter( 'rest_attachment_query', 'slc_limit_project_editor_rest_media' );
 add_action( 'admin_init', 'slc_block_project_editor_attachment_screen' );
 add_action( 'wp_ajax_get_attachment', 'slc_block_project_editor_foreign_attachment', 0 );
 add_filter( 'map_meta_cap', 'slc_project_editor_attachment_caps', 10, 4 );
+add_filter( 'manage_project_posts_columns', 'slc_project_featured_column' );
+add_action( 'manage_project_posts_custom_column', 'slc_project_featured_column_content', 10, 2 );
+add_action( 'admin_enqueue_scripts', 'slc_project_featured_assets' );
+add_action( 'admin_post_slc_toggle_project_featured', 'slc_toggle_project_featured' );
+add_action( 'wp_ajax_slc_toggle_project_featured', 'slc_toggle_project_featured' );
 
 /**
  * Temporary. Hide the site header, enquiry band, and footer on every page
@@ -858,6 +863,178 @@ function slc_project_categories( $post_id ) {
 }
 
 /**
+ * Whether a project is marked featured.
+ *
+ * @param int $post_id Project id.
+ * @return bool
+ */
+function slc_project_is_featured( $post_id ) {
+	return '1' === (string) get_post_meta( (int) $post_id, 'case_featured', true );
+}
+
+/**
+ * Save the featured flag for a project.
+ *
+ * @param int  $post_id  Project id.
+ * @param bool $featured Featured state.
+ * @return bool
+ */
+function slc_set_project_featured( $post_id, $featured ) {
+	$post_id = (int) $post_id;
+	if ( ! $post_id || 'project' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		return false;
+	}
+
+	$value = $featured ? 1 : 0;
+	if ( function_exists( 'update_field' ) ) {
+		update_field( 'field_slc_case_featured', $value, $post_id );
+	} else {
+		update_post_meta( $post_id, 'case_featured', (string) $value );
+	}
+
+	return true;
+}
+
+/**
+ * Put the featured star between Capability and Date.
+ *
+ * @param string[] $columns List columns.
+ * @return string[]
+ */
+function slc_project_featured_column( $columns ) {
+	$label = '<span class="dashicons dashicons-star-filled" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Featured', 'streamlineconnect' ) . '</span>';
+	$next  = array();
+	foreach ( $columns as $key => $column ) {
+		if ( 'date' === $key ) {
+			$next['featured'] = $label;
+		}
+		$next[ $key ] = $column;
+	}
+	if ( ! isset( $next['featured'] ) ) {
+		$next['featured'] = $label;
+	}
+
+	return $next;
+}
+
+/**
+ * Star control for one project row.
+ *
+ * @param string $column  Column key.
+ * @param int    $post_id Project id.
+ */
+function slc_project_featured_column_content( $column, $post_id ) {
+	if ( 'featured' !== $column ) {
+		return;
+	}
+
+	$featured = slc_project_is_featured( $post_id );
+	$icon     = $featured ? 'dashicons-star-filled' : 'dashicons-star-empty';
+	$label    = $featured
+		? __( 'Remove from featured projects', 'streamlineconnect' )
+		: __( 'Mark as a featured project', 'streamlineconnect' );
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		echo '<span class="slc-feature-toggle' . ( $featured ? ' is-featured' : '' ) . '" aria-hidden="true"><span class="dashicons ' . esc_attr( $icon ) . '"></span></span>';
+		echo '<span class="screen-reader-text">' . esc_html( $featured ? __( 'Featured', 'streamlineconnect' ) : __( 'Not featured', 'streamlineconnect' ) ) . '</span>';
+		return;
+	}
+
+	$url = wp_nonce_url(
+		admin_url( 'admin-post.php?action=slc_toggle_project_featured&post=' . (int) $post_id ),
+		'slc_feature_' . (int) $post_id
+	);
+	echo '<a class="slc-feature-toggle' . ( $featured ? ' is-featured' : '' ) . '" href="' . esc_url( $url ) . '" data-post="' . (int) $post_id . '" data-nonce="' . esc_attr( wp_create_nonce( 'slc_feature_' . (int) $post_id ) ) . '" aria-pressed="' . ( $featured ? 'true' : 'false' ) . '" aria-label="' . esc_attr( $label ) . '">';
+	echo '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
+	echo '</a>';
+}
+
+/**
+ * Styles and the click handler for the featured star.
+ *
+ * @param string $hook Current admin page.
+ */
+function slc_project_featured_assets( $hook ) {
+	if ( 'edit.php' !== $hook ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'project' !== $screen->post_type ) {
+		return;
+	}
+
+	$css = '.fixed .column-featured,.column-featured{width:2.5em;text-align:center;}'
+		. '.column-featured .dashicons{width:20px;height:20px;font-size:20px;vertical-align:middle;}'
+		. 'th.column-featured .dashicons{color:#1d2327;}'
+		. 'a.slc-feature-toggle{display:inline-flex;color:#c3c4c7;text-decoration:none;}'
+		. 'a.slc-feature-toggle.is-featured{color:#dba617;}'
+		. 'a.slc-feature-toggle:hover,a.slc-feature-toggle:focus{color:#1d2327;}'
+		. 'a.slc-feature-toggle.is-featured:hover,a.slc-feature-toggle.is-featured:focus{color:#b3870c;}';
+	wp_register_style( 'slc-project-featured', false, array(), '1' );
+	wp_enqueue_style( 'slc-project-featured' );
+	wp_add_inline_style( 'slc-project-featured', $css );
+
+	$js = <<<'JS'
+document.addEventListener('click', function (event) {
+	var link = event.target.closest('.slc-feature-toggle');
+	if (!link || !link.getAttribute('data-post')) {
+		return;
+	}
+	event.preventDefault();
+	var body = new FormData();
+	body.append('action', 'slc_toggle_project_featured');
+	body.append('post', link.getAttribute('data-post'));
+	body.append('_wpnonce', link.getAttribute('data-nonce'));
+	link.setAttribute('aria-busy', 'true');
+	fetch(ajaxurl, { method: 'POST', credentials: 'same-origin', body: body })
+		.then(function (response) { return response.json(); })
+		.then(function (payload) {
+			var featured = !!(payload && payload.success && payload.data && payload.data.featured);
+			var icon = link.querySelector('.dashicons');
+			link.classList.toggle('is-featured', featured);
+			link.setAttribute('aria-pressed', featured ? 'true' : 'false');
+			link.setAttribute('aria-label', featured ? 'Remove from featured projects' : 'Mark as a featured project');
+			if (icon) {
+				icon.classList.toggle('dashicons-star-filled', featured);
+				icon.classList.toggle('dashicons-star-empty', !featured);
+			}
+		})
+		.finally(function () {
+			link.removeAttribute('aria-busy');
+		});
+});
+JS;
+	wp_register_script( 'slc-project-featured', false, array(), '1', true );
+	wp_enqueue_script( 'slc-project-featured' );
+	wp_add_inline_script( 'slc-project-featured', $js );
+}
+
+/**
+ * Turn a project's featured flag on or off from the list.
+ */
+function slc_toggle_project_featured() {
+	$post_id = isset( $_REQUEST['post'] ) ? absint( wp_unslash( $_REQUEST['post'] ) ) : 0;
+	check_admin_referer( 'slc_feature_' . $post_id );
+
+	$featured = ! slc_project_is_featured( $post_id );
+	$saved    = slc_set_project_featured( $post_id, $featured );
+	if ( wp_doing_ajax() ) {
+		if ( ! $saved ) {
+			wp_send_json_error();
+		}
+		wp_send_json_success(
+			array(
+				'featured' => slc_project_is_featured( $post_id ),
+			)
+		);
+	}
+
+	wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'edit.php?post_type=project' ) );
+	exit;
+}
+
+/**
  * Whether the current view is a project case study.
  *
  * @param int $post_id Project id. Defaults to the queried post.
@@ -890,6 +1067,7 @@ function slc_case_field_catalog() {
 	};
 
 	$add( 'tab', '', 'Project hero' );
+	$add( 'true_false', 'case_featured', 'Featured project', '', 'basic', 'Tick this to mark the project as featured.' );
 	$add( 'text', 'case_client_label', 'Client label', 'Client' );
 	$add( 'text', 'case_client', 'Client', 'Company name', 'basic', 'Approved client name.' );
 	$add( 'taxonomy', 'case_capability', 'Capability', '', 'basic', 'Select the capability for this project. Manage the list under Projects → Capability.' );

@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '48';
+	$version  = '50';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -297,6 +297,19 @@ function slc_collect_fields( $scope ) {
 				'return_format' => 'id',
 				'library'       => 'all',
 				'mime_types'    => 'pdf',
+			);
+			if ( '' !== $notes ) {
+				$field['instructions'] = $notes;
+			}
+			$fields[] = $field;
+		} elseif ( 'true_false' === $item['type'] ) {
+			$field = array(
+				'key'           => $key,
+				'label'         => $item['label'],
+				'name'          => $item['name'],
+				'type'          => 'true_false',
+				'ui'            => 0,
+				'default_value' => 0,
 			);
 			if ( '' !== $notes ) {
 				$field['instructions'] = $notes;
