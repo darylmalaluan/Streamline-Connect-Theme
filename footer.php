@@ -88,7 +88,7 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 	$slc_enquiry_label         = __( 'Discuss your project.', 'streamlineconnect' );
 }
 ?>
-<?php if ( ( ! function_exists( 'slc_is_contact_page' ) || ! slc_is_contact_page() ) && ( ! function_exists( 'slc_is_privacy_page' ) || ! slc_is_privacy_page() ) && ( ! function_exists( 'slc_is_terms_page' ) || ! slc_is_terms_page() ) ) : ?>
+<?php if ( ( ! function_exists( 'slc_project_chrome_hidden' ) || ! slc_project_chrome_hidden() ) && ( ! function_exists( 'slc_is_contact_page' ) || ! slc_is_contact_page() ) && ( ! function_exists( 'slc_is_privacy_page' ) || ! slc_is_privacy_page() ) && ( ! function_exists( 'slc_is_terms_page' ) || ! slc_is_terms_page() ) ) : ?>
 <!-- Enquiry band: headline, then the note and button. Capabilities uses its own copy. The Contact page uses its own form instead. -->
 <section class="enquiry" aria-labelledby="<?php echo esc_attr( slc_content_id( $slc_enquiry_heading_field, 'enquiry_heading' ) ); ?>">
 	<div class="wrap enquiry-layout">
@@ -100,6 +100,7 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 	</div>
 </section>
 <?php endif; ?>
+<?php if ( ! function_exists( 'slc_project_chrome_hidden' ) || ! slc_project_chrome_hidden() ) : ?>
 <!-- Footer: brand column, then the link columns and contact. -->
 <footer class="site-footer">
 	<?php // HOME-FIGMA-UPDATE: Footer-top is full-bleed so the divider spans the section width. ?>
@@ -174,6 +175,7 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 		<a<?php echo slc_attr_html( 'legal_top' ); ?> href="#top"><?php echo esc_html( slc_plain( 'legal_top', __( 'Back to top ↑', 'streamlineconnect' ) ) ); ?></a>
 	</div>
 </footer>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

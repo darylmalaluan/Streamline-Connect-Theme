@@ -22,6 +22,7 @@ $slc_menus = slc_nav_menus();
 <?php wp_body_open(); ?>
 <!-- Skip link: first focusable control, jumps to #main. -->
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'streamlineconnect' ); ?></a>
+<?php if ( ! function_exists( 'slc_project_chrome_hidden' ) || ! slc_project_chrome_hidden() ) : ?>
 <!-- Header: logo, the mobile menu button, then the primary navigation. -->
 <header class="site-header" id="top" tabindex="-1" data-header>
 	<div class="header-bar">
@@ -66,3 +67,4 @@ $slc_menus = slc_nav_menus();
 <div class="header-spacer" data-header-spacer hidden></div>
 <!-- Scrim: covers the page while the menu is open. -->
 <div class="scrim" data-scrim hidden></div>
+<?php endif; ?>

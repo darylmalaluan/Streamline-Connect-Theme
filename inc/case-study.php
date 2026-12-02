@@ -13,11 +13,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'init', 'slc_register_project_type', 5 );
+add_action( 'init', 'slc_grant_project_caps', 15 );
+add_filter( 'register_taxonomy_args', 'slc_project_category_capabilities', 10, 2 );
 add_action( 'init', 'slc_flush_project_rewrites', 99 );
 add_action( 'acf/init', 'slc_register_project_taxonomy', 5 );
 add_action( 'init', 'slc_seed_project_categories', 20 );
 add_action( 'init', 'slc_migrate_project_posts', 30 );
+add_action( 'acf/init', 'slc_seed_project_detail_images', 40 );
 add_action( 'template_redirect', 'slc_redirect_legacy_project_url' );
+add_action( 'template_redirect', 'slc_limit_project_editor_pages', 1 );
+
+/**
+ * Temporary. Project pages stay self-contained while the client fills them in.
+ *
+ * @return bool
+ */
+function slc_project_chrome_hidden() {
+	return is_singular( 'project' );
+}
+
+/**
+ * A Project Editor who is not also an administrator.
+ *
+ * @return bool
+ */
+function slc_is_project_editor_user() {
+	if ( ! is_user_logged_in() || current_user_can( 'manage_options' ) ) {
+		return false;
+	}
+
+	$user = wp_get_current_user();
+	return in_array( 'project_editor', (array) $user->roles, true );
+}
+
+/**
+ * Keep a Project Editor off the homepage and the Projects listing.
+ */
+function slc_limit_project_editor_pages() {
+	if ( is_admin() || wp_doing_ajax() || ! slc_is_project_editor_user() ) {
+		return;
+	}
+
+	$projects = function_exists( 'slc_is_projects_page' ) && slc_is_projects_page();
+	if ( ! is_front_page() && ! $projects ) {
+		return;
+	}
+
+	wp_safe_redirect( admin_url( 'edit.php?post_type=project' ) );
+	exit;
+}
 
 /**
  * Projects can be added, edited, and deleted from the admin.
@@ -47,7 +91,7 @@ function slc_register_project_type() {
 			'show_in_rest'        => false,
 			'menu_position'       => 21,
 			'menu_icon'           => 'dashicons-portfolio',
-			'capability_type'     => 'post',
+			'capability_type'     => array( 'project', 'projects' ),
 			'map_meta_cap'        => true,
 			'hierarchical'        => false,
 			'supports'            => array( 'title' ),
@@ -61,6 +105,96 @@ function slc_register_project_type() {
 			'publicly_queryable'  => true,
 		)
 	);
+}
+
+/**
+ * Let a project editor assign categories without opening Posts or Pages.
+ *
+ * @param array<string, mixed> $args     Taxonomy arguments.
+ * @param string               $taxonomy Taxonomy name.
+ * @return array<string, mixed>
+ */
+function slc_project_category_capabilities( $args, $taxonomy ) {
+	if ( 'project_category' !== $taxonomy ) {
+		return $args;
+	}
+
+	$args['capabilities'] = array(
+		'manage_terms' => 'manage_categories',
+		'edit_terms'   => 'manage_categories',
+		'delete_terms' => 'manage_categories',
+		'assign_terms' => 'edit_projects',
+	);
+
+	return $args;
+}
+
+/**
+ * Primitive capabilities for the project type.
+ *
+ * @return string[]
+ */
+function slc_project_capabilities() {
+	$type = get_post_type_object( 'project' );
+	if ( ! $type || empty( $type->cap ) ) {
+		return array();
+	}
+
+	$caps = array();
+	foreach ( (array) $type->cap as $key => $cap ) {
+		if ( in_array( $key, array( 'edit_post', 'read_post', 'delete_post' ), true ) ) {
+			continue;
+		}
+		$caps[] = (string) $cap;
+	}
+
+	return array_values( array_unique( $caps ) );
+}
+
+/**
+ * Keep administrators on Projects, and give the Project Editor role only those permissions.
+ */
+function slc_grant_project_caps() {
+	$caps = slc_project_capabilities();
+	if ( ! $caps ) {
+		return;
+	}
+
+	$admin = get_role( 'administrator' );
+	if ( $admin ) {
+		foreach ( $caps as $cap ) {
+			if ( ! $admin->has_cap( $cap ) ) {
+				$admin->add_cap( $cap );
+			}
+		}
+	}
+
+	if ( is_user_logged_in() ) {
+		wp_get_current_user()->get_role_caps();
+	}
+
+	if ( '1' === get_option( 'slc_project_editor_caps' ) ) {
+		return;
+	}
+
+	$editor = get_role( 'project_editor' );
+	if ( ! $editor ) {
+		return;
+	}
+
+	foreach ( array_keys( $editor->capabilities ) as $cap ) {
+		$editor->remove_cap( $cap );
+	}
+
+	foreach ( array_merge( array( 'read', 'upload_files' ), $caps ) as $cap ) {
+		$editor->add_cap( $cap );
+	}
+
+	update_option( 'slc_project_editor_caps', '1', false );
+
+	if ( is_user_logged_in() ) {
+		wp_get_current_user()->get_role_caps();
+	}
 }
 
 /**
@@ -237,50 +371,10 @@ function slc_case_field_catalog() {
 	$add( 'text', 'case_pdf_label', 'PDF link label', 'Lorem ipsum dolor sit amet.' );
 
 	$add( 'tab', '', 'Gallery' );
-	$add( 'text', 'case_images_heading', 'Heading', 'Project images' );
 	foreach ( array( 1, 2, 3 ) as $image_number ) {
 		$add( 'image', 'case_image_' . $image_number, 'Image ' . $image_number, '', 'basic', 'Approved project photograph.' );
 		$add( 'text', 'case_image_' . $image_number . '_alt', 'Image ' . $image_number . ' description', 'Project image ' . $image_number );
 	}
-
-	$add( 'tab', '', 'Other projects' );
-	$add( 'text', 'case_other_heading', 'Heading', 'Lorem ipsum dolor sit amet.' );
-
-	$add( 'tab', '', 'Not shown on the page' );
-	$add( 'text', 'case_kicker', 'Label', 'Project case study' );
-	$add( 'text', 'case_tagline', 'Tagline', 'Practical delivery. Proven capability. Connected outcomes.' );
-	$add( 'wysiwyg', 'case_heading', 'Heading', 'Use a clear, outcome-led heading of approximately 16 to 18 words.', 'inline', 'Outcome-led heading of approximately 16 to 18 words. Replace this prompt with approved case study content.' );
-	$add( 'text', 'case_snapshot_heading', 'Heading', 'Project snapshot' );
-	$add( 'text', 'case_project_label', 'Project label', 'Project' );
-	$add( 'text', 'case_project', 'Project', 'Project name and reference', 'basic', 'Project name and reference.' );
-	$add( 'text', 'case_location_label', 'Location label', 'Location' );
-	$add( 'text', 'case_background_heading', 'Background heading', 'Background' );
-	$add( 'text', 'case_challenge_heading', 'Challenge heading', 'The challenge' );
-	$add( 'wysiwyg', 'case_challenge', 'Challenge', 'Describe the delivery challenge, constraints, risks and why Streamline Connect was selected or suited to assist.', 'basic', 'Target: approximately 200 words. Replace this prompt with approved case study content.' );
-	$add( 'text', 'case_solution_heading', 'Solution heading', 'The solution' );
-	$add( 'wysiwyg', 'case_solution', 'Solution', 'Explain what Streamline Connect designed, supplied, manufactured, constructed, installed, tested or commissioned.', 'basic', 'Replace this prompt with approved case study content.' );
-	$add( 'text', 'case_detail_heading', 'Detail heading', 'Solution detail' );
-	$add( 'text', 'case_programme_label', 'Programme label', 'Programme' );
-	$add( 'wysiwyg', 'case_programme', 'Programme', 'What delivery timeframe or key milestones applied?', 'basic', 'Delivery timeframe or key milestones.' );
-	$add( 'text', 'case_package_label', 'Delivery package label', 'Delivery package' );
-	$add( 'wysiwyg', 'case_package', 'Delivery package', 'What package was tailored for the client?', 'basic', 'The package tailored for the client.' );
-	$add( 'text', 'case_technical_label', 'Technical highlight label', 'Technical highlight' );
-	$add( 'wysiwyg', 'case_technical', 'Technical highlight', 'What technical achievement, innovation or difficult interface can be evidenced?', 'basic', 'A technical achievement, innovation, or difficult interface that can be evidenced.' );
-	$add( 'text', 'case_scope_label', 'Scope boundaries label', 'Scope boundaries' );
-	$add( 'wysiwyg', 'case_scope', 'Scope boundaries', 'What was delivered by Streamline Connect and what remained by others?', 'basic', 'What Streamline Connect delivered, and what remained with others.' );
-	$add( 'text', 'case_outcomes_heading', 'Outcomes heading', 'Outcomes' );
-	$add( 'wysiwyg', 'case_outcomes', 'Outcomes', 'State measurable or verifiable results: safety, programme, operational reliability, reduced risk, improved connectivity or client value.', 'basic', 'Target: approximately 150 words. Replace this prompt with approved case study content.' );
-	$add( 'text', 'case_voices_heading', 'Voices heading', 'Project voices' );
-	$add( 'text', 'case_client_quote_label', 'Client quote label', 'Client quote' );
-	$add( 'wysiwyg', 'case_client_quote', 'Client quote', 'Insert an approved quote of up to approximately 60 words.', 'basic', 'Approved client quote, up to approximately 60 words.' );
-	$add( 'text', 'case_client_name', 'Client name', 'Name' );
-	$add( 'text', 'case_client_position', 'Client position', 'Position' );
-	$add( 'text', 'case_client_organisation', 'Client organisation', 'Organisation' );
-	$add( 'text', 'case_streamline_quote_label', 'Streamline Connect quote label', 'Streamline Connect quote' );
-	$add( 'wysiwyg', 'case_streamline_quote', 'Streamline Connect quote', 'Insert an approved quote of up to approximately 60 words.', 'basic', 'Approved Streamline Connect quote, up to approximately 60 words.' );
-	$add( 'text', 'case_streamline_name', 'Streamline Connect name', 'Name' );
-	$add( 'text', 'case_streamline_position', 'Streamline Connect position', 'Position' );
-	$add( 'text', 'case_streamline_organisation', 'Streamline Connect organisation', 'Organisation' );
 
 	return $items;
 }
@@ -349,6 +443,76 @@ function slc_case_images() {
 	}
 
 	return $rows;
+}
+
+/**
+ * Photographs from the WIP project detail page, in page order.
+ */
+function slc_seed_project_detail_images() {
+	if ( '1' === get_option( 'slc_project_detail_images' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$projects = function_exists( 'slc_project_posts' ) ? slc_project_posts() : array();
+	if ( ! $projects ) {
+		return;
+	}
+
+	$assets = array(
+		'case_feature_image' => array(
+			'images/projects/detail-feature.jpg',
+			'Three white modular rooms at a mine site',
+			'Three white modular rooms on concrete pads at a mine site, with a processing plant behind them.',
+		),
+		'case_image_1'       => array(
+			'images/projects/detail-gallery-1.jpg',
+			'Aisle inside a modular data room',
+			'Aisle inside a modular data room, with server racks on one side and cooling cabinets on the other.',
+		),
+		'case_image_2'       => array(
+			'images/projects/detail-gallery-2.jpg',
+			'Crane lowering a modular room onto a steel frame',
+			'A crane lowering a white modular room onto a steel frame at a red-dirt site.',
+		),
+		'case_image_3'       => array(
+			'images/projects/detail-gallery-3.jpg',
+			'Cooling units and access steps on a modular room',
+			'Cooling units, cable entries, and access steps on the side of a white modular room.',
+		),
+	);
+
+	$ready = true;
+	foreach ( $projects as $project ) {
+		foreach ( $assets as $field => $asset ) {
+			$id = slc_import_theme_asset( $asset[0], $asset[1] );
+			if ( ! $id ) {
+				$ready = false;
+				continue;
+			}
+			if ( ! get_post_meta( $id, '_wp_attachment_metadata', true ) ) {
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+				$file = get_attached_file( $id );
+				if ( is_string( $file ) && '' !== $file ) {
+					$meta = wp_generate_attachment_metadata( $id, $file );
+					if ( $meta ) {
+						wp_update_attachment_metadata( $id, $meta );
+					}
+				}
+			}
+			update_post_meta( $id, '_wp_attachment_image_alt', $asset[2] );
+			update_field( $field, $id, $project->ID );
+			$alt_field = 'case_feature_image' === $field ? 'case_feature_alt' : $field . '_alt';
+			update_field( $alt_field, $asset[2], $project->ID );
+			$saved = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( $field, $project->ID ) ) : 0;
+			if ( (int) $saved !== (int) $id || $asset[2] !== (string) get_field( $alt_field, $project->ID ) ) {
+				$ready = false;
+			}
+		}
+	}
+
+	if ( $ready ) {
+		update_option( 'slc_project_detail_images', '1', false );
+	}
 }
 
 /**

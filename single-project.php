@@ -32,9 +32,9 @@ while ( have_posts() ) :
 	<section class="project-detail-hero" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 		<div class="wrap project-detail-hero-body">
 			<nav class="projects-crumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'streamlineconnect' ); ?>">
-				<a href="<?php echo esc_url( slc_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'streamlineconnect' ); ?></a>
+				<span><?php esc_html_e( 'Home', 'streamlineconnect' ); ?></span>
 				<span aria-hidden="true">/</span>
-				<a href="<?php echo esc_url( slc_url( '/projects/' ) ); ?>"><?php esc_html_e( 'Projects', 'streamlineconnect' ); ?></a>
+				<span><?php esc_html_e( 'Projects', 'streamlineconnect' ); ?></span>
 				<span aria-hidden="true">/</span>
 				<span aria-current="page"><?php the_title(); ?></span>
 			</nav>
@@ -96,7 +96,7 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<section class="project-gallery" aria-label="<?php echo esc_attr( slc_plain( 'case_images_heading', __( 'Project images', 'streamlineconnect' ) ) ); ?>">
+	<section class="project-gallery" aria-label="<?php esc_attr_e( 'Project images', 'streamlineconnect' ); ?>">
 		<div class="wrap">
 			<ul class="project-gallery-grid">
 				<?php foreach ( slc_case_images() as $image ) : ?>
@@ -114,7 +114,7 @@ while ( have_posts() ) :
 	<?php if ( $slc_others ) : ?>
 		<section class="section" aria-labelledby="other_projects">
 			<div class="wrap">
-				<h2 class="section-heading" id="other_projects" tabindex="-1"><?php echo esc_html( slc_plain( 'case_other_heading', __( 'Lorem ipsum dolor sit amet.', 'streamlineconnect' ) ) ); ?></h2>
+				<h2 class="section-heading" id="other_projects" tabindex="-1"><?php esc_html_e( 'Other projects', 'streamlineconnect' ); ?></h2>
 				<div class="project-grid">
 					<?php foreach ( $slc_others as $card ) : ?>
 						<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>">
