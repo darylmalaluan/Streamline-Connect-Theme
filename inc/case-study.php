@@ -39,12 +39,13 @@ add_action( 'wp_ajax_get_attachment', 'slc_block_project_editor_foreign_attachme
 add_filter( 'map_meta_cap', 'slc_project_editor_attachment_caps', 10, 4 );
 
 /**
- * Temporary. Project pages stay self-contained while the client fills them in.
+ * Temporary. Hide the site header, enquiry band, and footer on every page
+ * while the client is still filling the site in.
  *
  * @return bool
  */
 function slc_project_chrome_hidden() {
-	return is_singular( 'project' );
+	return true;
 }
 
 /**
