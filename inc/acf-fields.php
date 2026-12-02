@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '47';
+	$version  = '48';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -331,12 +331,16 @@ function slc_collect_fields( $scope ) {
 }
 
 /**
- * Label copy on a project is fixed. The editor does not offer those fields.
+ * Label copy on a project is fixed. The PDF button label stays editable.
  *
  * @param string $name Field name.
  * @return bool
  */
 function slc_project_label_is_fixed( $name ) {
+	if ( 'case_pdf_label' === $name ) {
+		return false;
+	}
+
 	return 'case_kicker' === $name || ( is_string( $name ) && 0 === strpos( $name, 'case_' ) && '_label' === substr( $name, -6 ) );
 }
 
