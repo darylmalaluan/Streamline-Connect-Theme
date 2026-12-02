@@ -581,7 +581,7 @@ function slc_sectors() {
 		array(
 			'id'    => 'government',
 			'title' => __( 'Government', 'streamlineconnect' ),
-			'text'  => __( 'Communications, power and modular facilities for government projects.', 'streamlineconnect' ),
+			'text'  => __( 'Communications, power and modular facilities for government projects and operations.', 'streamlineconnect' ),
 			'url'   => slc_url( '/projects/industries/#government' ),
 		),
 	);
@@ -608,7 +608,7 @@ function slc_capability_defaults() {
 	return array(
 		array(
 			'title' => __( 'Communications infrastructure', 'streamlineconnect' ),
-			'text'  => __( 'Our teams deliver fibre networks, wireless infrastructure and critical communications for mine sites, rail corridors and public safety. Take a fibre route from ground preparation through installation, testing and commissioning with Streamline.', 'streamlineconnect' ),
+			'text'  => __( 'Fibre, wireless and critical communications networks for telecommunications carriers, government, mining and industrial operations.', 'streamlineconnect' ),
 			'link'  => __( 'Explore communications infrastructure', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/communications-infrastructure/' ),
 			'image' => 'images/capabilities/communications.png',
@@ -616,7 +616,7 @@ function slc_capability_defaults() {
 		),
 		array(
 			'title' => __( 'Modular infrastructure', 'streamlineconnect' ),
-			'text'  => __( 'Specify a Data Room around the communications or IT equipment you need to house and the services available on site. We manufacture Communication Equipment Rooms and Modular Data Centres.', 'streamlineconnect' ),
+			'text'  => __( 'Data Rooms and site Facilities, designed and manufactured in Western Australia.', 'streamlineconnect' ),
 			'link'  => __( 'Explore modular infrastructure', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/modular-infrastructure/' ),
 			'image' => 'images/capabilities/modular.png',
@@ -624,7 +624,7 @@ function slc_capability_defaults() {
 		),
 		array(
 			'title' => __( 'Power and energy', 'streamlineconnect' ),
-			'text'  => __( 'Upgrade your electrical supply or power a remote site. Our electricians install low-voltage systems and solar, battery or hybrid supplies. Monitoring and control give your operators system status and performance information to plan inspections and servicing.', 'streamlineconnect' ),
+			'text'  => __( 'Electrical infrastructure, solar, battery and hybrid power, and monitoring and control for operating sites and remote locations.', 'streamlineconnect' ),
 			'link'  => __( 'Explore power and energy', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/power-and-energy/' ),
 			'image' => 'images/capabilities/power.png',
@@ -722,33 +722,33 @@ function slc_reasons() {
 		array(
 		array(
 			'index' => '01',
-			'title' => __( 'One Accountable Team', 'streamlineconnect' ),
-			'text'  => __( 'Our electricians and civil crews work together when changes affect power connections and cable routes. You can agree those changes with one team responsible for the result.', 'streamlineconnect' ),
+			'title' => __( 'In-House Capability', 'streamlineconnect' ),
+			'text'  => __( 'Our own people deliver most of our work, from design and manufacturing to construction and commissioning. That means we control quality and timing at every stage.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '02',
-			'title' => __( 'Self-Performed Delivery', 'streamlineconnect' ),
-			'text'  => __( 'Our crews use Streamline’s cable ploughs, rock saws and directional drills. Owning that plant lets us schedule it around your construction programme.', 'streamlineconnect' ),
+			'title' => __( 'Communications and Power Together', 'streamlineconnect' ),
+			'text'  => __( 'Communications, power and modular infrastructure come from one business, so the connections between them are designed and resolved once, not negotiated between separate contractors on site.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '03',
-			'title' => __( 'Telecommunications Heritage', 'streamlineconnect' ),
-			'text'  => __( 'Our fibre and underground construction roots go back to Streamline Underground Services in 1996.', 'streamlineconnect' ),
+			'title' => __( 'Working Around Your Operations', 'streamlineconnect' ),
+			'text'  => __( 'Mining companies, rail operators and telecommunications carriers trust us on their operating sites and live networks, often in remote locations where access is limited and every shutdown or cutover must be carefully planned and executed.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '04',
 			'title' => __( 'Built Here', 'streamlineconnect' ),
-			'text'  => __( 'We manufacture our modular rooms at Embleton in Western Australia for use on remote infrastructure projects and operating sites across the country.', 'streamlineconnect' ),
+			'text'  => __( 'We manufacture our modular rooms at Embleton in Western Australia for use on remote infrastructure projects and operating sites across the country and overseas.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '05',
-			'title' => __( 'Proven in Remote and Live Environments', 'streamlineconnect' ),
-			'text'  => __( 'Our crews have delivered communications infrastructure on live mine sites, along rail corridors and across telecommunications networks.', 'streamlineconnect' ),
+			'title' => __( 'Certified Safety & Quality', 'streamlineconnect' ),
+			'text'  => __( 'Our ISO 9001, ISO 45001 and ISO 14001 certified systems guide how we plan, build and test, so work on high-risk sites is delivered safely and right the first time.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '06',
-			'title' => __( 'Built to Perform', 'streamlineconnect' ),
-			'text'  => __( 'We draw on what our installers have learned on site to plan cable entries and leave technicians room to access equipment for maintenance.', 'streamlineconnect' ),
+			'title' => __( 'Experience Built In', 'streamlineconnect' ),
+			'text'  => __( 'We’ve spent decades installing, upgrading and maintaining critical infrastructure. That experience shapes every design, so what we build is easier to install, operate and maintain for the long term.', 'streamlineconnect' ),
 		),
 		),
 		'reason',
@@ -810,37 +810,37 @@ function slc_stages() {
 			'index'    => '01',
 			'title'    => __( 'Design', 'streamlineconnect' ),
 			'parallel' => false,
-			'text'     => __( 'Engineering and design tailored to site conditions, operational requirements and long-term maintenance.', 'streamlineconnect' ),
+			'text'     => __( 'We engineer each solution around your site conditions, operating requirements and long-term maintenance.', 'streamlineconnect' ),
 		),
 		array(
 			'index'    => '02',
 			'title'    => __( 'Site construction', 'streamlineconnect' ),
 			'parallel' => true,
-			'text'     => __( 'Bulk earthworks, civil works and site construction through to a completed site.', 'streamlineconnect' ),
+			'text'     => __( 'Our crews deliver the bulk earthworks, civil works and site construction that prepare your site.', 'streamlineconnect' ),
 		),
 		array(
 			'index'    => '03',
 			'title'    => __( 'Manufacture and test', 'streamlineconnect' ),
 			'parallel' => true,
-			'text'     => __( 'Fabrication, fit-out and Factory Acceptance Testing of modular products at our Embleton facility.', 'streamlineconnect' ),
+			'text'     => __( 'We fabricate, fit out and test modular rooms and facilities at our Embleton facility before they leave.', 'streamlineconnect' ),
 		),
 		array(
 			'index'    => '04',
 			'title'    => __( 'Install', 'streamlineconnect' ),
 			'parallel' => false,
-			'text'     => __( 'Logistics and installation of networks, equipment and modular facilities.', 'streamlineconnect' ),
+			'text'     => __( 'We transport and install networks, equipment and modular facilities, working around your operations.', 'streamlineconnect' ),
 		),
 		array(
 			'index'    => '05',
 			'title'    => __( 'Integrate and commission', 'streamlineconnect' ),
 			'parallel' => false,
-			'text'     => __( 'Connection into the client’s communications, power and operational systems, then commissioning.', 'streamlineconnect' ),
+			'text'     => __( 'We connect everything into your communications, power and operational systems, then commission it.', 'streamlineconnect' ),
 		),
 		array(
 			'index'    => '06',
 			'title'    => __( 'Support', 'streamlineconnect' ),
 			'parallel' => false,
-			'text'     => __( 'Ongoing maintenance, upgrades and operational support.', 'streamlineconnect' ),
+			'text'     => __( 'We maintain, upgrade and support your infrastructure long after handover.', 'streamlineconnect' ),
 		),
 		),
 		'stage',
@@ -1021,17 +1021,17 @@ function slc_products() {
 	$rows = array(
 		array(
 			'title' => __( 'Communication Equipment Rooms', 'streamlineconnect' ),
-			'text'  => __( 'House your fibre, wireless and private LTE equipment.', 'streamlineconnect' ),
+			'text'  => __( 'Secure, integrated rooms for critical communications and network equipment.', 'streamlineconnect' ),
 			'url'   => slc_url( '/products/data-rooms/#communication_equipment_rooms' ),
 		),
 		array(
 			'title' => __( 'Modular Data Centres', 'streamlineconnect' ),
-			'text'  => __( 'A modular facility for servers and other IT equipment.', 'streamlineconnect' ),
+			'text'  => __( 'Scalable, integrated facilities for critical IT and data equipment.', 'streamlineconnect' ),
 			'url'   => slc_url( '/products/data-rooms/#modular_data_centres' ),
 		),
 		array(
 			'title' => __( 'Project and operational facilities', 'streamlineconnect' ),
-			'text'  => __( 'Offices and amenities for site teams, with off-grid Zero Emission Rooms and grid-connected options.', 'streamlineconnect' ),
+			'text'  => __( 'Off-grid and grid-connected facilities for people and operations.', 'streamlineconnect' ),
 			'url'   => slc_url( '/products/facilities/#explore_our_facilities' ),
 		),
 	);

@@ -130,7 +130,7 @@ function slc_leadership_person_defaults() {
 		array(
 			'name' => __( 'Tony Farrell', 'streamlineconnect' ),
 			'role' => __( 'Managing Director', 'streamlineconnect' ),
-			'bio'  => __( 'Tony Farrell’s career has centred on telecommunications and infrastructure construction, including major fibre and wireless projects across remote Australia. His experience combines an understanding of the commercial expectations of major infrastructure clients with the practical demands of managing construction, from mobilising crews and equipment to meeting project requirements on site.
+			'bio'  => __( 'Tony Farrell’s career has centred on telecommunications and infrastructure construction, including major fibre and wireless projects across remote Australia. His experience combines an understanding of the commercial expectations of major infrastructure clients with the practical demands of managing construction, from mobilising crews and equipment to meeting on-site project requirements.
 
 Tony co-founded Streamline Connect with Nick Jenkins in 2018 and continues to set its direction as Managing Director. He remains involved in major client relationships and decisions about the company’s investment in people and equipment. As Streamline has grown, he has placed particular emphasis on developing its leadership and preserving the culture that established the business.', 'streamlineconnect' ),
 			'file' => $portrait,
@@ -150,7 +150,7 @@ Nick co-founded Streamline with Tony Farrell and remains involved in its communi
 		array(
 			'name' => __( 'Andrew Angelatos', 'streamlineconnect' ),
 			'role' => __( 'General Manager, Projects', 'streamlineconnect' ),
-			'bio'  => __( 'Andrew Angelatos has managed major infrastructure works, including cable landing stations for the North West Cable System at Darwin and Port Hedland and communications infrastructure for Rio Tinto’s Cape Lambert Port B project. His experience spans civil operations and project management, with construction, technical installation and commissioning among the disciplines he has coordinated.
+			'bio'  => __( 'Andrew Angelatos has managed major infrastructure works, including cable landing stations for the North West Cable System at Darwin and Port Hedland and communications infrastructure for Rio Tinto’s Cape Lambert Port B project. His experience spans civil operations and project management, including construction, technical installation, and commissioning.
 
 Andrew recently stepped into the role of General Manager, Projects, leading Streamline’s project managers and operational delivery teams. Alongside overseeing delivery, he is working to improve the systems and processes used across projects, supporting teams as the company takes on a growing range of work.', 'streamlineconnect' ),
 			'file' => $portrait,
@@ -162,31 +162,31 @@ Andrew recently stepped into the role of General Manager, Projects, leading Stre
 			'role' => __( 'Chief Technology Officer', 'streamlineconnect' ),
 			'bio'  => __( 'Elliot Metcalf has worked in telecommunications for two decades, progressing from technical installation into network deployment and project management. His career includes roles with Westcom Consulting, Huawei, Telstra, Vodafone and Aqura Technologies, giving him experience of mobile network infrastructure from the perspectives of technicians, carriers, vendors and contractors.
 
-At Streamline, Elliot contributes that experience to the company’s technical leadership, particularly its wireless communications work. Having worked across both field installation and network project delivery, he understands the requirements that must be considered when planning, installing and commissioning telecommunications infrastructure.', 'streamlineconnect' ),
+At Streamline, Elliot contributes that experience to the company’s technical leadership, particularly its wireless communications work. Having worked across both field installation and network project delivery, he understands the requirements to consider when planning, installing, and commissioning telecommunications infrastructure.', 'streamlineconnect' ),
 			'file' => $portrait,
 			'alt'  => $alt,
 			'more' => '1',
 		),
 		array(
-			'name' => __( 'Graeme', 'streamlineconnect' ),
-			'role' => '',
-			'bio'  => __( '[Full name, title and biography pending]', 'streamlineconnect' ),
+			'name' => __( 'Graeme Homer', 'streamlineconnect' ),
+			'role' => __( 'Head of Modules', 'streamlineconnect' ),
+			'bio'  => __( 'Graeme Homer has 20 years’ experience across construction, electrical and communications operations and project management. He holds Project Management Professional (PMP) certification, a Certificate III in Electrotechnology, has completed the WAE200 Electrical Contractors Course and is accredited in photovoltaic and battery storage system design and installation. As Head of Modules, he oversees Streamline’s modular manufacturing operations, including production, engineering and design coordination, procurement, commercial management, safety and quality. He also manages resources, client engagement and project delivery from concept through manufacture, testing and site handover.', 'streamlineconnect' ),
 			'file' => $portrait,
 			'alt'  => $alt,
-			'more' => '',
+			'more' => '1',
 		),
 		array(
-			'name' => __( 'Antoinette', 'streamlineconnect' ),
-			'role' => '',
-			'bio'  => __( '[Full name, title and biography pending]', 'streamlineconnect' ),
+			'name' => __( 'Antoinette Hinchley', 'streamlineconnect' ),
+			'role' => __( 'Finance Manager', 'streamlineconnect' ),
+			'bio'  => __( 'Antoinette Hinchley is a Chartered Accountant and Streamline’s Finance Manager. She oversees the company’s financial management and compliance, leading the finance team across budgeting, forecasting and financial reporting. Her responsibilities also include transactional records and payroll, alongside working with auditors and regulatory bodies. She oversees the financial processes that support Streamline’s day-to-day operations and its reporting and compliance obligations.', 'streamlineconnect' ),
 			'file' => $portrait,
 			'alt'  => $alt,
-			'more' => '',
+			'more' => '1',
 		),
 		array(
 			'name' => __( 'Anthony Auld', 'streamlineconnect' ),
 			'role' => __( 'Head of Strategic Growth', 'streamlineconnect' ),
-			'bio'  => __( 'Anthony Auld has more than 20 years of experience in IT, networking and data centre infrastructure across Asia-Pacific and Europe. At Rittal, he developed the data centre business and worked on modular and on-premise deployments. He subsequently spent several years at DXN, working with clients and technical teams on modular data centre opportunities across multiple industries.
+			'bio'  => __( 'Anthony Auld has more than 20 years of experience in IT, networking and data centre infrastructure across Asia-Pacific and Europe. At Rittal, he developed the data centre business and worked on modular and on-premises deployments. He subsequently spent several years at DXN, working with clients and technical teams on modular data centre opportunities across multiple industries.
 
 Anthony joined Streamline in 2026 as Head of Strategic Growth. His work focuses on developing client relationships and commercial opportunities across the company’s infrastructure capabilities. He brings extensive experience of the technical and commercial requirements of modular data centre projects, particularly for clients in mining, telecommunications, defence and government.', 'streamlineconnect' ),
 			'file' => $portrait,

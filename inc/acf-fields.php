@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '39';
+	$version  = '40';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -494,8 +494,8 @@ function slc_field_catalog() {
 	}
 
 	$add( 'tab', '', 'Hero' );
-	$add( 'wysiwyg', 'hero_heading', 'Heading', 'A more direct way to<br>deliver critical infrastructure', 'inline' );
-	$add( 'wysiwyg', 'hero_body', 'Body', 'Streamline Connect delivers communications networks, power systems and modular facilities using its own crews, specialist plant and manufacturing capability. You deal directly with people who understand the work on site and can make decisions about how it gets done.' );
+	$add( 'wysiwyg', 'hero_heading', 'Heading', 'Critical Infrastructure.<br>Designed and Delivered.', 'inline' );
+	$add( 'wysiwyg', 'hero_body', 'Body', 'Streamline Connect combines design, manufacturing and construction capability to deliver communications, power and modular infrastructure from concept through to commissioning.' );
 	$add( 'image', 'hero_image', 'Photograph' );
 	$add( 'text', 'hero_image_alt', 'Photograph description', 'Tracked trencher laying cable beside a reel and site containers.' );
 	$add( 'text', 'hero_jump_label', 'Jump panel label', 'On this page' );
@@ -539,7 +539,7 @@ function slc_field_catalog() {
 
 	$add( 'tab', '', 'How we deliver', '', 'basic', false, 'global' );
 	$add( 'wysiwyg', 'delivery_heading', 'Heading', 'How We Deliver', 'inline', false, 'global' );
-	$add( 'wysiwyg', 'delivery_intro', 'Intro', 'Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We’ll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.', 'basic', false, 'global' );
+	$add( 'wysiwyg', 'delivery_intro', 'Intro', 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'basic', false, 'global' );
 	foreach ( slc_stages() as $stage ) {
 		$add( 'text', $stage['index_field'], $stage['title'] . ' number', $stage['index'], 'basic', false, 'global' );
 		$add( 'text', $stage['title_field'], $stage['title'], $stage['title'], 'basic', false, 'global' );
@@ -574,7 +574,7 @@ function slc_field_catalog() {
 
 	$add( 'tab', '', 'Built here' );
 	$add( 'wysiwyg', 'built_heading', 'Heading', 'Built here.<br>Delivered with confidence.', 'inline' );
-	$add( 'wysiwyg', 'built_body', 'Body', 'At our Embleton factory in Western Australia, you can inspect your Data Room and witness Factory Acceptance Testing. The people who assembled it are on hand to investigate and resolve issues before dispatch. Our site crews can prepare the foundations and connections while the factory team completes your room.' );
+	$add( 'wysiwyg', 'built_body', 'Body', 'We manufacture, integrate and test modular critical infrastructure before it leaves our facility. Customers can inspect their products and participate in Factory Acceptance Testing, providing confidence that the solution is ready for deployment before it ships to site.' );
 	$add( 'text', 'built_link_label', 'Link label', 'See how we manufacture and deliver.' );
 	$add( 'text', 'built_link_url', 'Link', '/capabilities/modular-infrastructure/#factory_manufacturing', 'basic', true );
 	$add( 'image', 'built_image', 'Photograph' );
@@ -597,7 +597,9 @@ function slc_field_catalog() {
 	$add( 'image', 'iso_45001', 'ISO 45001 mark', '', 'basic', false, 'theme' );
 	$add( 'image', 'iso_14001', 'ISO 14001 mark', '', 'basic', false, 'theme' );
 	$add( 'text', 'footer_email', 'Email', 'hello@streamlineconnect.com.au', 'basic', false, 'theme' );
-	$add( 'text', 'footer_phone', 'Phone', '', 'basic', true, 'theme', 'Shown under the email when set. Leave empty to hide.' ); /* HOME-FIGMA-UPDATE */
+	$add( 'text', 'footer_phone', 'Phone', '+61 8 0000 0000', 'basic', false, 'theme', 'Placeholder number from the WIP footer.' );
+	$add( 'text', 'footer_licence', 'Contractor licence', 'Electrical Contractors License', 'basic', false, 'theme' );
+	$add( 'text', 'footer_licence_number', 'Licence number', 'EC014858', 'basic', false, 'theme' );
 	$add( 'text', 'footer_location', 'Location', 'Perth, Western Australia', 'basic', false, 'theme' );
 	$add( 'text', 'footer_copyright', 'Copyright', '© 2026 Streamline Connect Pty Ltd', 'basic', false, 'theme' );
 	$add( 'text', 'legal_privacy', 'Privacy label', 'Privacy', 'basic', false, 'theme' ); /* HOME-FIGMA-UPDATE */
@@ -1154,6 +1156,8 @@ function slc_is_theme_setting( $key ) {
 		'iso_14001',
 		'footer_email',
 		'footer_phone',
+		'footer_licence',
+		'footer_licence_number',
 		'footer_location',
 		'footer_copyright',
 		'legal_privacy',
@@ -1246,6 +1250,157 @@ function slc_refresh_capability_menu_copy() {
 	update_option( 'slc_capability_menu_copy', '2', false );
 }
 add_action( 'acf/init', 'slc_refresh_capability_menu_copy', 60 );
+
+/**
+ * Comparable plain text for a saved copy check.
+ *
+ * @param mixed $value Stored or previous copy.
+ * @return string
+ */
+function slc_copy_plain( $value ) {
+	$text = html_entity_decode( wp_strip_all_tags( (string) $value ), ENT_QUOTES, 'UTF-8' );
+	$text = str_replace( array( '’', '‘' ), "'", $text );
+	$text = preg_replace( '/\s+/u', ' ', $text );
+
+	return trim( (string) $text );
+}
+
+/**
+ * Replace saved copy when it is still the previous wording, or still empty.
+ *
+ * @param int             $post_id  Post that stores the field.
+ * @param string          $key      Field name.
+ * @param string|string[] $previous Previous copy. An empty string also fills a blank field.
+ * @param string          $next     Replacement copy.
+ */
+function slc_replace_saved_copy( $post_id, $key, $previous, $next ) {
+	if ( ! $post_id || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$plain   = slc_copy_plain( get_post_meta( $post_id, $key, true ) );
+	$matched = false;
+	foreach ( (array) $previous as $old ) {
+		if ( slc_copy_plain( $old ) === $plain ) {
+			$matched = true;
+			break;
+		}
+	}
+	if ( ! $matched ) {
+		return;
+	}
+
+	update_field( $key, $next, $post_id );
+}
+
+/**
+ * Bring saved page copy in line with the current WIP text.
+ */
+function slc_refresh_wip_text() {
+	if ( '1' === get_option( 'slc_wip_text_copy' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$front = (int) get_option( 'page_on_front' );
+	$global = function_exists( 'slc_global_sections_post_id' ) ? slc_global_sections_post_id() : 0;
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	$modular = function_exists( 'slc_modular_page_post' ) ? slc_modular_page_post() : null;
+	$modular_id = $modular instanceof WP_Post ? (int) $modular->ID : 0;
+	$leadership = function_exists( 'slc_leadership_page_post' ) ? slc_leadership_page_post() : null;
+	$leadership_id = $leadership instanceof WP_Post ? (int) $leadership->ID : 0;
+	if ( ! $front || ! $global ) {
+		return;
+	}
+
+	$home = array(
+		array( 'hero_heading', array( 'A more direct way to deliver critical infrastructure', 'A more direct way to deliver critical infrastructure!' ), 'Critical Infrastructure.<br>Designed and Delivered.' ),
+		array( 'hero_body', 'Streamline Connect delivers communications networks, power systems and modular facilities using its own crews, specialist plant and manufacturing capability. You deal directly with people who understand the work on site and can make decisions about how it gets done.', 'Streamline Connect combines design, manufacturing and construction capability to deliver communications, power and modular infrastructure from concept through to commissioning.' ),
+		array( 'capability_1_text', 'Our teams deliver fibre networks, wireless infrastructure and critical communications for mine sites, rail corridors and public safety. Take a fibre route from ground preparation through installation, testing and commissioning with Streamline.', 'Fibre, wireless and critical communications networks for telecommunications carriers, government, mining and industrial operations.' ),
+		array( 'capability_2_text', 'Specify a Data Room around the communications or IT equipment you need to house and the services available on site. We manufacture Communication Equipment Rooms and Modular Data Centres.', 'Data Rooms and site Facilities, designed and manufactured in Western Australia.' ),
+		array( 'capability_3_text', 'Upgrade your electrical supply or power a remote site. Our electricians install low-voltage systems and solar, battery or hybrid supplies. Monitoring and control give your operators system status and performance information to plan inspections and servicing.', 'Electrical infrastructure, solar, battery and hybrid power, and monitoring and control for operating sites and remote locations.' ),
+		array( 'sector_5_text', 'Communications, power and modular facilities for government projects.', 'Communications, power and modular facilities for government projects and operations.' ),
+		array( 'built_body', 'At our Embleton factory in Western Australia, you can inspect your Data Room and witness Factory Acceptance Testing. The people who assembled it are on hand to investigate and resolve issues before dispatch. Our site crews can prepare the foundations and connections while the factory team completes your room.', 'We manufacture, integrate and test modular critical infrastructure before it leaves our facility. Customers can inspect their products and participate in Factory Acceptance Testing, providing confidence that the solution is ready for deployment before it ships to site.' ),
+		array( 'product_1_text', 'House your fibre, wireless and private LTE equipment.', 'Secure, integrated rooms for critical communications and network equipment.' ),
+		array( 'product_2_text', 'A modular facility for servers and other IT equipment.', 'Scalable, integrated facilities for critical IT and data equipment.' ),
+		array( 'product_3_text', 'Offices and amenities for site teams, with off-grid Zero Emission Rooms and grid-connected options.', 'Off-grid and grid-connected facilities for people and operations.' ),
+	);
+	foreach ( $home as $row ) {
+		slc_replace_saved_copy( $front, $row[0], $row[1], $row[2] );
+	}
+
+	$reasons = array(
+		array( 'reason_1_title', 'One Accountable Team', 'In-House Capability' ),
+		array( 'reason_1_text', 'Our electricians and civil crews work together when changes affect power connections and cable routes. You can agree those changes with one team responsible for the result.', 'Our own people deliver most of our work, from design and manufacturing to construction and commissioning. That means we control quality and timing at every stage.' ),
+		array( 'reason_2_title', 'Self-Performed Delivery', 'Communications and Power Together' ),
+		array( 'reason_2_text', "Our crews use Streamline's cable ploughs, rock saws and directional drills. Owning that plant lets us schedule it around your construction programme.", 'Communications, power and modular infrastructure come from one business, so the connections between them are designed and resolved once, not negotiated between separate contractors on site.' ),
+		array( 'reason_3_title', 'Telecommunications Heritage', 'Working Around Your Operations' ),
+		array( 'reason_3_text', 'Our fibre and underground construction roots go back to Streamline Underground Services in 1996.', 'Mining companies, rail operators and telecommunications carriers trust us on their operating sites and live networks, often in remote locations where access is limited and every shutdown or cutover must be carefully planned and executed.' ),
+		array( 'reason_4_text', 'We manufacture our modular rooms at Embleton in Western Australia for use on remote infrastructure projects and operating sites across the country.', 'We manufacture our modular rooms at Embleton in Western Australia for use on remote infrastructure projects and operating sites across the country and overseas.' ),
+		array( 'reason_5_title', 'Proven in Remote and Live Environments', 'Certified Safety & Quality' ),
+		array( 'reason_5_text', 'Our crews have delivered communications infrastructure on live mine sites, along rail corridors and across telecommunications networks.', 'Our ISO 9001, ISO 45001 and ISO 14001 certified systems guide how we plan, build and test, so work on high-risk sites is delivered safely and right the first time.' ),
+		array( 'reason_6_title', 'Built to Perform', 'Experience Built In' ),
+		array( 'reason_6_text', 'We draw on what our installers have learned on site to plan cable entries and leave technicians room to access equipment for maintenance.', "We've spent decades installing, upgrading and maintaining critical infrastructure. That experience shapes every design, so what we build is easier to install, operate and maintain for the long term." ),
+		array( 'delivery_intro', "Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We'll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.", "From design to support, engage us for a single stage or the whole project. We'll work with you to find the most effective way to deliver it." ),
+		array( 'stage_1_text', 'Engineering and design tailored to site conditions, operational requirements and long-term maintenance.', 'We engineer each solution around your site conditions, operating requirements and long-term maintenance.' ),
+		array( 'stage_2_text', 'Bulk earthworks, civil works and site construction through to a completed site.', 'Our crews deliver the bulk earthworks, civil works and site construction that prepare your site.' ),
+		array( 'stage_3_text', 'Fabrication, fit-out and Factory Acceptance Testing of modular products at our Embleton facility.', 'We fabricate, fit out and test modular rooms and facilities at our Embleton facility before they leave.' ),
+		array( 'stage_4_text', 'Logistics and installation of networks, equipment and modular facilities.', 'We transport and install networks, equipment and modular facilities, working around your operations.' ),
+		array( 'stage_5_text', "Connection into the client's communications, power and operational systems, then commissioning.", 'We connect everything into your communications, power and operational systems, then commission it.' ),
+		array( 'stage_6_text', 'Ongoing maintenance, upgrades and operational support.', 'We maintain, upgrade and support your infrastructure long after handover.' ),
+	);
+	foreach ( $reasons as $row ) {
+		slc_replace_saved_copy( $global, $row[0], $row[1], $row[2] );
+	}
+
+	if ( $modular_id ) {
+		$modular_rows = array(
+			array( 'modular_standfirst', 'Streamline designs and manufactures modular facilities for people, communications, computing and electrical infrastructure at Embleton, Western Australia. We integrate and test the specified systems before dispatch, transport and install the modules on site, and can undertake the supporting civil and service connections.', 'Streamline Connect designs and manufactures modular facilities for people, communications, computing and electrical infrastructure from our facility in Embleton, Western Australia. We integrate and test the required systems before dispatch, then transport, install and commission the modules on site. Where required, Streamline Connect can also deliver the supporting civil works and service connections, providing a complete end-to-end solution.' ),
+			array( 'modular_panel_1_text', 'Our Zero Emission Rooms (ZERs) provide offices, crib rooms, meeting spaces, first aid rooms and other facilities for remote and operational sites. Integrated solar generation, battery storage and intelligent power management can reduce or remove the need for permanent mains connections and diesel generators. The rooms can be configured around the space, amenities and power requirements of site teams. Our dedicated Zero Emission Rooms website provides more information about the available configurations and options.', 'Zero Emission Rooms (ZERs) are self-powered, relocatable facilities designed for remote and operational environments. They can be configured as offices, crib rooms, meeting spaces, first aid rooms and other site facilities. Integrated solar, battery storage and intelligent power management can reduce or eliminate the need for permanent mains connections and diesel generators, making these quiet, cool and a comfortable working environment. When requirements change, the modular facilities can also be relocated and redeployed rather than left behind. Explore our dedicated Zero Emission Rooms website for configurations and options.' ),
+			array( 'modular_panel_2_text', "Communication Equipment Rooms (CERs) house the fibre, radios, switches, routers and communications racks that keep networks operating across mines, railways, telecommunications networks and remote sites. Each room is configured with the power, backup, cooling and protective systems its equipment requires. Streamline's communications experience informs how we plan cable entries, equipment positions and servicing access. On combined projects, our civil and technical crews can also deliver foundations, conduits and network connections, coordinating the room with the infrastructure around it.", 'Communication Equipment Rooms (CERs) house and protect critical fibre, radio, networks and communications equipment across mining, rail, telecommunications and remote infrastructure. Each CER is configured around the equipment and operational requirements, including racks, power, UPS, battery backup, cooling, fire protection, security, monitoring and cable management. Streamline Connect can manufacture and integrate the room off-site and also deliver the associated foundations, conduits, fibre and service connections required to any site.' ),
+			array( 'modular_panel_3_text', "Modular Data Centres provide a controlled environment for servers and critical computing equipment, manufactured and fitted out before delivery. The intended IT load shapes the rack layout, power distribution, UPS and battery backup, and cooling requirements. Fire protection, security, monitoring and network connectivity are specified for the facility's operating requirements. At Embleton, clients can inspect their room and witness Factory Acceptance Testing before dispatch. The people who assembled it can investigate and resolve issues identified during testing, with final connections and commissioning completed after installation.", "Streamline Connect's Modular Data Centres are designed around each customer's computing and operational requirements. From compact edge facilities to larger modular deployments, solutions can be configured to suit the required capacity, environment and level of resilience. Each facility integrates the required racks, power distribution, UPS and battery backup, cooling, fire protection, security, monitoring and network connectivity into a complete modular solution. Designed to be rugged, reliable and resilient, our modular data centres can support applications in metropolitan, regional and remote environments. Manufacturing, integration and Factory Acceptance Testing are completed at our West Australian facility before delivery, helping reduce site works and simplify final installation and commissioning." ),
+			array( 'modular_panel_4_text', 'Some projects require a different layout, size or configuration from a standard 10-, 20- or 40-foot module. Streamline designs Custom Modular Buildings around the equipment, people and operating conditions they need to accommodate. These can include grid-connected offices and amenities, control rooms, cable landing stations, workshops and specialist Defence facilities. Larger projects may require multiple connected modules. We work through the space, services, access and transport requirements before manufacture, so the finished building is configured for its intended use and destination.', 'Streamline Connect designs and manufactures Custom Modular Buildings around the people, equipment and operational requirements they need to support. Solutions can be based on standard 10-, 20- or 40-foot formats, larger custom modules, or multiple connected modules where additional space or functionality is required. Applications can include grid-connected offices and amenities, control rooms, cable landing stations, workshops, specialist Defence facilities and other operational buildings. We consider layout, services, equipment access, maintainability, transport and site conditions from the outset, so the completed facility is designed for how and where it will actually be used.' ),
+			array( 'modular_panel_5_text', "Switchrooms and Electrical Rooms house the equipment used to receive, control and distribute electrical power across a site. Streamline designs these facilities around switchboards, motor control centres (MCCs), protection and control systems and associated electrical equipment. Cooling, fire protection, controls and cable management are specified according to the equipment's requirements, with space for inspection and servicing considered during design. On combined projects, our electrical and civil crews can also undertake the supporting infrastructure and coordinate the room's installation and site connections.", 'Switchrooms and Electrical Rooms provide a secure, controlled environment for the equipment used to receive, control and distribute electrical power across a site. Streamline Connect designs and manufactures these facilities around switchboards, motor control centres (MCCs), protection and control systems and associated electrical equipment. Each facility is configured around the equipment and operational requirements, including HVAC, fire protection, controls, cable management, access and maintenance clearances. Where required, Streamline Connect can also coordinate equipment integration, factory testing, delivery and installation, together with the supporting civil works and site service connections.' ),
+			array( 'modular_embleton_text', "Before fabrication, our factory and site teams work through the module's layout, equipment requirements and connections at its destination. On combined projects, civil construction can progress while manufacturing continues at Embleton, with foundations and service connections prepared for the facility being produced. Factory inspections and testing provide an opportunity to investigate issues before dispatch. For Data Rooms, this includes Factory Acceptance Testing against the agreed requirements. Our teams coordinate transport and installation around site readiness, with final connections and commissioning completed at the destination.", "Streamline Connect's modular facilities are manufactured, fitted out and integrated at our Embleton facility in Western Australia. From the outset, we consider the internal layout, equipment interfaces, services, access, transport and the connections required at the final site. Where Streamline Connect is delivering the broader package, site preparation and civil works can progress in parallel with off-site manufacturing, including foundations, conduits and service connections. This helps reduce work on site and allows the facility to arrive ready for installation and final connection. Factory inspections and testing allow systems, equipment and interfaces to be verified before dispatch. For technical facilities such as Communication Equipment Rooms and Modular Data Centres, Factory Acceptance Testing can be completed against the agreed requirements before delivery. Streamline Connect then coordinates transport, installation, site connections, testing and commissioning to bring the completed facility into operation." ),
+			array( 'modular_projects_intro', 'Explore the facilities Streamline has supplied for remote operations and critical infrastructure. See the requirements behind each project, what the manufacturing team delivered and how the finished facility was installed.', 'Explore modular facilities Streamline Connect has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.' ),
+			array( 'modular_projects_bar', 'View our projects.', 'Explore our projects.' ),
+		);
+		foreach ( $modular_rows as $row ) {
+			slc_replace_saved_copy( $modular_id, $row[0], $row[1], $row[2] );
+		}
+	}
+
+	if ( $leadership_id ) {
+		$people = array(
+			array( 'leadership_person_1_bio', 'meeting project requirements on site.', 'from mobilising crews and equipment to meeting on-site project requirements.' ),
+			array( 'leadership_person_3_bio', 'among the disciplines he has coordinated.', 'including construction, technical installation, and commissioning.' ),
+			array( 'leadership_person_4_bio', 'requirements that must be considered when planning, installing and commissioning', 'requirements to consider when planning, installing, and commissioning' ),
+			array( 'leadership_person_7_bio', 'on-premise deployments', 'on-premises deployments' ),
+		);
+		foreach ( $people as $row ) {
+			$current = (string) get_post_meta( $leadership_id, $row[0], true );
+			$plain = slc_copy_plain( $current );
+			if ( false === strpos( $plain, slc_copy_plain( $row[1] ) ) ) {
+				continue;
+			}
+			update_field( $row[0], str_replace( $row[1], $row[2], $current ), $leadership_id );
+		}
+		slc_replace_saved_copy( $leadership_id, 'leadership_person_5_name', 'Graeme', 'Graeme Homer' );
+		slc_replace_saved_copy( $leadership_id, 'leadership_person_5_role', '', 'Head of Modules' );
+		slc_replace_saved_copy( $leadership_id, 'leadership_person_5_bio', '[Full name, title and biography pending]', "Graeme Homer has 20 years' experience across construction, electrical and communications operations and project management. He holds Project Management Professional (PMP) certification, a Certificate III in Electrotechnology, has completed the WAE200 Electrical Contractors Course and is accredited in photovoltaic and battery storage system design and installation. As Head of Modules, he oversees Streamline's modular manufacturing operations, including production, engineering and design coordination, procurement, commercial management, safety and quality. He also manages resources, client engagement and project delivery from concept through manufacture, testing and site handover." );
+		slc_replace_saved_copy( $leadership_id, 'leadership_person_6_name', 'Antoinette', 'Antoinette Hinchley' );
+		slc_replace_saved_copy( $leadership_id, 'leadership_person_6_role', '', 'Finance Manager' );
+		slc_replace_saved_copy( $leadership_id, 'leadership_person_6_bio', '[Full name, title and biography pending]', "Antoinette Hinchley is a Chartered Accountant and Streamline's Finance Manager. She oversees the company's financial management and compliance, leading the finance team across budgeting, forecasting and financial reporting. Her responsibilities also include transactional records and payroll, alongside working with auditors and regulatory bodies. She oversees the financial processes that support Streamline's day-to-day operations and its reporting and compliance obligations." );
+	}
+
+	if ( $settings ) {
+		slc_replace_saved_copy( $settings, 'footer_phone', '', '+61 8 0000 0000' );
+		slc_replace_saved_copy( $settings, 'footer_licence', '', 'Electrical Contractors License' );
+		slc_replace_saved_copy( $settings, 'footer_licence_number', '', 'EC014858' );
+	}
+
+	update_option( 'slc_wip_text_copy', '1', false );
+}
+add_action( 'acf/init', 'slc_refresh_wip_text', 70 );
 
 /**
  * How We Deliver and Why Streamline are read from Global Sections.

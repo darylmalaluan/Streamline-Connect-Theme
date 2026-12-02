@@ -2367,6 +2367,17 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	width: 58px;
 }
 
+/* Contractor licence under the ISO marks. */
+.accreditations .licence {
+	color: var(--grey-700);
+	margin: var(--space-4) 0 0;
+	text-transform: none;
+}
+
+.accreditations .licence span {
+	display: block;
+}
+
 /* Footer link columns. */
 .footer-columns {
 	display: flex;

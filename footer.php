@@ -125,6 +125,10 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 					<li><?php echo slc_picture( array( 'field' => 'iso_45001', 'file' => 'images/iso-45001.png', 'width' => 58, 'height' => 128, 'alt' => __( 'ISO 45001 occupational health and safety', 'streamlineconnect' ), 'attr_field' => 'iso_45001' ) ); ?></li>
 					<li><?php echo slc_picture( array( 'field' => 'iso_14001', 'file' => 'images/iso-14001.png', 'width' => 58, 'height' => 128, 'alt' => __( 'ISO 14001 environmental management', 'streamlineconnect' ), 'attr_field' => 'iso_14001' ) ); ?></li>
 				</ul>
+				<p class="licence">
+					<span<?php echo slc_attr_html( 'footer_licence' ); ?>><?php echo esc_html( slc_plain( 'footer_licence', __( 'Electrical Contractors License', 'streamlineconnect' ) ) ); ?></span>
+					<span<?php echo slc_attr_html( 'footer_licence_number' ); ?>><?php echo esc_html( slc_plain( 'footer_licence_number', 'EC014858' ) ); ?></span>
+				</p>
 			</div>
 		</div>
 		<!-- Link columns from the sitemap, with contact as the last column. -->
@@ -150,7 +154,7 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 					?>
 					<li><a<?php echo slc_attr_html( 'footer_email' ); ?> href="mailto:<?php echo esc_attr( $slc_footer_email ); ?>"><?php echo $slc_footer_email_label; ?></a></li>
 					<?php
-					$slc_footer_phone = slc_plain( 'footer_phone', '' ); // HOME-FIGMA-UPDATE: hidden until a real number is saved
+					$slc_footer_phone = slc_plain( 'footer_phone', '+61 8 0000 0000' );
 					if ( '' !== $slc_footer_phone ) :
 						$slc_footer_tel = preg_replace( '/[^0-9+]/', '', $slc_footer_phone );
 						?>

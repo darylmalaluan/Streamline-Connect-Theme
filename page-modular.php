@@ -37,7 +37,7 @@ get_header();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'modular_heading', __( 'Modular Infrastructure', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Streamline designs and manufactures modular facilities for people, communications, computing and electrical infrastructure at Embleton, Western Australia. We integrate and test the specified systems before dispatch, transport and install the modules on site, and can undertake the supporting civil and service connections.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Streamline Connect designs and manufactures modular facilities for people, communications, computing and electrical infrastructure from our facility in Embleton, Western Australia. We integrate and test the required systems before dispatch, then transport, install and commission the modules on site. Where required, Streamline Connect can also deliver the supporting civil works and service connections, providing a complete end-to-end solution.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'modular_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
@@ -110,9 +110,7 @@ get_header();
 		<div class="wrap modular-embleton-body">
 			<h2 id="modular_embleton_heading"><?php echo slc_inline( 'modular_embleton_heading', __( 'Manufactured<br>at Embleton', 'streamlineconnect' ) ); ?></h2>
 			<div class="modular-embleton-copy">
-				<div><?php echo slc_rich( 'modular_embleton_text', __( 'Before fabrication, our factory and site teams work through the module\'s layout, equipment requirements and connections at its destination. On combined projects, civil construction can progress while manufacturing continues at Embleton, with foundations and service connections prepared for the facility being produced.
-
-Factory inspections and testing provide an opportunity to investigate issues before dispatch. For Data Rooms, this includes Factory Acceptance Testing against the agreed requirements. Our teams coordinate transport and installation around site readiness, with final connections and commissioning completed at the destination.', 'streamlineconnect' ) ); ?></div>
+				<div><?php echo slc_rich( 'modular_embleton_text', __( 'Streamline Connect\'s modular facilities are manufactured, fitted out and integrated at our Embleton facility in Western Australia. From the outset, we consider the internal layout, equipment interfaces, services, access, transport and the connections required at the final site. Where Streamline Connect is delivering the broader package, site preparation and civil works can progress in parallel with off-site manufacturing, including foundations, conduits and service connections. This helps reduce work on site and allows the facility to arrive ready for installation and final connection. Factory inspections and testing allow systems, equipment and interfaces to be verified before dispatch. For technical facilities such as Communication Equipment Rooms and Modular Data Centres, Factory Acceptance Testing can be completed against the agreed requirements before delivery. Streamline Connect then coordinates transport, installation, site connections, testing and commissioning to bring the completed facility into operation.', 'streamlineconnect' ) ); ?></div>
 				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'modular_embleton_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'modular_embleton_link', __( 'See how we manufacture and deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
 			</div>
 		</div>
@@ -122,7 +120,7 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 		<div class="wrap">
 			<div class="section-intro">
 				<h2 class="section-heading" id="modular_projects" tabindex="-1"><?php echo slc_inline( 'modular_projects_heading', __( 'Modular projects', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore the facilities Streamline has supplied for remote operations and critical infrastructure. See the requirements behind each project, what the manufacturing team delivered and how the finished facility was installed.', 'streamlineconnect' ) ); ?></div>
+				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore modular facilities Streamline Connect has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
 		<article class="project">
@@ -154,14 +152,14 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 				</dl>
 			</div>
 		</article>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'View our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'Explore our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">
 		<div class="wrap">
 			<div class="section-intro">
 				<h2 class="section-heading" id="how_we_deliver" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'delivery_intro', __( 'Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We’ll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.', 'streamlineconnect' ) ); ?></div>
+				<div><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
 			<ol class="stage-grid">
 				<?php foreach ( slc_stages() as $stage ) : ?>

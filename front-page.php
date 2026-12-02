@@ -34,8 +34,8 @@ get_header();
 			<div class="hero-mark" data-reveal data-reveal-on="load" style="--i:0" aria-hidden="true"><img class="stripes" src="<?php echo esc_url( slc_asset( 'icons/stripes.svg' ) ); ?>" alt=""></div>
 			<div class="hero-copy">
 				<div class="hero-text">
-					<h1<?php echo slc_attr_html( 'hero_heading', '', 'hero_heading' ); ?> data-reveal data-reveal-on="load" style="--i:1"><?php echo slc_inline( 'hero_heading', __( 'A more direct way to<br>deliver critical infrastructure', 'streamlineconnect' ) ); ?></h1>
-					<div<?php echo slc_attr_html( 'hero_body', 'hero-intro' ); ?> data-reveal data-reveal-on="load" style="--i:2"><?php echo slc_rich( 'hero_body', __( 'Streamline Connect delivers communications networks, power systems and modular facilities using its own crews, specialist plant and manufacturing capability. You deal directly with people who understand the work on site and can make decisions about how it gets done.', 'streamlineconnect' ) ); ?></div>
+					<h1<?php echo slc_attr_html( 'hero_heading', '', 'hero_heading' ); ?> data-reveal data-reveal-on="load" style="--i:1"><?php echo slc_inline( 'hero_heading', __( 'Critical Infrastructure.<br>Designed and Delivered.', 'streamlineconnect' ) ); ?></h1>
+					<div<?php echo slc_attr_html( 'hero_body', 'hero-intro' ); ?> data-reveal data-reveal-on="load" style="--i:2"><?php echo slc_rich( 'hero_body', __( 'Streamline Connect combines design, manufacturing and construction capability to deliver communications, power and modular infrastructure from concept through to commissioning.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<!-- Jump panel: label, in-page links, then the Discuss button. -->
 				<nav class="jump" data-reveal data-reveal-on="load" style="--i:3" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
@@ -102,7 +102,7 @@ get_header();
 			<div class="section-intro">
 				<h2<?php echo slc_attr_html( 'delivery_heading', 'section-heading', 'how_we_deliver' ); ?> data-reveal style="--i:0" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
 				<?php // HOME-FIGMA-UPDATE: delivery intro matches the current Home – Desktop copy. ?>
-				<div<?php echo slc_attr_html( 'delivery_intro' ); ?> data-reveal style="--i:1"><?php echo slc_rich( 'delivery_intro', __( 'Streamline can deliver a defined construction or installation package, or take on a project from design through to support. We’ll agree which stages you need us to deliver, with site construction and manufacturing planned in parallel on combined projects.', 'streamlineconnect' ) ); ?></div>
+				<div<?php echo slc_attr_html( 'delivery_intro' ); ?> data-reveal style="--i:1"><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
 			<ol class="stage-grid">
 				<?php foreach ( slc_stages() as $stage_index => $stage ) : ?>
@@ -194,7 +194,7 @@ get_header();
 		<div class="wrap built-layout">
 			<div class="built-copy" data-reveal style="--i:0">
 				<h2<?php echo slc_attr_html( 'built_heading', '', 'built_heading' ); ?>><?php echo slc_inline( 'built_heading', __( 'Built here.<br>Delivered with confidence.', 'streamlineconnect' ) ); ?></h2>
-				<div<?php echo slc_attr_html( 'built_body' ); ?>><?php echo slc_rich( 'built_body', __( 'At our Embleton factory in Western Australia, you can inspect your Data Room and witness Factory Acceptance Testing. The people who assembled it are on hand to investigate and resolve issues before dispatch. Our site crews can prepare the foundations and connections while the factory team completes your room.', 'streamlineconnect' ) ); ?></div>
+				<div<?php echo slc_attr_html( 'built_body' ); ?>><?php echo slc_rich( 'built_body', __( 'We manufacture, integrate and test modular critical infrastructure before it leaves our facility. Customers can inspect their products and participate in Factory Acceptance Testing, providing confidence that the solution is ready for deployment before it ships to site.', 'streamlineconnect' ) ); ?></div>
 				<a<?php echo slc_attr_html( 'built_link_label', 'text-link text-link--light' ); ?> href="<?php echo esc_url( slc_href( 'built_link_url', slc_url( '/capabilities/modular-infrastructure/#factory_manufacturing' ) ) ); ?>"><?php echo esc_html( slc_plain( 'built_link_label', __( 'See how we manufacture and deliver.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); // HOME-FIGMA-UPDATE ?></a>
 			</div>
 			<div class="built-aside" data-reveal style="--i:1">

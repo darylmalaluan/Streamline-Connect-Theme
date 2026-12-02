@@ -85,7 +85,7 @@ function slc_modular_field_catalog() {
 	$add( 'text', 'modular_breadcrumb_parent', 'Breadcrumb parent', 'Capabilities' );
 	$add( 'text', 'modular_breadcrumb_current', 'Breadcrumb current', 'Modular Infrastructure' );
 	$add( 'wysiwyg', 'modular_heading', 'Heading', 'Modular Infrastructure', 'inline' );
-	$add( 'wysiwyg', 'modular_standfirst', 'Standfirst', 'Streamline designs and manufactures modular facilities for people, communications, computing and electrical infrastructure at Embleton, Western Australia. We integrate and test the specified systems before dispatch, transport and install the modules on site, and can undertake the supporting civil and service connections.' );
+	$add( 'wysiwyg', 'modular_standfirst', 'Standfirst', 'Streamline Connect designs and manufactures modular facilities for people, communications, computing and electrical infrastructure from our facility in Embleton, Western Australia. We integrate and test the required systems before dispatch, then transport, install and commission the modules on site. Where required, Streamline Connect can also deliver the supporting civil works and service connections, providing a complete end-to-end solution.' );
 	$add( 'text', 'modular_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_modular_jump_defaults() as $index => $jump ) {
 		$add( 'text', 'modular_jump_' . ( $index + 1 ), 'Jump link ' . ( $index + 1 ), $jump['label'] );
@@ -110,15 +110,13 @@ function slc_modular_field_catalog() {
 	$add( 'image', 'modular_embleton_image', 'Photograph' );
 	$add( 'text', 'modular_embleton_alt', 'Photograph description', 'A welder working inside a modular room at Embleton.' );
 	$add( 'wysiwyg', 'modular_embleton_heading', 'Heading', 'Manufactured<br>at Embleton', 'inline' );
-	$add( 'wysiwyg', 'modular_embleton_text', 'Text', 'Before fabrication, our factory and site teams work through the module\'s layout, equipment requirements and connections at its destination. On combined projects, civil construction can progress while manufacturing continues at Embleton, with foundations and service connections prepared for the facility being produced.
-
-Factory inspections and testing provide an opportunity to investigate issues before dispatch. For Data Rooms, this includes Factory Acceptance Testing against the agreed requirements. Our teams coordinate transport and installation around site readiness, with final connections and commissioning completed at the destination.' );
+	$add( 'wysiwyg', 'modular_embleton_text', 'Text', 'Streamline Connect\'s modular facilities are manufactured, fitted out and integrated at our Embleton facility in Western Australia. From the outset, we consider the internal layout, equipment interfaces, services, access, transport and the connections required at the final site. Where Streamline Connect is delivering the broader package, site preparation and civil works can progress in parallel with off-site manufacturing, including foundations, conduits and service connections. This helps reduce work on site and allows the facility to arrive ready for installation and final connection. Factory inspections and testing allow systems, equipment and interfaces to be verified before dispatch. For technical facilities such as Communication Equipment Rooms and Modular Data Centres, Factory Acceptance Testing can be completed against the agreed requirements before delivery. Streamline Connect then coordinates transport, installation, site connections, testing and commissioning to bring the completed facility into operation.' );
 	$add( 'text', 'modular_embleton_link', 'Link label', 'See how we manufacture and deliver' );
 	$add( 'text', 'modular_embleton_url', 'Link', '#how_we_deliver', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular projects' );
 	$add( 'wysiwyg', 'modular_projects_heading', 'Heading', 'Modular projects', 'inline' );
-	$add( 'wysiwyg', 'modular_projects_intro', 'Intro', 'Explore the facilities Streamline has supplied for remote operations and critical infrastructure. See the requirements behind each project, what the manufacturing team delivered and how the finished facility was installed.' );
+	$add( 'wysiwyg', 'modular_projects_intro', 'Intro', 'Explore modular facilities Streamline Connect has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.' );
 	$add( 'image', 'modular_project_image', 'Photograph' );
 	$add( 'text', 'modular_project_alt', 'Photograph description', 'Zero Emission Rooms lined along a red-dirt track at sunset.' );
 	$add( 'text', 'modular_project_title', 'Title', 'Rio Tinto rail operations' );
@@ -128,7 +126,7 @@ Factory inspections and testing provide an opportunity to investigate issues bef
 	$add( 'text', 'modular_project_sector', 'Sector', 'Mining and resources' );
 	$add( 'text', 'modular_project_client', 'Client', 'Mining operator' );
 	$add( 'text', 'modular_project_location', 'Location', 'Pilbara, WA' );
-	$add( 'text', 'modular_projects_bar', 'Section button', 'View our projects.' );
+	$add( 'text', 'modular_projects_bar', 'Section button', 'Explore our projects.' );
 	$add( 'text', 'modular_projects_url', 'Section button link', '/projects/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular enquiry' );
@@ -190,7 +188,7 @@ function slc_modular_row_defaults() {
 		array(
 			'title'  => __( 'Zero Emission Rooms', 'streamlineconnect' ),
 			'anchor' => 'zero_emission_rooms',
-			'text'   => __( 'Our Zero Emission Rooms (ZERs) provide offices, crib rooms, meeting spaces, first aid rooms and other facilities for remote and operational sites. Integrated solar generation, battery storage and intelligent power management can reduce or remove the need for permanent mains connections and diesel generators. The rooms can be configured around the space, amenities and power requirements of site teams. Our dedicated Zero Emission Rooms website provides more information about the available configurations and options.', 'streamlineconnect' ),
+			'text'   => __( 'Zero Emission Rooms (ZERs) are self-powered, relocatable facilities designed for remote and operational environments. They can be configured as offices, crib rooms, meeting spaces, first aid rooms and other site facilities. Integrated solar, battery storage and intelligent power management can reduce or eliminate the need for permanent mains connections and diesel generators, making these quiet, cool and a comfortable working environment. When requirements change, the modular facilities can also be relocated and redeployed rather than left behind. Explore our dedicated Zero Emission Rooms website for configurations and options.', 'streamlineconnect' ),
 			'file'   => 'images/modular/panel-1.jpg',
 			'alt'    => __( 'A white Zero Emission Room with rooftop solar panels.', 'streamlineconnect' ),
 			'links'  => array(
@@ -203,9 +201,7 @@ function slc_modular_row_defaults() {
 		array(
 			'title'  => __( 'Communication Equipment Rooms', 'streamlineconnect' ),
 			'anchor' => 'communication_equipment_rooms',
-			'text'   => __( 'Communication Equipment Rooms (CERs) house the fibre, radios, switches, routers and communications racks that keep networks operating across mines, railways, telecommunications networks and remote sites. Each room is configured with the power, backup, cooling and protective systems its equipment requires.
-
-Streamline\'s communications experience informs how we plan cable entries, equipment positions and servicing access. On combined projects, our civil and technical crews can also deliver foundations, conduits and network connections, coordinating the room with the infrastructure around it.', 'streamlineconnect' ),
+			'text'   => __( 'Communication Equipment Rooms (CERs) house and protect critical fibre, radio, networks and communications equipment across mining, rail, telecommunications and remote infrastructure. Each CER is configured around the equipment and operational requirements, including racks, power, UPS, battery backup, cooling, fire protection, security, monitoring and cable management. Streamline Connect can manufacture and integrate the room off-site and also deliver the associated foundations, conduits, fibre and service connections required to any site.', 'streamlineconnect' ),
 			'file'   => 'images/modular/panel-2.png',
 			'alt'    => __( 'Communication equipment racks inside a modular room.', 'streamlineconnect' ),
 			'links'  => array(
@@ -222,9 +218,7 @@ Streamline\'s communications experience informs how we plan cable entries, equip
 		array(
 			'title'  => __( 'Modular Data Centres', 'streamlineconnect' ),
 			'anchor' => 'modular_data_centres',
-			'text'   => __( 'Modular Data Centres provide a controlled environment for servers and critical computing equipment, manufactured and fitted out before delivery. The intended IT load shapes the rack layout, power distribution, UPS and battery backup, and cooling requirements. Fire protection, security, monitoring and network connectivity are specified for the facility\'s operating requirements.
-
-At Embleton, clients can inspect their room and witness Factory Acceptance Testing before dispatch. The people who assembled it can investigate and resolve issues identified during testing, with final connections and commissioning completed after installation.', 'streamlineconnect' ),
+			'text'   => __( 'Streamline Connect\'s Modular Data Centres are designed around each customer\'s computing and operational requirements. From compact edge facilities to larger modular deployments, solutions can be configured to suit the required capacity, environment and level of resilience. Each facility integrates the required racks, power distribution, UPS and battery backup, cooling, fire protection, security, monitoring and network connectivity into a complete modular solution. Designed to be rugged, reliable and resilient, our modular data centres can support applications in metropolitan, regional and remote environments. Manufacturing, integration and Factory Acceptance Testing are completed at our West Australian facility before delivery, helping reduce site works and simplify final installation and commissioning.', 'streamlineconnect' ),
 			'file'   => 'images/modular/panel-3.jpg',
 			'alt'    => __( 'A modular data centre on a prepared site.', 'streamlineconnect' ),
 			'links'  => array(
@@ -241,9 +235,7 @@ At Embleton, clients can inspect their room and witness Factory Acceptance Testi
 		array(
 			'title'  => __( 'Custom Modular Buildings', 'streamlineconnect' ),
 			'anchor' => 'custom_modular_buildings',
-			'text'   => __( 'Some projects require a different layout, size or configuration from a standard 10-, 20- or 40-foot module. Streamline designs Custom Modular Buildings around the equipment, people and operating conditions they need to accommodate.
-
-These can include grid-connected offices and amenities, control rooms, cable landing stations, workshops and specialist Defence facilities. Larger projects may require multiple connected modules. We work through the space, services, access and transport requirements before manufacture, so the finished building is configured for its intended use and destination.', 'streamlineconnect' ),
+			'text'   => __( 'Streamline Connect designs and manufactures Custom Modular Buildings around the people, equipment and operational requirements they need to support. Solutions can be based on standard 10-, 20- or 40-foot formats, larger custom modules, or multiple connected modules where additional space or functionality is required. Applications can include grid-connected offices and amenities, control rooms, cable landing stations, workshops, specialist Defence facilities and other operational buildings. We consider layout, services, equipment access, maintainability, transport and site conditions from the outset, so the completed facility is designed for how and where it will actually be used.', 'streamlineconnect' ),
 			'file'   => 'images/modular/panel-4.jpg',
 			'alt'    => __( 'A custom modular building on a remote site.', 'streamlineconnect' ),
 			'links'  => array(
@@ -256,9 +248,7 @@ These can include grid-connected offices and amenities, control rooms, cable lan
 		array(
 			'title'  => __( 'Switchrooms & Electrical Rooms', 'streamlineconnect' ),
 			'anchor' => 'switchrooms_and_electrical_rooms',
-			'text'   => __( 'Switchrooms and Electrical Rooms house the equipment used to receive, control and distribute electrical power across a site. Streamline designs these facilities around switchboards, motor control centres (MCCs), protection and control systems and associated electrical equipment.
-
-Cooling, fire protection, controls and cable management are specified according to the equipment\'s requirements, with space for inspection and servicing considered during design. On combined projects, our electrical and civil crews can also undertake the supporting infrastructure and coordinate the room\'s installation and site connections.', 'streamlineconnect' ),
+			'text'   => __( 'Switchrooms and Electrical Rooms provide a secure, controlled environment for the equipment used to receive, control and distribute electrical power across a site. Streamline Connect designs and manufactures these facilities around switchboards, motor control centres (MCCs), protection and control systems and associated electrical equipment. Each facility is configured around the equipment and operational requirements, including HVAC, fire protection, controls, cable management, access and maintenance clearances. Where required, Streamline Connect can also coordinate equipment integration, factory testing, delivery and installation, together with the supporting civil works and site service connections.', 'streamlineconnect' ),
 			'file'   => 'images/modular/panel-5.jpg',
 			'alt'    => __( 'A switchroom beside solar panels on a remote site.', 'streamlineconnect' ),
 			'links'  => array(
