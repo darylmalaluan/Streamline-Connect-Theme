@@ -18,6 +18,7 @@ while ( have_posts() ) :
 	foreach ( $slc_terms as $slc_term ) {
 		$slc_industry[] = $slc_term->name;
 	}
+	$slc_capability = implode( ' / ', slc_project_capability_names( $slc_project_id ) );
 	$slc_feature = slc_attachment_id( slc_raw( 'case_feature_image' ) );
 	$slc_feature = ( $slc_feature && slc_attachment_exists( $slc_feature ) ) ? $slc_feature : 0;
 	$slc_pdf     = slc_case_pdf();
@@ -47,7 +48,7 @@ while ( have_posts() ) :
 					</div>
 					<div>
 						<dt><?php esc_html_e( 'Capability', 'streamlineconnect' ); ?></dt>
-						<dd><?php echo esc_html( slc_plain( 'case_capability', '' ) ); ?></dd>
+						<dd><?php echo esc_html( $slc_capability ); ?></dd>
 					</div>
 					<div>
 						<dt><?php echo esc_html( slc_plain( 'case_industry_label', __( 'Industry', 'streamlineconnect' ) ) ); ?></dt>

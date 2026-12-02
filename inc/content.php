@@ -165,7 +165,7 @@ function slc_nav_items() {
  * @return bool
  */
 function slc_nav_is_current( $root ) {
-	if ( 'projects' === $root && ( is_singular( 'project' ) || is_tax( 'project_category' ) ) ) {
+	if ( 'projects' === $root && ( is_singular( 'project' ) || is_tax( 'industry' ) || is_tax( 'capability' ) || is_tax( 'project_category' ) ) ) {
 		return true;
 	}
 

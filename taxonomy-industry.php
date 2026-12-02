@@ -1,6 +1,6 @@
 <?php
 /**
- * Project category archive.
+ * Industry archive.
  *
  * @package StreamlineConnect
  */
@@ -38,7 +38,7 @@ $slc_term = get_queried_object();
 				?>
 			</ul>
 		<?php else : ?>
-			<p class="entry"><?php esc_html_e( 'No projects in this category.', 'streamlineconnect' ); ?></p>
+			<p class="entry"><?php esc_html_e( 'No projects in this industry.', 'streamlineconnect' ); ?></p>
 		<?php endif; ?>
 	</div>
 </main>

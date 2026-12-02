@@ -17,7 +17,10 @@ add_action( 'init', 'slc_grant_project_caps', 15 );
 add_filter( 'register_taxonomy_args', 'slc_project_category_capabilities', 10, 2 );
 add_action( 'init', 'slc_flush_project_rewrites', 99 );
 add_action( 'acf/init', 'slc_register_project_taxonomy', 5 );
+add_action( 'acf/init', 'slc_register_capability_taxonomy', 5 );
 add_action( 'init', 'slc_seed_project_categories', 20 );
+add_action( 'init', 'slc_seed_capabilities', 20 );
+add_action( 'init', 'slc_move_categories_to_industry', 25 );
 add_action( 'init', 'slc_migrate_project_posts', 30 );
 add_action( 'acf/init', 'slc_seed_project_detail_images', 40 );
 add_action( 'template_redirect', 'slc_redirect_legacy_project_url' );
@@ -115,7 +118,7 @@ function slc_register_project_type() {
  * @return array<string, mixed>
  */
 function slc_project_category_capabilities( $args, $taxonomy ) {
-	if ( 'project_category' !== $taxonomy ) {
+	if ( ! in_array( $taxonomy, array( 'industry', 'project_category', 'capability' ), true ) ) {
 		return $args;
 	}
 
@@ -210,37 +213,37 @@ function slc_flush_project_rewrites() {
 }
 
 /**
- * Project categories, registered through ACF and attached to projects.
- * Hierarchical, like post categories. The edit screen uses the ACF field.
+ * Industry taxonomy for projects. Hierarchical, like post categories.
+ * The project editor assigns terms through the Industry field.
  *
  * @return array<string, mixed>
  */
 function slc_project_category_taxonomy() {
 	return array(
 		'key'                    => 'taxonomy_slc_project_category',
-		'title'                  => 'Project Category',
+		'title'                  => 'Industry',
 		'menu_order'             => 0,
 		'active'                 => true,
-		'taxonomy'               => 'project_category',
+		'taxonomy'               => 'industry',
 		'object_type'            => array( 'project' ),
 		'advanced_configuration' => 1,
 		'labels'                 => array(
-			'name'                       => 'Project Categories',
-			'singular_name'              => 'Project Category',
-			'menu_name'                  => 'Project Categories',
-			'all_items'                  => 'All Project Categories',
-			'edit_item'                  => 'Edit Project Category',
-			'view_item'                  => 'View Project Category',
-			'update_item'                => 'Update Project Category',
-			'add_new_item'               => 'Add New Project Category',
-			'new_item_name'              => 'New Project Category Name',
-			'parent_item'                => 'Parent Project Category',
-			'parent_item_colon'          => 'Parent Project Category:',
-			'search_items'               => 'Search Project Categories',
-			'not_found'                  => 'No project categories found.',
-			'no_terms'                   => 'No project categories',
-			'filter_by_item'             => 'Filter by project category',
-			'back_to_items'              => '← Go to project categories',
+			'name'                       => 'Industries',
+			'singular_name'              => 'Industry',
+			'menu_name'                  => 'Industry',
+			'all_items'                  => 'All Industries',
+			'edit_item'                  => 'Edit Industry',
+			'view_item'                  => 'View Industry',
+			'update_item'                => 'Update Industry',
+			'add_new_item'               => 'Add New Industry',
+			'new_item_name'              => 'New Industry Name',
+			'parent_item'                => 'Parent Industry',
+			'parent_item_colon'          => 'Parent Industry:',
+			'search_items'               => 'Search Industries',
+			'not_found'                  => 'No industries found.',
+			'no_terms'                   => 'No industries',
+			'filter_by_item'             => 'Filter by industry',
+			'back_to_items'              => '← Go to industries',
 		),
 		'description'            => '',
 		'public'                 => true,
@@ -254,7 +257,7 @@ function slc_project_category_taxonomy() {
 		'meta_box'               => 'disabled',
 		'rewrite'                => array(
 			'permalink_rewrite'    => 'custom_permalink',
-			'slug'                 => 'project-category',
+			'slug'                 => 'industry',
 			'with_front'           => false,
 			'rewrite_hierarchical' => true,
 		),
@@ -272,7 +275,7 @@ function slc_register_project_taxonomy() {
 
 	$existing = acf_get_taxonomy( 'taxonomy_slc_project_category' );
 	$existing = is_array( $existing ) ? $existing : array();
-	if ( ! empty( $existing['ID'] ) ) {
+	if ( '1' === get_option( 'slc_industry_taxonomy' ) && ! empty( $existing['ID'] ) && 'industry' === ( $existing['taxonomy'] ?? '' ) ) {
 		return;
 	}
 
@@ -284,22 +287,245 @@ function slc_register_project_taxonomy() {
 }
 
 /**
+ * Move Project Category terms onto Industry. Term ids stay, so project assignments stay.
+ */
+function slc_move_categories_to_industry() {
+	if ( '1' === get_option( 'slc_industry_taxonomy' ) || ! taxonomy_exists( 'industry' ) ) {
+		return;
+	}
+
+	global $wpdb;
+	$wpdb->update(
+		$wpdb->term_taxonomy,
+		array( 'taxonomy' => 'industry' ),
+		array( 'taxonomy' => 'project_category' ),
+		array( '%s' ),
+		array( '%s' )
+	);
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'industry',
+			'hide_empty' => false,
+		)
+	);
+	if ( is_array( $terms ) ) {
+		foreach ( $terms as $term ) {
+			if ( $term instanceof WP_Term ) {
+				clean_term_cache( $term->term_id, 'industry' );
+			}
+		}
+	}
+
+	update_option( 'slc_industry_taxonomy', '1', false );
+	flush_rewrite_rules( false );
+}
+
+/**
  * Starter categories from the case study industry list, added once.
  */
 function slc_seed_project_categories() {
-	if ( '1' === get_option( 'slc_project_categories_seeded' ) || ! taxonomy_exists( 'project_category' ) ) {
+	if ( '1' === get_option( 'slc_project_categories_seeded' ) || ! taxonomy_exists( 'industry' ) ) {
 		return;
 	}
 
 	$names = array( 'Government', 'Energy', 'Telecommunications', 'Resources', 'Infrastructure' );
 	foreach ( $names as $name ) {
-		if ( ! term_exists( $name, 'project_category' ) ) {
-			wp_insert_term( $name, 'project_category' );
+		if ( ! term_exists( $name, 'industry' ) ) {
+			wp_insert_term( $name, 'industry' );
 		}
 	}
 
 	update_option( 'slc_project_categories_seeded', '1', false );
 	flush_rewrite_rules( false );
+}
+
+/**
+ * Capability taxonomy for projects. Hierarchical, like Industry.
+ *
+ * @return array<string, mixed>
+ */
+function slc_capability_taxonomy() {
+	return array(
+		'key'                    => 'taxonomy_slc_capability',
+		'title'                  => 'Capability',
+		'menu_order'             => 1,
+		'active'                 => true,
+		'taxonomy'               => 'capability',
+		'object_type'            => array( 'project' ),
+		'advanced_configuration' => 1,
+		'labels'                 => array(
+			'name'                       => 'Capabilities',
+			'singular_name'              => 'Capability',
+			'menu_name'                  => 'Capability',
+			'all_items'                  => 'All Capabilities',
+			'edit_item'                  => 'Edit Capability',
+			'view_item'                  => 'View Capability',
+			'update_item'                => 'Update Capability',
+			'add_new_item'               => 'Add New Capability',
+			'new_item_name'              => 'New Capability Name',
+			'parent_item'                => 'Parent Capability',
+			'parent_item_colon'          => 'Parent Capability:',
+			'search_items'               => 'Search Capabilities',
+			'not_found'                  => 'No capabilities found.',
+			'no_terms'                   => 'No capabilities',
+			'filter_by_item'             => 'Filter by capability',
+			'back_to_items'              => '← Go to capabilities',
+		),
+		'description'            => '',
+		'public'                 => true,
+		'publicly_queryable'     => true,
+		'hierarchical'           => true,
+		'show_ui'                => true,
+		'show_in_menu'           => true,
+		'show_in_nav_menus'      => true,
+		'show_in_rest'           => false,
+		'show_admin_column'      => true,
+		'meta_box'               => 'disabled',
+		'rewrite'                => array(
+			'permalink_rewrite'    => 'custom_permalink',
+			'slug'                 => 'capability',
+			'with_front'           => false,
+			'rewrite_hierarchical' => true,
+		),
+		'query_var'              => 'taxonomy_key',
+	);
+}
+
+/**
+ * Import the Capability taxonomy before ACF registers taxonomies.
+ */
+function slc_register_capability_taxonomy() {
+	if ( ! function_exists( 'acf_import_taxonomy' ) || ! function_exists( 'acf_get_taxonomy' ) ) {
+		return;
+	}
+
+	$existing = acf_get_taxonomy( 'taxonomy_slc_capability' );
+	$existing = is_array( $existing ) ? $existing : array();
+	if ( ! empty( $existing['ID'] ) && 'capability' === ( $existing['taxonomy'] ?? '' ) ) {
+		return;
+	}
+
+	$taxonomy = slc_capability_taxonomy();
+	if ( ! empty( $existing['ID'] ) ) {
+		$taxonomy['ID'] = (int) $existing['ID'];
+	}
+	acf_import_taxonomy( $taxonomy );
+}
+
+/**
+ * The three capabilities, in menu order.
+ *
+ * @return string[]
+ */
+function slc_capability_names() {
+	return array( 'Communications Infrastructure', 'Power & Energy', 'Modular Infrastructure' );
+}
+
+/**
+ * Add the three capabilities once, and keep a typed value when it matches one.
+ */
+function slc_seed_capabilities() {
+	if ( ! taxonomy_exists( 'capability' ) ) {
+		return;
+	}
+
+	global $wpdb;
+	$renamed = $wpdb->update(
+		$wpdb->terms,
+		array( 'name' => 'Power & Energy' ),
+		array( 'name' => 'Power &amp; Energy' ),
+		array( '%s' ),
+		array( '%s' )
+	);
+	if ( $renamed ) {
+		$power = get_term_by( 'name', 'Power & Energy', 'capability' );
+		if ( $power instanceof WP_Term ) {
+			clean_term_cache( $power->term_id, 'capability' );
+		}
+	}
+
+	if ( '1' === get_option( 'slc_capability_terms' ) ) {
+		return;
+	}
+
+	foreach ( slc_capability_names() as $name ) {
+		if ( ! term_exists( $name, 'capability' ) ) {
+			wp_insert_term( $name, 'capability' );
+		}
+	}
+
+	$projects = get_posts(
+		array(
+			'post_type'      => 'project',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+		)
+	);
+	foreach ( $projects as $project ) {
+		$saved = get_post_meta( $project->ID, 'case_capability', true );
+		if ( ! is_string( $saved ) || '' === trim( $saved ) || is_numeric( $saved ) ) {
+			continue;
+		}
+		$match = '';
+		$plain = strtolower( trim( wp_strip_all_tags( $saved ) ) );
+		foreach ( slc_capability_names() as $name ) {
+			if ( strtolower( $name ) === $plain || false !== strpos( $plain, strtolower( strtok( $name, ' ' ) ) ) ) {
+				$match = $name;
+				break;
+			}
+		}
+		if ( '' === $match ) {
+			continue;
+		}
+		$term = get_term_by( 'name', $match, 'capability' );
+		if ( $term instanceof WP_Term ) {
+			wp_set_object_terms( $project->ID, array( (int) $term->term_id ), 'capability', false );
+		}
+		delete_post_meta( $project->ID, 'case_capability' );
+		delete_post_meta( $project->ID, '_case_capability' );
+	}
+
+	update_option( 'slc_capability_terms', '1', false );
+	flush_rewrite_rules( false );
+}
+
+/**
+ * Capabilities assigned to a project, in the taxonomy order.
+ *
+ * @param int $post_id Project id.
+ * @return string[]
+ */
+function slc_project_capability_names( $post_id ) {
+	if ( ! taxonomy_exists( 'capability' ) ) {
+		return array();
+	}
+
+	$terms = get_the_terms( (int) $post_id, 'capability' );
+	if ( ! is_array( $terms ) ) {
+		return array();
+	}
+
+	$have = array();
+	foreach ( $terms as $term ) {
+		if ( $term instanceof WP_Term ) {
+			$have[] = $term->name;
+		}
+	}
+
+	$names = array();
+	foreach ( slc_capability_names() as $name ) {
+		if ( in_array( $name, $have, true ) ) {
+			$names[] = $name;
+		}
+	}
+	foreach ( $have as $name ) {
+		if ( ! in_array( $name, $names, true ) ) {
+			$names[] = $name;
+		}
+	}
+
+	return $names;
 }
 
 /**
@@ -309,11 +535,11 @@ function slc_seed_project_categories() {
  * @return WP_Term[]
  */
 function slc_project_categories( $post_id ) {
-	if ( ! taxonomy_exists( 'project_category' ) ) {
+	if ( ! taxonomy_exists( 'industry' ) ) {
 		return array();
 	}
 
-	$terms = get_the_terms( (int) $post_id, 'project_category' );
+	$terms = get_the_terms( (int) $post_id, 'industry' );
 	if ( ! is_array( $terms ) ) {
 		return array();
 	}
@@ -349,15 +575,16 @@ function slc_case_field_catalog() {
 			'plain'        => true,
 			'scope'        => 'case',
 			'instructions' => $instructions,
+			'taxonomy'     => 'case_capability' === $name ? 'capability' : 'industry',
 		);
 	};
 
 	$add( 'tab', '', 'Project hero' );
 	$add( 'text', 'case_client_label', 'Client label', 'Client' );
 	$add( 'text', 'case_client', 'Client', 'Company name', 'basic', 'Approved client name.' );
-	$add( 'text', 'case_capability', 'Capability', '', 'basic', 'Shown beside Client on the project page, and on the Projects listing card. Leave empty to hide.' );
+	$add( 'taxonomy', 'case_capability', 'Capability', '', 'basic', 'Select the capability for this project. Manage the list under Projects → Capability.' );
 	$add( 'text', 'case_industry_label', 'Industry label', 'Industry' );
-	$add( 'taxonomy', 'case_category', 'Industry', '', 'basic', 'Select the industry for this project. Add a new industry here, or manage the list under Projects → Project Categories.' );
+	$add( 'taxonomy', 'case_category', 'Industry', '', 'basic', 'Select the industry for this project. Add a new industry here, or manage the list under Projects → Industry.' );
 	$add( 'text', 'case_location', 'Region', 'Project location', 'basic', 'Shown as Region on the project detail page.' );
 	$add( 'text', 'case_status', 'Status', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', 'basic', 'Shown on the project detail page.' );
 
@@ -860,6 +1087,11 @@ function slc_redirect_legacy_project_url() {
 	$home    = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
 	if ( '' !== $home && 0 === strpos( $path, $home . '/' ) ) {
 		$path = substr( $path, strlen( $home ) + 1 );
+	}
+
+	if ( preg_match( '#^project-category/(.+?)/?$#', $path, $legacy ) ) {
+		wp_safe_redirect( home_url( user_trailingslashit( 'industry/' . $legacy[1] ) ), 301 );
+		exit;
 	}
 
 	if ( ! preg_match( '#^projects/([^/]+)/?$#', $path, $matches ) || 'industries' === $matches[1] ) {

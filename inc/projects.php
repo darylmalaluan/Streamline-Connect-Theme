@@ -134,7 +134,7 @@ function slc_project_listing_cards() {
 			'id'         => $project->ID,
 			'url'        => get_permalink( $project ),
 			'title'      => get_the_title( $project ),
-			'capability' => slc_project_card_text( $project->ID, 'case_capability' ),
+			'capability' => function_exists( 'slc_project_capability_names' ) ? implode( ' / ', slc_project_capability_names( $project->ID ) ) : '',
 			'client'     => '' !== $client ? $client : __( 'Company name', 'streamlineconnect' ),
 			'region'     => '' !== $region ? $region : __( 'Project location', 'streamlineconnect' ),
 			'image'      => $image,

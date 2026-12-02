@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '44';
+	$version  = '47';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -275,7 +275,7 @@ function slc_collect_fields( $scope ) {
 				'label'         => $item['label'],
 				'name'          => $item['name'],
 				'type'          => 'taxonomy',
-				'taxonomy'      => 'project_category',
+				'taxonomy'      => ! empty( $item['taxonomy'] ) ? $item['taxonomy'] : 'industry',
 				'field_type'    => 'checkbox',
 				'add_term'      => 1,
 				'save_terms'    => 1,
