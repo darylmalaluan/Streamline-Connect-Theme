@@ -73,32 +73,19 @@ get_header();
 			</ul>
 		</div>
 	</section>
-	<!-- Why Streamline: heading, six reason tiles, then the stat strip. A tile is an index, a title, and the explanation. -->
+	<!-- Why Streamline: heading, then six tiles. A tile is an icon, a title, and the explanation. -->
 	<section class="section section--navy why" aria-labelledby="<?php echo esc_attr( slc_content_id( 'why_heading', 'why_streamline' ) ); ?>">
 		<div class="wrap">
 			<h2<?php echo slc_attr_html( 'why_heading', 'section-heading', 'why_streamline' ); ?> data-reveal style="--i:0" tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
 			<ol class="reason-grid">
 				<?php foreach ( slc_reasons() as $reason_index => $reason ) : ?>
 					<li data-reveal style="--i:<?php echo esc_attr( (string) ( $reason_index + 1 ) ); ?>">
-						<p<?php echo slc_attr_html( $reason['index_field'], 'reason-index' ); ?>><span aria-hidden="true">›</span> <?php echo esc_html( $reason['index'] ); ?></p>
+						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>
 						<h3<?php echo slc_attr_html( $reason['title_field'] ); ?>><?php echo esc_html( $reason['title'] ); ?></h3>
 						<div<?php echo slc_attr_html( $reason['text_field'] ); ?>><?php echo slc_rich( $reason['text_field'], $reason['text'] ); ?></div>
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<!-- HOME-FIGMA-UPDATE: Stat strip, figure first visually, label underneath, optional prefix/suffix. -->
-			<dl class="stats" data-reveal style="--i:7">
-				<?php foreach ( slc_stats() as $stat ) : ?>
-					<div>
-						<dt<?php echo slc_attr_html( $stat['label_field'] ); ?>><?php echo esc_html( $stat['label'] ); ?></dt>
-						<dd>
-							<?php if ( '' !== $stat['prefix'] ) : ?><span<?php echo slc_attr_html( $stat['prefix_field'], 'stat-prefix' ); ?>><?php echo esc_html( $stat['prefix'] ); ?></span><?php endif; ?>
-							<span<?php echo slc_attr_html( $stat['figure_field'], 'stat-figure' ); ?>><?php echo esc_html( $stat['figure'] ); ?></span>
-							<?php if ( '' !== $stat['suffix'] ) : ?><span<?php echo slc_attr_html( $stat['suffix_field'], 'stat-suffix' ); ?>><?php echo esc_html( $stat['suffix'] ); ?></span><?php endif; ?>
-						</dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
 		</div>
 	</section>
 	<!-- How we deliver: heading and intro, then stages 01–06, then the section action bar. A stage is the number, an optional parallel mark, the title, and the explanation. -->
@@ -132,34 +119,40 @@ get_header();
 				<div<?php echo slc_attr_html( 'projects_intro' ); ?> data-reveal style="--i:1"><?php echo slc_rich( 'projects_intro', __( 'Clients keep our teams on between scopes and talk to us early about their next project.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php foreach ( slc_projects() as $project_index => $project ) : ?>
-			<?php
-			$pdf_path = get_theme_file_path( 'assets/documents/' . $project['pdf'] );
-			$pdf_url  = slc_asset( 'documents/' . $project['pdf'] );
-			?>
+		<?php foreach ( slc_featured_projects() as $project_index => $project ) : ?>
 			<article class="project" data-reveal style="--i:<?php echo esc_attr( (string) ( $project_index + 2 ) ); ?>">
-				<?php echo slc_picture( array( 'field' => $project['image_field'], 'file' => $project['image'], 'width' => 1600, 'height' => 1067, 'alt' => $project['alt'], 'attr_field' => $project['image_field'] ) ); ?>
+				<?php if ( $project['image'] ) : ?>
+					<?php echo wp_get_attachment_image( $project['image'], 'large', false, array( 'alt' => $project['alt'] ) ); ?>
+				<?php else : ?>
+					<div class="project-photo" aria-hidden="true"></div>
+				<?php endif; ?>
 				<div class="project-copy">
-					<h3<?php echo slc_attr_html( $project['title_field'] ); ?>><?php echo esc_html( $project['title'] ); ?></h3>
-					<?php if ( '' !== trim( wp_strip_all_tags( $project['summary'] ) ) ) : // HOME-FIGMA-UPDATE ?>
-						<div<?php echo slc_attr_html( $project['summary_field'], 'project-summary' ); ?>><?php echo $project['summary']; ?></div>
+					<h3><a href="<?php echo esc_url( $project['url'] ); ?>"><?php echo esc_html( $project['title'] ); ?></a></h3>
+					<?php if ( '' !== $project['summary'] ) : ?>
+						<div class="project-summary"><p><?php echo esc_html( $project['summary'] ); ?></p></div>
 					<?php endif; ?>
-					<ul class="chips">
-						<?php foreach ( $project['chips'] as $chip_index => $chip ) : ?>
-							<li<?php echo slc_attr_html( $project['chip_fields'][ $chip_index ] ); ?>><?php echo esc_html( $chip ); ?></li>
-						<?php endforeach; ?>
-					</ul>
+					<?php if ( $project['chips'] ) : ?>
+						<ul class="chips">
+							<?php foreach ( $project['chips'] as $chip ) : ?>
+								<li><?php echo esc_html( $chip ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
 				</div>
 				<div class="project-spec">
 					<dl>
-						<div><dt><?php esc_html_e( 'Sector', 'streamlineconnect' ); ?></dt><dd<?php echo slc_attr_html( $project['sector_field'] ); ?>><?php echo esc_html( $project['sector'] ); ?></dd></div>
-						<div><dt><?php esc_html_e( 'Client', 'streamlineconnect' ); ?></dt><dd<?php echo slc_attr_html( $project['client_field'] ); ?>><?php echo esc_html( $project['client'] ); ?></dd></div>
-						<div><dt><?php esc_html_e( 'Location', 'streamlineconnect' ); ?></dt><dd<?php echo slc_attr_html( $project['location_field'] ); ?>><?php echo esc_html( $project['location'] ); ?></dd></div>
+						<?php if ( '' !== $project['sector'] ) : ?>
+							<div><dt><?php esc_html_e( 'Sector', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( $project['sector'] ); ?></dd></div>
+						<?php endif; ?>
+						<?php if ( '' !== $project['client'] ) : ?>
+							<div><dt><?php esc_html_e( 'Client', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( $project['client'] ); ?></dd></div>
+						<?php endif; ?>
+						<?php if ( '' !== $project['location'] ) : ?>
+							<div><dt><?php esc_html_e( 'Location', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( $project['location'] ); ?></dd></div>
+						<?php endif; ?>
 					</dl>
-					<?php if ( file_exists( $pdf_path ) ) : ?>
-						<a class="text-link" href="<?php echo esc_url( $pdf_url ); ?>" download><?php esc_html_e( 'Download project PDF', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
-					<?php else : ?>
-						<p class="pdf-pending"><?php esc_html_e( 'Project PDF to be added.', 'streamlineconnect' ); ?></p>
+					<?php if ( '' !== $project['pdf'] ) : ?>
+						<a class="text-link" href="<?php echo esc_url( $project['pdf'] ); ?>" download><?php echo esc_html( $project['pdf_label'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
 					<?php endif; ?>
 				</div>
 			</article>
@@ -186,12 +179,6 @@ get_header();
 					<?php endforeach; ?>
 				</ul>
 			</div>
-		</div>
-	</section>
-	<!-- The same three capability overlays again, without a heading, ahead of Built here. -->
-	<section class="section capabilities capabilities--repeat" aria-label="<?php esc_attr_e( 'Capabilities', 'streamlineconnect' ); ?>">
-		<div class="wrap">
-			<?php slc_the_capability_overlays( false ); ?>
 		</div>
 	</section>
 	<!-- Built here: statement and link on the left, photograph and product links on the right. A product link is a title, a short line, and an arrow. -->

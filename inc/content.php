@@ -94,9 +94,10 @@ function slc_asset( $path ) {
  *
  * @param string $file Icon filename.
  */
-function slc_icon( $file ) {
+function slc_icon( $file, $class = '' ) {
 	printf(
-		'<img class="icon" src="%s" alt="" decoding="async" />',
+		'<img class="%1$s" src="%2$s" alt="" decoding="async" />',
+		esc_attr( trim( 'icon ' . $class ) ),
 		esc_url( slc_asset( 'icons/' . $file ) )
 	);
 }
@@ -611,24 +612,24 @@ function slc_capability_defaults() {
 			'text'  => __( 'Fibre, wireless and critical communications networks for telecommunications carriers, government, mining and industrial operations.', 'streamlineconnect' ),
 			'link'  => __( 'Explore communications infrastructure', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/communications-infrastructure/' ),
-			'image' => 'images/capabilities/communications.png',
-			'alt'   => __( 'Communications tower seen through tree branches against a blue sky.', 'streamlineconnect' ),
+			'image' => 'images/capabilities/communications.jpg',
+			'alt'   => __( 'Crane raising a communications mast on a remote site.', 'streamlineconnect' ),
+		),
+		array(
+			'title' => __( 'Power & energy', 'streamlineconnect' ),
+			'text'  => __( 'Electrical infrastructure, solar, battery and hybrid power, and monitoring and control for operating sites and remote locations.', 'streamlineconnect' ),
+			'link'  => __( 'Explore power and energy', 'streamlineconnect' ),
+			'url'   => slc_url( '/capabilities/power-and-energy/' ),
+			'image' => 'images/capabilities/power.png',
+			'alt'   => __( 'Solar array in front of an equipment container and a communications tower.', 'streamlineconnect' ),
 		),
 		array(
 			'title' => __( 'Modular infrastructure', 'streamlineconnect' ),
 			'text'  => __( 'Data Rooms and site Facilities, designed and manufactured in Western Australia.', 'streamlineconnect' ),
 			'link'  => __( 'Explore modular infrastructure', 'streamlineconnect' ),
 			'url'   => slc_url( '/capabilities/modular-infrastructure/' ),
-			'image' => 'images/capabilities/modular.png',
-			'alt'   => __( 'Green modular equipment room on a prepared pad, with a crane beside it.', 'streamlineconnect' ),
-		),
-		array(
-			'title' => __( 'Power and energy', 'streamlineconnect' ),
-			'text'  => __( 'Electrical infrastructure, solar, battery and hybrid power, and monitoring and control for operating sites and remote locations.', 'streamlineconnect' ),
-			'link'  => __( 'Explore power and energy', 'streamlineconnect' ),
-			'url'   => slc_url( '/capabilities/power-and-energy/' ),
-			'image' => 'images/capabilities/power.png',
-			'alt'   => __( 'Solar array in front of an equipment container and a communications tower.', 'streamlineconnect' ),
+			'image' => 'images/capabilities/modular.jpg',
+			'alt'   => __( 'White Zero Emission Rooms on a prepared pad at dusk.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -722,31 +723,37 @@ function slc_reasons() {
 		array(
 		array(
 			'index' => '01',
+			'icon'  => 'why-in-house.svg',
 			'title' => __( 'In-House Capability', 'streamlineconnect' ),
 			'text'  => __( 'Our own people deliver most of our work, from design and manufacturing to construction and commissioning. That means we control quality and timing at every stage.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '02',
+			'icon'  => 'why-together.svg',
 			'title' => __( 'Communications and Power Together', 'streamlineconnect' ),
 			'text'  => __( 'Communications, power and modular infrastructure come from one business, so the connections between them are designed and resolved once, not negotiated between separate contractors on site.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '03',
+			'icon'  => 'why-operations.svg',
 			'title' => __( 'Working Around Your Operations', 'streamlineconnect' ),
 			'text'  => __( 'Mining companies, rail operators and telecommunications carriers trust us on their operating sites and live networks, often in remote locations where access is limited and every shutdown or cutover must be carefully planned and executed.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '04',
+			'icon'  => 'why-built.svg',
 			'title' => __( 'Built Here', 'streamlineconnect' ),
 			'text'  => __( 'We manufacture our modular rooms at Embleton in Western Australia for use on remote infrastructure projects and operating sites across the country and overseas.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '05',
+			'icon'  => 'why-certified.svg',
 			'title' => __( 'Certified Safety & Quality', 'streamlineconnect' ),
 			'text'  => __( 'Our ISO 9001, ISO 45001 and ISO 14001 certified systems guide how we plan, build and test, so work on high-risk sites is delivered safely and right the first time.', 'streamlineconnect' ),
 		),
 		array(
 			'index' => '06',
+			'icon'  => 'why-experience.svg',
 			'title' => __( 'Experience Built In', 'streamlineconnect' ),
 			'text'  => __( 'We’ve spent decades installing, upgrading and maintaining critical infrastructure. That experience shapes every design, so what we build is easier to install, operate and maintain for the long term.', 'streamlineconnect' ),
 		),
@@ -815,13 +822,13 @@ function slc_stages() {
 		array(
 			'index'    => '02',
 			'title'    => __( 'Site construction', 'streamlineconnect' ),
-			'parallel' => true,
+			'parallel' => false,
 			'text'     => __( 'Our crews deliver the bulk earthworks, civil works and site construction that prepare your site.', 'streamlineconnect' ),
 		),
 		array(
 			'index'    => '03',
 			'title'    => __( 'Manufacture and test', 'streamlineconnect' ),
-			'parallel' => true,
+			'parallel' => false,
 			'text'     => __( 'We fabricate, fit out and test modular rooms and facilities at our Embleton facility before they leave.', 'streamlineconnect' ),
 		),
 		array(
@@ -849,65 +856,6 @@ function slc_stages() {
 }
 
 /**
- * Featured projects. Summaries and download labels match the Home – Desktop frame.
- */
-function slc_projects() {
-	$rows = array(
-		array(
-			'title'    => __( 'Regional comms network upgrade', 'streamlineconnect' ),
-			'summary'  => __( 'At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque.', 'streamlineconnect' ),
-			'chips'    => array(
-				__( 'Communications', 'streamlineconnect' ),
-				__( 'Power', 'streamlineconnect' ),
-			),
-			'sector'   => __( 'Telecommunications', 'streamlineconnect' ),
-			'client'   => __( 'Network operator', 'streamlineconnect' ),
-			'location' => __( 'Pilbara, WA', 'streamlineconnect' ),
-			'image'    => 'images/home/project-regional.jpg',
-			'alt'      => __( 'Cell tower and antennas against a clear sky.', 'streamlineconnect' ),
-			'pdf'      => 'regional-comms-network-upgrade.pdf',
-		),
-		array(
-			'title'    => __( 'Edge data room programme', 'streamlineconnect' ),
-			'summary'  => __( 'Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat.', 'streamlineconnect' ),
-			'chips'    => array(
-				__( 'Data Rooms', 'streamlineconnect' ),
-				__( 'Modular', 'streamlineconnect' ),
-			),
-			'sector'   => __( 'Government', 'streamlineconnect' ),
-			'client'   => __( 'State agency', 'streamlineconnect' ),
-			'location' => __( 'Kalgoorlie, WA', 'streamlineconnect' ),
-			'image'    => 'images/home/project-edge.jpg',
-			'alt'      => __( 'Sparks from fabrication work inside a workshop.', 'streamlineconnect' ),
-			'pdf'      => 'edge-data-room-programme.pdf',
-		),
-	);
-
-	foreach ( $rows as $index => &$row ) {
-		$n                  = $index + 1;
-		$row['title_field']   = "project_{$n}_title";
-		$row['summary_field'] = "project_{$n}_summary";
-		$row['alt_field']     = "project_{$n}_alt";
-		$row['image_field']   = "project_{$n}_image";
-		$row['title']         = slc_plain( $row['title_field'], $row['title'] );
-		$row['summary']       = slc_rich( $row['summary_field'], $row['summary'] );
-		$row['alt']           = slc_plain( $row['alt_field'], $row['alt'] );
-		$row['sector']      = slc_plain( "project_{$n}_sector", $row['sector'] );
-		$row['client']      = slc_plain( "project_{$n}_client", $row['client'] );
-		$row['location']    = slc_plain( "project_{$n}_location", $row['location'] );
-		$row['chips'][0]    = slc_plain( "project_{$n}_chip_1", $row['chips'][0] );
-		$row['chips'][1]    = slc_plain( "project_{$n}_chip_2", $row['chips'][1] );
-		$row['chip_fields'] = array( "project_{$n}_chip_1", "project_{$n}_chip_2" );
-		$row['sector_field']   = "project_{$n}_sector";
-		$row['client_field']   = "project_{$n}_client";
-		$row['location_field'] = "project_{$n}_location";
-	}
-	unset( $row );
-
-	return $rows;
-}
-
-/**
  * Client marks, in the order drawn on Home.
  */
 function slc_clients() {
@@ -919,28 +867,16 @@ function slc_clients() {
 			'height' => 35,
 		),
 		array(
-			'name'   => 'Rio Tinto',
-			'file'   => 'images/clients/rio-tinto.svg',
-			'width'  => 148,
-			'height' => 30,
-		),
-		array(
 			'name'   => 'Fortescue',
 			'file'   => 'images/clients/fortescue.svg',
 			'width'  => 128,
 			'height' => 39,
 		),
 		array(
-			'name'   => 'Telstra',
-			'file'   => 'images/clients/telstra.svg',
-			'width'  => 45,
-			'height' => 52,
-		),
-		array(
-			'name'   => 'South32',
-			'file'   => 'images/clients/south32.png',
-			'width'  => 45,
-			'height' => 56,
+			'name'   => 'Rio Tinto',
+			'file'   => 'images/clients/rio-tinto.svg',
+			'width'  => 148,
+			'height' => 30,
 		),
 		array(
 			'name'   => 'Roy Hill',
@@ -949,22 +885,16 @@ function slc_clients() {
 			'height' => 48,
 		),
 		array(
-			'name'   => 'Chevron',
-			'file'   => 'images/clients/chevron.png',
-			'width'  => 50,
-			'height' => 56,
+			'name'   => 'Ok Tedi Mining',
+			'file'   => 'images/clients/ok-tedi.png',
+			'width'  => 501,
+			'height' => 163,
 		),
 		array(
-			'name'   => 'Fulton Hogan',
-			'file'   => 'images/clients/fulton-hogan.svg',
-			'width'  => 176,
-			'height' => 26,
-		),
-		array(
-			'name'   => 'Ventia',
-			'file'   => 'images/clients/ventia.svg',
-			'width'  => 130,
-			'height' => 38,
+			'name'   => 'Telstra',
+			'file'   => 'images/clients/telstra.svg',
+			'width'  => 45,
+			'height' => 52,
 		),
 		array(
 			'name'   => 'Optus',
@@ -973,16 +903,34 @@ function slc_clients() {
 			'height' => 28,
 		),
 		array(
+			'name'   => 'Vodafone',
+			'file'   => 'images/clients/vodafone.svg',
+			'width'  => 42,
+			'height' => 42,
+		),
+		array(
+			'name'   => 'Vocus',
+			'file'   => 'images/clients/vocus.svg',
+			'width'  => 128,
+			'height' => 29,
+		),
+		array(
 			'name'   => 'nbn',
 			'file'   => 'images/clients/nbn.svg',
 			'width'  => 122,
 			'height' => 49,
 		),
 		array(
-			'name'   => 'ElectraNet',
-			'file'   => 'images/clients/electranet.png',
-			'width'  => 176,
-			'height' => 35,
+			'name'   => 'Ventia',
+			'file'   => 'images/clients/ventia.svg',
+			'width'  => 130,
+			'height' => 38,
+		),
+		array(
+			'name'   => 'UGL',
+			'file'   => 'images/clients/ugl.svg',
+			'width'  => 118,
+			'height' => 29,
 		),
 		array(
 			'name'   => 'Service Stream',
@@ -991,16 +939,46 @@ function slc_clients() {
 			'height' => 39,
 		),
 		array(
+			'name'   => 'Fulton Hogan',
+			'file'   => 'images/clients/fulton-hogan.svg',
+			'width'  => 176,
+			'height' => 26,
+		),
+		array(
 			'name'   => 'Nokia',
 			'file'   => 'images/clients/nokia.svg',
 			'width'  => 145,
 			'height' => 25,
 		),
 		array(
-			'name'   => 'Kent',
-			'file'   => 'images/clients/kent.png',
-			'width'  => 107,
-			'height' => 47,
+			'name'   => 'Government of Western Australia',
+			'file'   => 'images/clients/wa-government.svg',
+			'width'  => 135,
+			'height' => 42,
+		),
+		array(
+			'name'   => 'Western Power',
+			'file'   => 'images/clients/western-power.svg',
+			'width'  => 124,
+			'height' => 40,
+		),
+		array(
+			'name'   => 'ElectraNet',
+			'file'   => 'images/clients/electranet.png',
+			'width'  => 176,
+			'height' => 35,
+		),
+		array(
+			'name'   => 'Water Corporation',
+			'file'   => 'images/clients/water-corporation.svg',
+			'width'  => 112,
+			'height' => 38,
+		),
+		array(
+			'name'   => 'Public Transport Authority',
+			'file'   => 'images/clients/pta.svg',
+			'width'  => 108,
+			'height' => 42,
 		),
 	);
 
@@ -1106,6 +1084,7 @@ function slc_footer_columns() {
 
 add_action( 'acf/init', 'slc_seed_home_images', 40 );
 add_action( 'acf/init', 'slc_migrate_home_overlays', 41 );
+add_action( 'acf/init', 'slc_apply_home_wip_frame', 42 );
 
 /**
  * Assign the Home frame photographs to the homepage image fields.
@@ -1239,5 +1218,109 @@ function slc_migrate_home_overlays() {
 
 	if ( $ready ) {
 		update_option( 'slc_home_overlay_r05', '1', false );
+	}
+}
+
+/**
+ * Bring the saved Home page in line with the current WIP Home frame.
+ *
+ * Card two and card three trade places, the Power title gains its ampersand,
+ * the Communications and Modular photographs are replaced, and the client
+ * names follow the new logo row. Runs once.
+ */
+function slc_apply_home_wip_frame() {
+	if ( '1' === get_option( 'slc_home_wip_frame' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$home = function_exists( 'slc_home_page_id' ) ? slc_home_page_id() : 0;
+	if ( ! $home ) {
+		return;
+	}
+
+	$title_2 = trim( wp_strip_all_tags( (string) get_post_meta( $home, 'capability_2_title', true ) ) );
+	$title_3 = trim( wp_strip_all_tags( (string) get_post_meta( $home, 'capability_3_title', true ) ) );
+	if ( 'Modular infrastructure' === $title_2 && 'Power and energy' === $title_3 ) {
+		$meta = get_post_meta( $home );
+		foreach ( array_keys( $meta ) as $key ) {
+			if ( 0 !== strpos( (string) $key, 'capability_2_' ) ) {
+				continue;
+			}
+			$other = 'capability_3_' . substr( (string) $key, strlen( 'capability_2_' ) );
+			$left  = get_post_meta( $home, $key, true );
+			$right = get_post_meta( $home, $other, true );
+			update_post_meta( $home, $key, $right );
+			update_post_meta( $home, $other, $left );
+		}
+		update_post_meta( $home, 'capability_2_title', 'Power & energy' );
+	}
+
+	$alts = array(
+		'capability_1_alt' => array(
+			'Communications tower seen through tree branches against a blue sky.',
+			'Crane raising a communications mast on a remote site.',
+		),
+		'capability_3_alt' => array(
+			'Green modular equipment room on a prepared pad, with a crane beside it.',
+			'White Zero Emission Rooms on a prepared pad at dusk.',
+		),
+	);
+	foreach ( $alts as $key => $pair ) {
+		$current = trim( wp_strip_all_tags( (string) get_post_meta( $home, $key, true ) ) );
+		if ( '' === $current || $current === $pair[0] ) {
+			update_post_meta( $home, $key, $pair[1] );
+		}
+	}
+
+	$ready  = true;
+	$photos = array();
+	if ( 'Communications infrastructure' === trim( wp_strip_all_tags( (string) get_post_meta( $home, 'capability_1_title', true ) ) ) ) {
+		$photos['capability_1_image'] = array( 'images/capabilities/communications.jpg', 'Home, communications mast install' );
+	}
+	if ( 'Modular infrastructure' === trim( wp_strip_all_tags( (string) get_post_meta( $home, 'capability_3_title', true ) ) ) ) {
+		$photos['capability_3_image'] = array( 'images/capabilities/modular.jpg', 'Home, Zero Emission Rooms' );
+	}
+	foreach ( $photos as $field => $asset ) {
+		$id = slc_import_theme_asset( $asset[0], $asset[1] );
+		if ( ! $id || ! update_field( $field, $id, $home ) ) {
+			$ready = false;
+		}
+	}
+
+	$previous = array( 'BHP', 'Rio Tinto', 'Fortescue', 'Telstra', 'South32', 'Roy Hill', 'Chevron', 'Fulton Hogan', 'Ventia', 'Optus', 'nbn', 'ElectraNet', 'Service Stream', 'Nokia', 'Kent' );
+	$stored   = array();
+	for ( $n = 1; $n <= 15; $n++ ) {
+		$stored[] = (string) get_post_meta( $home, "client_{$n}_name", true );
+	}
+	if ( $stored === $previous ) {
+		$names = array(
+			'BHP',
+			'Fortescue',
+			'Rio Tinto',
+			'Roy Hill',
+			'Ok Tedi Mining',
+			'Telstra',
+			'Optus',
+			'Vodafone',
+			'Vocus',
+			'nbn',
+			'Ventia',
+			'UGL',
+			'Service Stream',
+			'Fulton Hogan',
+			'Nokia',
+			'Government of Western Australia',
+			'Western Power',
+			'ElectraNet',
+			'Water Corporation',
+			'Public Transport Authority',
+		);
+		foreach ( $names as $index => $name ) {
+			update_post_meta( $home, 'client_' . ( $index + 1 ) . '_name', $name );
+		}
+	}
+
+	if ( $ready && count( $photos ) === 2 ) {
+		update_option( 'slc_home_wip_frame', '1', false );
 	}
 }

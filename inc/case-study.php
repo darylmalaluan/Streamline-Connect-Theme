@@ -873,6 +873,126 @@ function slc_project_is_featured( $post_id ) {
 }
 
 /**
+ * Saved project copy, with the editor prompts left out.
+ *
+ * @param int    $post_id Project id.
+ * @param string $key     Field name.
+ * @return string
+ */
+function slc_project_public_text( $post_id, $key ) {
+	if ( ! function_exists( 'get_field' ) ) {
+		return '';
+	}
+
+	$value = get_field( $key, $post_id );
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	$text = trim( wp_strip_all_tags( $value ) );
+	if ( '' === $text ) {
+		return '';
+	}
+
+	$prompts = array(
+		'company name',
+		'project location',
+		'lorem ipsum',
+		'briefly explain who the client is',
+	);
+	$check = strtolower( $text );
+	foreach ( $prompts as $prompt ) {
+		if ( 0 === strpos( $check, $prompt ) ) {
+			return '';
+		}
+	}
+
+	return $text;
+}
+
+/**
+ * Published projects marked featured, newest first.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function slc_featured_projects() {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'project',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'meta_key'       => 'case_featured',
+			'meta_value'     => '1',
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+
+	$rows = array();
+	foreach ( $posts as $project ) {
+		if ( ! $project instanceof WP_Post ) {
+			continue;
+		}
+
+		$image = 0;
+		foreach ( array( 'case_feature_image', 'case_image_1' ) as $field ) {
+			$attachment = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( $field, $project->ID ) ) : 0;
+			if ( $attachment && function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( $attachment ) ) {
+				$image = $attachment;
+				break;
+			}
+		}
+
+		$alt = $image ? trim( (string) get_post_meta( $image, '_wp_attachment_image_alt', true ) ) : '';
+		if ( '' === $alt ) {
+			$alt = slc_project_public_text( $project->ID, 'case_feature_alt' );
+		}
+		if ( '' === $alt ) {
+			$alt = get_the_title( $project );
+		}
+
+		$industries = array();
+		foreach ( slc_project_categories( $project->ID ) as $term ) {
+			if ( $term instanceof WP_Term ) {
+				$industries[] = $term->name;
+			}
+		}
+
+		$summary = slc_project_public_text( $project->ID, 'case_background' );
+		if ( '' !== $summary ) {
+			$summary = wp_trim_words( $summary, 28, '…' );
+		}
+
+		$pdf_id = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( 'case_pdf', $project->ID ) ) : 0;
+		$pdf    = '';
+		if ( $pdf_id && function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( $pdf_id ) && 'application/pdf' === get_post_mime_type( $pdf_id ) ) {
+			$url = wp_get_attachment_url( $pdf_id );
+			$pdf = is_string( $url ) ? $url : '';
+		}
+		$pdf_label = slc_project_public_text( $project->ID, 'case_pdf_label' );
+		if ( '' === $pdf_label ) {
+			$pdf_label = __( 'Download project PDF', 'streamlineconnect' );
+		}
+
+		$rows[] = array(
+			'url'       => get_permalink( $project ),
+			'title'     => get_the_title( $project ),
+			'summary'   => $summary,
+			'chips'     => slc_project_capability_names( $project->ID ),
+			'sector'    => implode( ' / ', $industries ),
+			'client'    => slc_project_public_text( $project->ID, 'case_client' ),
+			'location'  => slc_project_public_text( $project->ID, 'case_location' ),
+			'image'     => $image,
+			'alt'       => $alt,
+			'pdf'       => $pdf,
+			'pdf_label' => $pdf_label,
+		);
+	}
+
+	return $rows;
+}
+
+/**
  * Save the featured flag for a project.
  *
  * @param int  $post_id  Project id.

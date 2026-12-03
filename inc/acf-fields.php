@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '51';
+	$version  = '53';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -581,17 +581,6 @@ function slc_field_catalog() {
 	$add( 'tab', '', 'Projects' );
 	$add( 'wysiwyg', 'projects_heading', 'Heading', 'Related projects', 'inline' );
 	$add( 'wysiwyg', 'projects_intro', 'Intro', 'Clients keep our teams on between scopes and talk to us early about their next project.' );
-	foreach ( slc_projects() as $project ) {
-		$add( 'image', $project['image_field'], $project['title'] . ' photo' );
-		$add( 'text', $project['alt_field'], $project['title'] . ' photo description', $project['alt'] );
-		$add( 'text', $project['title_field'], $project['title'], $project['title'] );
-		$add( 'wysiwyg', $project['summary_field'], $project['title'] . ' summary', $project['summary'], 'basic' );
-		$add( 'text', $project['chip_fields'][0], $project['title'] . ' chip 1', $project['chips'][0] );
-		$add( 'text', $project['chip_fields'][1], $project['title'] . ' chip 2', $project['chips'][1] );
-		$add( 'text', $project['sector_field'], $project['title'] . ' sector', $project['sector'] );
-		$add( 'text', $project['client_field'], $project['title'] . ' client', $project['client'] );
-		$add( 'text', $project['location_field'], $project['title'] . ' location', $project['location'] );
-	}
 	$add( 'text', 'projects_link_label', 'Section button', 'Explore our projects.' );
 
 	$add( 'tab', '', 'Clients' );

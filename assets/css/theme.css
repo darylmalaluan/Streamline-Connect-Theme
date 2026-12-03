@@ -1575,6 +1575,12 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	text-transform: uppercase;
 }
 
+/* Orange icon on a Why Streamline tile. */
+.reason-grid .reason-icon {
+	height: 40px;
+	width: 40px;
+}
+
 /* Why Streamline tile title. */
 .reason-grid h3 {
 	font-family: var(--font-display);
@@ -1912,13 +1918,34 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 }
 
 /* Project photograph. */
-.project > img {
+.project > img,
+.project-photo {
 	aspect-ratio: 3 / 2;
 	height: auto;
+	width: 100%;
+}
+
+.project > img {
+	object-fit: cover;
+}
+
+.project-photo {
+	background: var(--white);
+}
+
+.project h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.project h3 a:hover,
+.project h3 a:focus-visible {
+	text-decoration: underline;
 }
 
 @media (max-width: 1199px) {
-	.project > img {
+	.project > img,
+	.project-photo {
 		aspect-ratio: 16 / 10;
 	}
 }
