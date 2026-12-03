@@ -10,7 +10,7 @@
  * @package StreamlineConnect
  */
 
-if ( function_exists( 'slc_is_under_construction_page' ) && slc_is_under_construction_page( (int) get_option( 'page_on_front' ) ) ) {
+if ( is_front_page() && function_exists( 'slc_is_under_construction_page' ) && slc_is_under_construction_page( (int) get_option( 'page_on_front' ) ) ) {
 	require get_template_directory() . '/page-under-construction.php';
 	return;
 }

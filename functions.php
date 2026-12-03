@@ -508,3 +508,36 @@ function slc_publish_under_construction_front() {
 	update_option( 'page_on_front', $page_id );
 	update_option( 'slc_under_construction_front', '1', false );
 }
+
+/**
+ * Keep the designed Home page on its own template while the front page is temporary.
+ */
+function slc_keep_home_template() {
+	if ( '1' === get_option( 'slc_home_template' ) ) {
+		return;
+	}
+
+	$home = get_page_by_path( 'home' );
+	if ( ! $home instanceof WP_Post ) {
+		return;
+	}
+
+	update_post_meta( $home->ID, '_wp_page_template', 'page-home.php' );
+	update_option( 'slc_home_template', '1', false );
+}
+add_action( 'init', 'slc_keep_home_template', 31 );
+
+/**
+ * The Home template uses the same header treatment as the site front.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function slc_home_body_class( $classes ) {
+	if ( is_page_template( 'page-home.php' ) && ! in_array( 'home', $classes, true ) ) {
+		$classes[] = 'home';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'slc_home_body_class' );

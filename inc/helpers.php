@@ -76,12 +76,39 @@ function slc_context_id() {
 		return $queried;
 	}
 
-	$front = (int) get_option( 'page_on_front' );
-	if ( $front ) {
-		return $front;
+	$home = slc_home_page_id();
+	if ( $home ) {
+		return $home;
 	}
 
 	return $queried;
+}
+
+/**
+ * The designed Home page, even while another page is the site front.
+ *
+ * @return int
+ */
+function slc_home_page_id() {
+	static $id = null;
+	if ( null !== $id ) {
+		return $id;
+	}
+
+	$home = get_page_by_path( 'home' );
+	if ( $home instanceof WP_Post ) {
+		$id = (int) $home->ID;
+		return $id;
+	}
+
+	$front = (int) get_option( 'page_on_front' );
+	if ( $front && ( ! function_exists( 'slc_is_under_construction_page' ) || ! slc_is_under_construction_page( $front ) ) ) {
+		$id = $front;
+		return $id;
+	}
+
+	$id = 0;
+	return $id;
 }
 
 /**
