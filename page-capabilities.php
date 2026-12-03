@@ -38,7 +38,7 @@ $slc_cards = slc_capabilities_cards();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'capabilities_page_heading', __( 'Capabilities', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'capabilities_standfirst', __( 'Streamline has invested in its own crews, specialist plant and manufacturing facility to deliver communications networks, power systems and modular infrastructure together. You can plan the network, power supply and site construction with one contractor and resolve changes directly with the people responsible for the work.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'capabilities_standfirst', __( 'Streamline brings together communications, power and modular infrastructure capability within one team. From design and construction through to manufacturing and commissioning, we provide a single point of accountability throughout delivery.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'Jump to a capability', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'capabilities_jump_label', __( 'Jump to a capability', 'streamlineconnect' ) ) ); ?></p>
@@ -47,7 +47,6 @@ $slc_cards = slc_capabilities_cards();
 							<li><a href="<?php echo esc_url( $jump['url'] ); ?>"><?php echo esc_html( $jump['label'] ); ?><?php slc_icon( 'arrow.svg' ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="btn btn--block" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_hero_label' ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
 				</nav>
 			</div>
 		</div>

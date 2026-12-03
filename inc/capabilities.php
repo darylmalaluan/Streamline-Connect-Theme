@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'slc_prepare_capabilities_page', 25 );
 add_action( 'acf/init', 'slc_seed_capabilities_images', 40 );
+add_action( 'acf/init', 'slc_apply_capabilities_wip_frame', 43 );
 
 /**
  * Whether a page is the Capabilities page, not one of its children.
@@ -69,11 +70,11 @@ function slc_capabilities_field_catalog() {
 	$add( 'text', 'capabilities_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'capabilities_breadcrumb_current', 'Breadcrumb current', 'Capabilities' );
 	$add( 'wysiwyg', 'capabilities_page_heading', 'Heading', 'Capabilities', 'inline' );
-	$add( 'wysiwyg', 'capabilities_standfirst', 'Standfirst', 'Streamline has invested in its own crews, specialist plant and manufacturing facility to deliver communications networks, power systems and modular infrastructure together. You can plan the network, power supply and site construction with one contractor and resolve changes directly with the people responsible for the work.' );
+	$add( 'wysiwyg', 'capabilities_standfirst', 'Standfirst', 'Streamline brings together communications, power and modular infrastructure capability within one team. From design and construction through to manufacturing and commissioning, we provide a single point of accountability throughout delivery.' );
 	$add( 'text', 'capabilities_jump_label', 'Jump panel label', 'Jump to a capability' );
 	$add( 'text', 'capabilities_jump_1', 'Jump link 1', 'Communications infrastructure' );
-	$add( 'text', 'capabilities_jump_2', 'Jump link 2', 'Modular infrastructure' );
-	$add( 'text', 'capabilities_jump_3', 'Jump link 3', 'Power and energy' );
+	$add( 'text', 'capabilities_jump_2', 'Jump link 2', 'Power and energy' );
+	$add( 'text', 'capabilities_jump_3', 'Jump link 3', 'Modular infrastructure' );
 
 	$add( 'tab', '', 'Capability cards' );
 	foreach ( slc_capabilities_card_defaults() as $index => $card ) {
@@ -103,33 +104,36 @@ function slc_capabilities_card_defaults() {
 	return array(
 		array(
 			'title'   => __( 'Communications infrastructure', 'streamlineconnect' ),
+			'jump'    => __( 'Communications infrastructure', 'streamlineconnect' ),
 			'heading' => 'Communications<br>infrastructure',
-			'text'    => __( 'Our teams deliver fibre networks, wireless infrastructure and critical communications for mine sites, rail corridors and public safety. Take a fibre route from ground preparation through installation, testing and commissioning with Streamline.', 'streamlineconnect' ),
+			'text'    => __( 'Fibre, wireless and critical communications networks for telecommunications carriers, government, mining and industrial operations.', 'streamlineconnect' ),
 			'link'    => __( 'Explore communications infrastructure', 'streamlineconnect' ),
 			'url'     => '/capabilities/communications-infrastructure/',
-			'file'    => 'images/capabilities/communications.png',
-			'alt'     => __( 'Communications tower seen through tree branches against a blue sky.', 'streamlineconnect' ),
+			'file'    => 'images/capabilities/communications.jpg',
+			'alt'     => __( 'Crane raising a communications mast on a remote site.', 'streamlineconnect' ),
 			'anchor'  => 'communications_infrastructure',
 		),
 		array(
-			'title'   => __( 'Modular infrastructure', 'streamlineconnect' ),
-			'heading' => 'Modular<br>infrastructure',
-			'text'    => __( 'Specify a Data Room around the communications or IT equipment you need to house and the services available on site. We manufacture Communication Equipment Rooms and Modular Data Centres.', 'streamlineconnect' ),
-			'link'    => __( 'Explore modular infrastructure', 'streamlineconnect' ),
-			'url'     => '/capabilities/modular-infrastructure/',
-			'file'    => 'images/capabilities/modular.png',
-			'alt'     => __( 'Green modular equipment room on a prepared pad, with a crane beside it.', 'streamlineconnect' ),
-			'anchor'  => 'modular_infrastructure',
-		),
-		array(
-			'title'   => __( 'Power and energy', 'streamlineconnect' ),
-			'heading' => 'Power and<br>energy',
-			'text'    => __( 'Upgrade your electrical supply or power a remote site. Our electricians install low-voltage systems and solar, battery or hybrid supplies. Monitoring and control give your operators system status and performance information to plan inspections and servicing.', 'streamlineconnect' ),
+			'title'   => __( 'Power & energy', 'streamlineconnect' ),
+			'jump'    => __( 'Power and energy', 'streamlineconnect' ),
+			'heading' => 'Power &<br>energy',
+			'text'    => __( 'Electrical infrastructure, solar, battery and hybrid power, and monitoring and control for operating sites and remote locations.', 'streamlineconnect' ),
 			'link'    => __( 'Explore power and energy', 'streamlineconnect' ),
 			'url'     => '/capabilities/power-and-energy/',
 			'file'    => 'images/capabilities/power.png',
 			'alt'     => __( 'Solar array in front of an equipment container and a communications tower.', 'streamlineconnect' ),
 			'anchor'  => 'power_and_energy',
+		),
+		array(
+			'title'   => __( 'Modular infrastructure', 'streamlineconnect' ),
+			'jump'    => __( 'Modular infrastructure', 'streamlineconnect' ),
+			'heading' => 'Modular<br>infrastructure',
+			'text'    => __( 'Data Rooms and site Facilities, designed and manufactured in Western Australia.', 'streamlineconnect' ),
+			'link'    => __( 'Explore modular infrastructure', 'streamlineconnect' ),
+			'url'     => '/capabilities/modular-infrastructure/',
+			'file'    => 'images/capabilities/modular.jpg',
+			'alt'     => __( 'White Zero Emission Rooms on a prepared pad at dusk.', 'streamlineconnect' ),
+			'anchor'  => 'modular_infrastructure',
 		),
 	);
 }
@@ -144,7 +148,7 @@ function slc_capabilities_jumps() {
 	foreach ( slc_capabilities_card_defaults() as $index => $card ) {
 		$n      = $index + 1;
 		$rows[] = array(
-			'label' => slc_plain( "capabilities_jump_{$n}", $card['title'] ),
+			'label' => slc_plain( "capabilities_jump_{$n}", $card['jump'] ),
 			'url'   => '#' . $card['anchor'],
 		);
 	}
@@ -188,9 +192,9 @@ function slc_seed_capabilities_images() {
 
 	$assets = array(
 		'capabilities_hero_image'    => array( 'images/capabilities/hero.png', 'Capabilities hero, cable reel and bulldozer' ),
-		'capabilities_card_1_image'  => array( 'images/capabilities/communications.png', 'Capabilities, communications tower' ),
-		'capabilities_card_2_image'  => array( 'images/capabilities/modular.png', 'Capabilities, modular equipment room' ),
-		'capabilities_card_3_image'  => array( 'images/capabilities/power.png', 'Capabilities, solar array and tower' ),
+		'capabilities_card_1_image'  => array( 'images/capabilities/communications.jpg', 'Capabilities, communications mast install' ),
+		'capabilities_card_2_image'  => array( 'images/capabilities/power.png', 'Capabilities, solar array and tower' ),
+		'capabilities_card_3_image'  => array( 'images/capabilities/modular.jpg', 'Capabilities, Zero Emission Rooms' ),
 	);
 
 	$ready = true;
@@ -208,5 +212,51 @@ function slc_seed_capabilities_images() {
 
 	if ( $ready ) {
 		update_option( 'slc_capabilities_images_seeded', '1', false );
+	}
+}
+
+/**
+ * Point the saved Capabilities photographs at the current WIP frame.
+ *
+ * Card two was Modular and card three was Power. The frame puts Power
+ * second and Modular third, and replaces the Communications and Modular
+ * photographs with the ones already used on Home. Runs once.
+ */
+function slc_apply_capabilities_wip_frame() {
+	if ( '1' === get_option( 'slc_capabilities_wip_frame' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$page = get_page_by_path( 'capabilities' );
+	if ( ! $page instanceof WP_Post || 0 !== (int) $page->post_parent ) {
+		return;
+	}
+
+	$old_comms = (int) slc_import_theme_asset( 'images/capabilities/communications.png', 'Capabilities, communications tower' );
+	$comms     = (int) slc_import_theme_asset( 'images/capabilities/communications.jpg', 'Capabilities, communications mast install' );
+	$old_mod   = (int) slc_import_theme_asset( 'images/capabilities/modular.png', 'Capabilities, modular equipment room' );
+	$modular   = (int) slc_import_theme_asset( 'images/capabilities/modular.jpg', 'Capabilities, Zero Emission Rooms' );
+	$power     = (int) slc_import_theme_asset( 'images/capabilities/power.png', 'Capabilities, solar array and tower' );
+	if ( ! $comms || ! $modular || ! $power ) {
+		return;
+	}
+
+	$id    = $page->ID;
+	$ready = true;
+	$card1 = (int) get_post_meta( $id, 'capabilities_card_1_image', true );
+	$card2 = (int) get_post_meta( $id, 'capabilities_card_2_image', true );
+	$card3 = (int) get_post_meta( $id, 'capabilities_card_3_image', true );
+
+	if ( $old_comms && $card1 === $old_comms && ! update_field( 'capabilities_card_1_image', $comms, $id ) ) {
+		$ready = false;
+	}
+	if ( $old_mod && $power && $card2 === $old_mod && $card3 === $power ) {
+		if ( ! update_field( 'capabilities_card_2_image', $power, $id ) || ! update_field( 'capabilities_card_3_image', $modular, $id ) ) {
+			$ready = false;
+		}
+	}
+
+	if ( $ready ) {
+		update_option( 'slc_capabilities_wip_frame', '1', false );
 	}
 }
