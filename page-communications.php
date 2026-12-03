@@ -37,7 +37,7 @@ get_header();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'comms_heading', __( 'One team for the<br>site and the network', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'comms_standfirst', __( 'Streamline has invested in the crews, specialist plant and technicians that put communications networks into service. We construct fibre routes and wireless sites, install equipment, and test and commission.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'comms_standfirst', __( 'Streamline designs and constructs the infrastructure that keeps critical communications networks connected and powered. From fibre and wireless infrastructure through to network equipment, electrical systems and commissioning, our teams bring together the site and network capability needed to put communications into service.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'comms_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
@@ -46,7 +46,6 @@ get_header();
 							<li><a href="<?php echo esc_url( $jump['url'] ); ?>"><?php echo esc_html( $jump['label'] ); ?><?php slc_icon( 'arrow.svg' ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="btn btn--block" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_hero_label' ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
 				</nav>
 			</div>
 		</div>
@@ -115,10 +114,10 @@ get_header();
 		<div class="wrap comms-remote-copy">
 			<h2 id="comms_remote_heading"><?php echo slc_inline( 'comms_remote_heading', __( 'Built for remote<br>and operational<br>environments', 'streamlineconnect' ) ); ?></h2>
 			<div>
-				<div class="comms-remote-text"><?php echo slc_rich( 'comms_remote_body', __( 'On mine sites and rail corridors, our crews account for difficult ground, restricted access and existing services when selecting plant and construction methods. Where site conditions require a change, clients deal directly with the people directing the work about its effect on access, equipment and programme.
+				<div class="comms-remote-text"><?php echo slc_rich( 'comms_remote_body', __( 'Streamline delivers infrastructure across metropolitan, regional and remote Australia, from capital cities and regional centres to traditional communities and some of the country\'s most remote operating environments.
 
-When requirements change, clients can speak directly with experienced people who understand the site and can explain what needs to happen next.', 'streamlineconnect' ) ); ?></div>
-				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'comms_remote_url', slc_url( '/capabilities/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'comms_remote_link', __( 'Explore our capability', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
+Our extensive remote experience means we understand the additional challenges that distance, access, logistics and limited local resources can bring. Wherever the project is located, we bring the people, equipment and practical delivery experience needed to work safely and effectively in the conditions on the ground.', 'streamlineconnect' ) ); ?></div>
+				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'comms_remote_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'comms_remote_link', __( 'See how we deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
 			</div>
 		</div>
 	</section>
@@ -151,24 +150,12 @@ When requirements change, clients can speak directly with experienced people who
 			<ol class="reason-grid">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
-						<p class="reason-index"><span aria-hidden="true">›</span> <?php echo esc_html( $reason['index'] ); ?></p>
+						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>
 						<h3><?php echo esc_html( $reason['title'] ); ?></h3>
 						<div><?php echo slc_rich( $reason['text_field'], $reason['text'] ); ?></div>
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<dl class="stats">
-				<?php foreach ( slc_stats() as $stat ) : ?>
-					<div>
-						<dt><?php echo esc_html( $stat['label'] ); ?></dt>
-						<dd>
-							<?php if ( '' !== $stat['prefix'] ) : ?><span class="stat-prefix"><?php echo esc_html( $stat['prefix'] ); ?></span><?php endif; ?>
-							<span class="stat-figure"><?php echo esc_html( $stat['figure'] ); ?></span>
-							<?php if ( '' !== $stat['suffix'] ) : ?><span class="stat-suffix"><?php echo esc_html( $stat['suffix'] ); ?></span><?php endif; ?>
-						</dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
 		</div>
 	</section>
 </main>

@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_communications_page', 25 );
 add_action( 'acf/init', 'slc_seed_communications_images', 40 );
 add_action( 'acf/init', 'slc_seed_communications_panels', 41 );
+add_action( 'acf/init', 'slc_apply_communications_wip_frame', 43 );
 
 /**
  * The Communications page, under Capabilities.
@@ -86,7 +87,7 @@ function slc_communications_field_catalog() {
 	$add( 'text', 'comms_breadcrumb_parent', 'Breadcrumb parent', 'Capabilities' );
 	$add( 'text', 'comms_breadcrumb_current', 'Breadcrumb current', 'Communications' );
 	$add( 'wysiwyg', 'comms_heading', 'Heading', 'One team for the<br>site and the network', 'inline' );
-	$add( 'wysiwyg', 'comms_standfirst', 'Standfirst', 'Streamline has invested in the crews, specialist plant and technicians that put communications networks into service. We construct fibre routes and wireless sites, install equipment, and test and commission.' );
+	$add( 'wysiwyg', 'comms_standfirst', 'Standfirst', 'Streamline designs and constructs the infrastructure that keeps critical communications networks connected and powered. From fibre and wireless infrastructure through to network equipment, electrical systems and commissioning, our teams bring together the site and network capability needed to put communications into service.' );
 	$add( 'text', 'comms_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_communications_jump_defaults() as $index => $jump ) {
 		$add( 'text', 'comms_jump_' . ( $index + 1 ), 'Jump link ' . ( $index + 1 ), $jump['label'] );
@@ -109,11 +110,11 @@ function slc_communications_field_catalog() {
 	$add( 'image', 'comms_remote_image', 'Photograph', '', 'basic', 'Excavator working rocky ground.' );
 	$add( 'text', 'comms_remote_alt', 'Photograph description', 'Excavator with a rock breaker working on a remote site.' );
 	$add( 'wysiwyg', 'comms_remote_heading', 'Heading', 'Built for remote<br>and operational<br>environments', 'inline' );
-	$add( 'wysiwyg', 'comms_remote_body', 'Body', 'On mine sites and rail corridors, our crews account for difficult ground, restricted access and existing services when selecting plant and construction methods. Where site conditions require a change, clients deal directly with the people directing the work about its effect on access, equipment and programme.
+	$add( 'wysiwyg', 'comms_remote_body', 'Body', 'Streamline delivers infrastructure across metropolitan, regional and remote Australia, from capital cities and regional centres to traditional communities and some of the country\'s most remote operating environments.
 
-When requirements change, clients can speak directly with experienced people who understand the site and can explain what needs to happen next.' );
-	$add( 'text', 'comms_remote_link', 'Link label', 'Explore our capability' );
-	$add( 'text', 'comms_remote_url', 'Link', '/capabilities/', 'basic', 'Path or full URL.' );
+Our extensive remote experience means we understand the additional challenges that distance, access, logistics and limited local resources can bring. Wherever the project is located, we bring the people, equipment and practical delivery experience needed to work safely and effectively in the conditions on the ground.' );
+	$add( 'text', 'comms_remote_link', 'Link label', 'See how we deliver' );
+	$add( 'text', 'comms_remote_url', 'Link', '#how_we_deliver', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Comms enquiry' );
 	$add( 'wysiwyg', 'comms_enquiry_heading', 'Heading', 'Discuss your communications project', 'inline' );
@@ -131,11 +132,15 @@ When requirements change, clients can speak directly with experienced people who
 function slc_communications_jump_defaults() {
 	return array(
 		array(
-			'label' => __( 'Solutions', 'streamlineconnect' ),
+			'label' => __( 'Communications Solutions', 'streamlineconnect' ),
 			'url'   => '#solutions',
 		),
 		array(
-			'label' => __( 'How we deliver', 'streamlineconnect' ),
+			'label' => __( 'Communications Projects', 'streamlineconnect' ),
+			'url'   => slc_url( '/projects/' ),
+		),
+		array(
+			'label' => __( 'How We Deliver', 'streamlineconnect' ),
 			'url'   => '#how_we_deliver',
 		),
 		array(
@@ -161,51 +166,53 @@ function slc_communications_jumps() {
 }
 
 /**
- * The four service rows.
+ * The five service rows.
  *
  * @return array<int, array<string, string>>
  */
 function slc_communications_service_defaults() {
 	return array(
 		array(
-			'title'  => __( 'Fibre networks', 'streamlineconnect' ),
+			'title'  => __( 'Fibre Networks', 'streamlineconnect' ),
 			'anchor' => 'fibre_networks',
-			'text'   => __( 'Long-haul fibre installation has been central to Streamline’s business for years. Our cable ploughs, rock saws and directional drills give crews practical options as terrain and route conditions change. On remote routes, access to different work areas and the logistics of moving plant also influence the construction approach.
-
-We install the fibre and provide OTDR and power meter testing through commissioning. Our work covers backbone routes, local access networks, expansions, upgrades and remediation, including networks serving mining, utility and industrial operations.', 'streamlineconnect' ),
+			'text'   => __( 'Streamline constructs fibre optic infrastructure supporting telecommunications, mining, rail, utilities and other critical networks. Our capability extends from civil and underground works through to cable installation, jointing, testing and commissioning.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your fibre network project', 'streamlineconnect' ),
 			'file'   => 'images/communications/panel-1.png',
 			'alt'    => __( 'Tracked machine laying cable from a large reel on red earth.', 'streamlineconnect' ),
 		),
 		array(
-			'title'  => __( 'Wireless infrastructure', 'streamlineconnect' ),
+			'title'  => __( 'Wireless Infrastructure', 'streamlineconnect' ),
 			'anchor' => 'wireless_infrastructure',
-			'text'   => __( 'We deliver site preparation, foundations, access tracks, fibre lead-ins and AC power, along with rigging and technical installation.
-
-Our technicians commission private LTE, microwave, radio and other wireless systems, and provide fault finding, optimisation and network upgrades for industrial and operational networks. On remote deployments, our civil and technical teams plan site access alongside foundations, fibre lead-ins and power connections, accounting for how technicians will reach equipment for inspection and servicing.', 'streamlineconnect' ),
+			'text'   => __( 'Streamline delivers wireless infrastructure for mobile, private LTE, microwave and radio networks. Our capability includes towers and masts, foundations, site infrastructure, equipment installation and the supporting services required to bring wireless sites into operation.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your wireless project', 'streamlineconnect' ),
 			'file'   => 'images/communications/panel-2.png',
 			'alt'    => __( 'Two people in high-visibility clothing working at a mast with antennas.', 'streamlineconnect' ),
 		),
 		array(
-			'title'  => __( 'Critical communications', 'streamlineconnect' ),
-			'anchor' => 'critical_communications',
-			'text'   => __( 'An interruption can affect work across a mine, rail corridor or utility site, including contact with crews in remote areas.
+			'title'  => __( 'Communications Power', 'streamlineconnect' ),
+			'anchor' => 'communications_power',
+			'text'   => __( 'Reliable communications depend on reliable power. Streamline delivers electrical and backup power systems for communications infrastructure, with redundancy designed around the operational criticality and availability requirements of the network.
 
-Our teams have installed communications infrastructure on live mine sites and rail corridors, working around existing services and restricted access. We deliver mine and rail communications, public safety systems and operational network upgrades, with access planned for the technicians who will inspect and maintain the equipment after handover.', 'streamlineconnect' ),
-			'link'   => __( 'Discuss your critical communications project', 'streamlineconnect' ),
-			'file'   => 'images/communications/panel-3.jpg',
-			'alt'    => __( 'A service vehicle on a mine site at sunrise, with a tower behind it.', 'streamlineconnect' ),
+Solutions can incorporate mains supply, DC systems, UPS, battery storage, standby generation and renewable or hybrid power where required.', 'streamlineconnect' ),
+			'link'   => __( 'Discuss your communications power project', 'streamlineconnect' ),
+			'file'   => 'images/communications/power.jpg',
+			'alt'    => __( 'A solar array beside a communications container and tower.', 'streamlineconnect' ),
 		),
 		array(
-			'title'  => __( 'Communications facilities', 'streamlineconnect' ),
+			'title'  => __( 'Network Installation & Integration', 'streamlineconnect' ),
+			'anchor' => 'network_installation_and_integration',
+			'text'   => __( 'Streamline installs, integrates and commissions communications equipment across new and existing networks. Our teams bring together radio, transmission, networking and supporting infrastructure to deliver complete operational systems.', 'streamlineconnect' ),
+			'link'   => __( 'Discuss your network installation project', 'streamlineconnect' ),
+			'file'   => 'images/communications/installation.jpg',
+			'alt'    => __( 'Communications equipment racks and overhead cable trays.', 'streamlineconnect' ),
+		),
+		array(
+			'title'  => __( 'Communications Facilities', 'streamlineconnect' ),
 			'anchor' => 'communications_facilities',
-			'text'   => __( 'We also manufacture the rooms that house communications and network equipment. At Embleton, we fabricate and fit out Communication Equipment Rooms and Modular Data Centres, including their power, cooling, security and monitoring systems.
-
-We also design and manufacture equipment shelters and remote communications facilities. On combined projects, our civil and communications teams deliver the supporting site works and network connections.', 'streamlineconnect' ),
+			'text'   => __( 'Streamline delivers Communication Equipment Rooms, shelters, network hubs and other facilities that house and support critical communications equipment. Facilities can incorporate power, cooling, fire, security and monitoring systems, integrated and tested before deployment.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your communications facility project', 'streamlineconnect' ),
 			'file'   => 'images/communications/panel-4.png',
-			'alt'    => __( 'A green modular equipment room on a concrete pad.', 'streamlineconnect' ),
+			'alt'    => __( 'A green communications equipment room on a remote site.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -253,8 +260,9 @@ function slc_seed_communications_images() {
 		'comms_hero_image'        => array( 'images/communications/hero.jpg', 'Communications hero, tower and crane' ),
 		'comms_service_1_image'   => array( 'images/communications/panel-1.png', 'Communications, fibre installation' ),
 		'comms_service_2_image'   => array( 'images/communications/panel-2.png', 'Communications, wireless mast' ),
-		'comms_service_3_image'   => array( 'images/communications/panel-3.jpg', 'Communications, mine site at sunrise' ),
-		'comms_service_4_image'   => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
+		'comms_service_3_image'   => array( 'images/communications/power.jpg', 'Communications, solar power' ),
+		'comms_service_4_image'   => array( 'images/communications/installation.jpg', 'Communications, equipment racks' ),
+		'comms_service_5_image'   => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
 		'comms_remote_image'      => array( 'images/communications/remote.jpg', 'Communications, excavator on remote ground' ),
 	);
 
@@ -292,8 +300,9 @@ function slc_seed_communications_panels() {
 	$assets = array(
 		'comms_service_1_image' => array( 'images/communications/panel-1.png', 'Communications, fibre installation' ),
 		'comms_service_2_image' => array( 'images/communications/panel-2.png', 'Communications, wireless mast' ),
-		'comms_service_3_image' => array( 'images/communications/panel-3.jpg', 'Communications, mine site at sunrise' ),
-		'comms_service_4_image' => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
+		'comms_service_3_image' => array( 'images/communications/power.jpg', 'Communications, solar power' ),
+		'comms_service_4_image' => array( 'images/communications/installation.jpg', 'Communications, equipment racks' ),
+		'comms_service_5_image' => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
 	);
 
 	$ready = true;
@@ -307,4 +316,104 @@ function slc_seed_communications_panels() {
 	if ( $ready ) {
 		update_option( 'slc_communications_panels_seeded', '1', false );
 	}
+}
+
+/**
+ * Bring saved Communications copy and photographs in line with the current WIP frame.
+ *
+ * Critical communications leaves, and the equipment room moves to the fifth panel.
+ * A photograph moves only when that position still uses the previous theme file.
+ * Runs once.
+ */
+function slc_apply_communications_wip_frame() {
+	if ( '1' === get_option( 'slc_communications_wip_frame' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_communications_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id   = $page->ID;
+	$copy = array(
+		array(
+			'comms_standfirst',
+			'Streamline has invested in the crews, specialist plant and technicians that put communications networks into service. We construct fibre routes and wireless sites, install equipment, and test and commission.',
+			'Streamline designs and constructs the infrastructure that keeps critical communications networks connected and powered. From fibre and wireless infrastructure through to network equipment, electrical systems and commissioning, our teams bring together the site and network capability needed to put communications into service.',
+		),
+		array( 'comms_jump_1', 'Solutions', 'Communications Solutions' ),
+		array( 'comms_jump_2', 'How we deliver', 'Communications Projects' ),
+		array( 'comms_jump_3', 'Why Streamline', 'How We Deliver' ),
+		array( 'comms_service_1_title', 'Fibre networks', 'Fibre Networks' ),
+		array(
+			'comms_service_1_text',
+			'Long-haul fibre installation has been central to Streamline\'s business for years. Our cable ploughs, rock saws and directional drills give crews practical options as terrain and route conditions change. On remote routes, access to different work areas and the logistics of moving plant also influence the construction approach. We install the fibre and provide OTDR and power meter testing through commissioning. Our work covers backbone routes, local access networks, expansions, upgrades and remediation, including networks serving mining, utility and industrial operations.',
+			'Streamline constructs fibre optic infrastructure supporting telecommunications, mining, rail, utilities and other critical networks. Our capability extends from civil and underground works through to cable installation, jointing, testing and commissioning.',
+		),
+		array( 'comms_service_2_title', 'Wireless infrastructure', 'Wireless Infrastructure' ),
+		array(
+			'comms_service_2_text',
+			'We deliver site preparation, foundations, access tracks, fibre lead-ins and AC power, along with rigging and technical installation. Our technicians commission private LTE, microwave, radio and other wireless systems, and provide fault finding, optimisation and network upgrades for industrial and operational networks. On remote deployments, our civil and technical teams plan site access alongside foundations, fibre lead-ins and power connections, accounting for how technicians will reach equipment for inspection and servicing.',
+			'Streamline delivers wireless infrastructure for mobile, private LTE, microwave and radio networks. Our capability includes towers and masts, foundations, site infrastructure, equipment installation and the supporting services required to bring wireless sites into operation.',
+		),
+		array( 'comms_service_3_title', 'Critical communications', 'Communications Power' ),
+		array(
+			'comms_service_3_text',
+			'An interruption can affect work across a mine, rail corridor or utility site, including contact with crews in remote areas. Our teams have installed communications infrastructure on live mine sites and rail corridors, working around existing services and restricted access. We deliver mine and rail communications, public safety systems and operational network upgrades, with access planned for the technicians who will inspect and maintain the equipment after handover.',
+			'Reliable communications depend on reliable power. Streamline delivers electrical and backup power systems for communications infrastructure, with redundancy designed around the operational criticality and availability requirements of the network. Solutions can incorporate mains supply, DC systems, UPS, battery storage, standby generation and renewable or hybrid power where required.',
+		),
+		array( 'comms_service_3_link', 'Discuss your critical communications project', 'Discuss your communications power project' ),
+		array( 'comms_service_3_alt', 'A service vehicle on a mine site at sunrise, with a tower behind it.', 'A solar array beside a communications container and tower.' ),
+		array( 'comms_service_4_title', 'Communications facilities', 'Network Installation & Integration' ),
+		array(
+			'comms_service_4_text',
+			'We also manufacture the rooms that house communications and network equipment. At Embleton, we fabricate and fit out Communication Equipment Rooms and Modular Data Centres, including their power, cooling, security and monitoring systems. We also design and manufacture equipment shelters and remote communications facilities. On combined projects, our civil and communications teams deliver the supporting site works and network connections.',
+			'Streamline installs, integrates and commissions communications equipment across new and existing networks. Our teams bring together radio, transmission, networking and supporting infrastructure to deliver complete operational systems.',
+		),
+		array( 'comms_service_4_link', 'Discuss your communications facility project', 'Discuss your network installation project' ),
+		array( 'comms_service_4_alt', 'A green modular equipment room on a concrete pad.', 'Communications equipment racks and overhead cable trays.' ),
+		array(
+			'comms_remote_body',
+			'On mine sites and rail corridors, our crews account for difficult ground, restricted access and existing services when selecting plant and construction methods. Where site conditions require a change, clients deal directly with the people directing the work about its effect on access, equipment and programme. When requirements change, clients can speak directly with experienced people who understand the site and can explain what needs to happen next.',
+			'Streamline delivers infrastructure across metropolitan, regional and remote Australia, from capital cities and regional centres to traditional communities and some of the country\'s most remote operating environments. Our extensive remote experience means we understand the additional challenges that distance, access, logistics and limited local resources can bring. Wherever the project is located, we bring the people, equipment and practical delivery experience needed to work safely and effectively in the conditions on the ground.',
+		),
+		array( 'comms_remote_link', 'Explore our capability', 'See how we deliver' ),
+	);
+	foreach ( $copy as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	$remote = (string) get_post_meta( $id, 'comms_remote_url', true );
+	if ( '/capabilities/' === $remote || '/capabilities' === untrailingslashit( $remote ) || ( '' !== $remote && substr( untrailingslashit( $remote ), -13 ) === '/capabilities' ) ) {
+		update_field( 'comms_remote_url', '#how_we_deliver', $id );
+	}
+
+	$sunrise = (int) slc_import_theme_asset( 'images/communications/panel-3.jpg', 'Communications, mine site at sunrise' );
+	$room    = (int) slc_import_theme_asset( 'images/communications/panel-4.png', 'Communications, equipment room' );
+	$power   = (int) slc_import_theme_asset( 'images/communications/power.jpg', 'Communications, solar power' );
+	$racks   = (int) slc_import_theme_asset( 'images/communications/installation.jpg', 'Communications, equipment racks' );
+	$panel_3 = (int) get_post_meta( $id, 'comms_service_3_image', true );
+	$panel_4 = (int) get_post_meta( $id, 'comms_service_4_image', true );
+	$panel_5 = (int) get_post_meta( $id, 'comms_service_5_image', true );
+
+	if ( $sunrise && $power && $panel_3 === $sunrise ) {
+		update_field( 'comms_service_3_image', $power, $id );
+	}
+	if ( $room && $racks && $panel_4 === $room ) {
+		if ( ! $panel_5 ) {
+			update_field( 'comms_service_5_image', $room, $id );
+		}
+		update_field( 'comms_service_4_image', $racks, $id );
+	}
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	if ( $settings ) {
+		$menu = (string) get_post_meta( $settings, 'menu_1_link_3_url', true );
+		if ( false !== strpos( $menu, '#critical_communications' ) ) {
+			update_field( 'menu_1_link_3_url', str_replace( '#critical_communications', '', $menu ), $settings );
+		}
+	}
+
+	update_option( 'slc_communications_wip_frame', '1', false );
 }

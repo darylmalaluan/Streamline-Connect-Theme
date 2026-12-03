@@ -218,7 +218,7 @@ function slc_capability_menu() {
 					),
 					array(
 						'label' => __( 'Critical Communications', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/communications-infrastructure/#critical_communications' ),
+						'url'   => slc_url( '/capabilities/communications-infrastructure/' ),
 					),
 					array(
 						'label' => __( 'Communications Facilities', 'streamlineconnect' ),
