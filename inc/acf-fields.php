@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '54';
+	$version  = '55';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -219,7 +219,7 @@ function slc_collect_fields( $scope ) {
 				'label' => $item['label'],
 				'type'  => 'tab',
 			);
-			if ( 'Not shown on the page' !== $item['label'] && 'case' !== $scope && 'projects' !== $scope ) {
+			if ( 'Not shown on the page' !== $item['label'] && 'case' !== $scope && 'projects' !== $scope && ! ( 'home' === $scope && 'Projects' === $item['label'] ) ) {
 				$slug     = sanitize_key( $item['scope'] . '_' . $item['label'] );
 				$fields[] = array(
 					'key'       => 'field_slc_preview_' . $slug,
