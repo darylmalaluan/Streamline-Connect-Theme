@@ -37,7 +37,7 @@ get_header();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'modular_heading', __( 'Modular Infrastructure', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Streamline Connect designs and manufactures modular facilities for people, communications, computing and electrical infrastructure from our facility in Embleton, Western Australia. We integrate and test the required systems before dispatch, then transport, install and commission the modules on site. Where required, Streamline Connect can also deliver the supporting civil works and service connections, providing a complete end-to-end solution.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Streamline designs, manufactures and delivers modular infrastructure in Western Australia. By bringing design, manufacturing, integration, testing and site delivery together, we provide greater control from concept through to commissioning.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'modular_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
@@ -46,14 +46,17 @@ get_header();
 							<li><a href="<?php echo esc_url( $jump['url'] ); ?>"><?php echo esc_html( $jump['label'] ); ?><?php slc_icon( 'arrow.svg' ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="btn btn--block" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'modular_hero_button', __( 'Discuss your modular project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
 				</nav>
 			</div>
 		</div>
 	</section>
 
-	<section class="modular-accordion-section" id="modular_facilities" aria-label="<?php esc_attr_e( 'Modular facilities', 'streamlineconnect' ); ?>">
+	<section class="modular-accordion-section" id="modular_solutions" aria-labelledby="modular_solutions_heading">
 		<div class="wrap">
+			<div class="section-intro">
+				<h2 class="section-heading" id="modular_solutions_heading" tabindex="-1"><?php echo slc_inline( 'modular_solutions_heading', __( 'Modular Solutions', 'streamlineconnect' ) ); ?></h2>
+				<div><?php echo slc_rich( 'modular_solutions_intro', __( 'From critical equipment rooms and data centres to remote facilities and electrical infrastructure, our modular solutions are designed, manufactured and tested in Western Australia.', 'streamlineconnect' ) ); ?></div>
+			</div>
 			<div class="modular-accordion" data-modular-accordion>
 				<?php foreach ( slc_modular_rows() as $index => $row ) : ?>
 					<?php $slc_open = 0 === $index; ?>
@@ -93,7 +96,20 @@ get_header();
 		</div>
 	</section>
 
-	<section class="modular-embleton" id="manufactured_at_embleton" aria-labelledby="modular_embleton_heading">
+	<section class="section section--grey modular-zer" id="zero_emission_rooms" aria-labelledby="modular_zer_heading">
+		<div class="wrap">
+			<p class="modular-zer-label"><?php echo esc_html( slc_plain( 'modular_zer_label', __( 'Zero Emission Rooms', 'streamlineconnect' ) ) ); ?></p>
+			<div class="section-intro">
+				<h2 class="section-heading" id="modular_zer_heading" tabindex="-1"><?php echo slc_inline( 'modular_zer_heading', __( 'Off-grid facilities without dependence on<br>diesel generation.', 'streamlineconnect' ) ); ?></h2>
+				<div><?php echo slc_rich( 'modular_zer_text', __( 'Developed by Streamline for our own remote operations, Zero Emission Rooms combine modular facilities with solar generation, battery storage and intelligent power management to operate without permanent mains power or a separate diesel generator.
+
+Available across a range of facility configurations, ZER provides a practical off-grid alternative for remote and operational sites.', 'streamlineconnect' ) ); ?></div>
+			</div>
+			<a class="text-link" href="<?php echo esc_url( slc_href( 'modular_zer_url', slc_url( '/products/facilities/#explore_our_facilities' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_zer_link', __( 'Explore Zero Emission Rooms', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+		</div>
+	</section>
+
+	<section class="modular-embleton" id="manufacturing" aria-labelledby="modular_embleton_heading">
 		<?php
 		echo slc_picture(
 			array(
@@ -108,10 +124,12 @@ get_header();
 		?>
 		<div class="modular-embleton-scrim" aria-hidden="true"></div>
 		<div class="wrap modular-embleton-body">
-			<h2 id="modular_embleton_heading"><?php echo slc_inline( 'modular_embleton_heading', __( 'Manufactured<br>at Embleton', 'streamlineconnect' ) ); ?></h2>
+			<h2 id="modular_embleton_heading"><?php echo slc_inline( 'modular_embleton_heading', __( 'Manufacturing', 'streamlineconnect' ) ); ?></h2>
 			<div class="modular-embleton-copy">
-				<div><?php echo slc_rich( 'modular_embleton_text', __( 'Streamline Connect\'s modular facilities are manufactured, fitted out and integrated at our Embleton facility in Western Australia. From the outset, we consider the internal layout, equipment interfaces, services, access, transport and the connections required at the final site. Where Streamline Connect is delivering the broader package, site preparation and civil works can progress in parallel with off-site manufacturing, including foundations, conduits and service connections. This helps reduce work on site and allows the facility to arrive ready for installation and final connection. Factory inspections and testing allow systems, equipment and interfaces to be verified before dispatch. For technical facilities such as Communication Equipment Rooms and Modular Data Centres, Factory Acceptance Testing can be completed against the agreed requirements before delivery. Streamline Connect then coordinates transport, installation, site connections, testing and commissioning to bring the completed facility into operation.', 'streamlineconnect' ) ); ?></div>
-				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'modular_embleton_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'modular_embleton_link', __( 'See how we manufacture and deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
+				<div><?php echo slc_rich( 'modular_embleton_text', __( 'Our modular infrastructure is manufactured, fitted out and integrated at our Embleton facility in Western Australia. Completing more work in a controlled environment improves quality, reduces site activity and allows systems to be tested before deployment.
+
+Customers can inspect their solution and participate in Factory Acceptance Testing before shipment. Once tested, Streamline can coordinate transport, installation and commissioning at site where required.', 'streamlineconnect' ) ); ?></div>
+				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'modular_embleton_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'modular_embleton_link', __( 'See how we manufacture and deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
 			</div>
 		</div>
 	</section>
@@ -120,7 +138,7 @@ get_header();
 		<div class="wrap">
 			<div class="section-intro">
 				<h2 class="section-heading" id="modular_projects" tabindex="-1"><?php echo slc_inline( 'modular_projects_heading', __( 'Modular projects', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore modular facilities Streamline Connect has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.', 'streamlineconnect' ) ); ?></div>
+				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore the modular infrastructure Streamline has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
 		<article class="project">
@@ -183,24 +201,12 @@ get_header();
 			<ol class="reason-grid">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
-						<p class="reason-index"><span aria-hidden="true">›</span> <?php echo esc_html( $reason['index'] ); ?></p>
+						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>
 						<h3><?php echo esc_html( $reason['title'] ); ?></h3>
 						<div><?php echo slc_rich( $reason['text_field'], $reason['text'] ); ?></div>
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<dl class="stats">
-				<?php foreach ( slc_stats() as $stat ) : ?>
-					<div>
-						<dt><?php echo esc_html( $stat['label'] ); ?></dt>
-						<dd>
-							<?php if ( '' !== $stat['prefix'] ) : ?><span class="stat-prefix"><?php echo esc_html( $stat['prefix'] ); ?></span><?php endif; ?>
-							<span class="stat-figure"><?php echo esc_html( $stat['figure'] ); ?></span>
-							<?php if ( '' !== $stat['suffix'] ) : ?><span class="stat-suffix"><?php echo esc_html( $stat['suffix'] ); ?></span><?php endif; ?>
-						</dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
 		</div>
 	</section>
 </main>

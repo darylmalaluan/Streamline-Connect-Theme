@@ -266,7 +266,7 @@ function slc_capability_menu() {
 					),
 					array(
 						'label' => __( 'Custom Modular Solutions', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/modular-infrastructure/#custom_modular_buildings' ),
+						'url'   => slc_url( '/capabilities/modular-infrastructure/#custom_modular_solutions' ),
 					),
 					array(
 						'label' => __( 'Zero Emission Rooms', 'streamlineconnect' ),

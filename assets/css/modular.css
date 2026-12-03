@@ -136,8 +136,26 @@
 
 /* Horizontal accordion of vertical panels. */
 
+.modular-accordion-section,
+.modular-zer,
+.modular-embleton {
+	scroll-margin-top: var(--space-6);
+}
+
 .modular-accordion-section {
 	padding: var(--section) 0;
+}
+
+.modular-zer-label {
+	color: var(--orange-500);
+	font-size: var(--text-md);
+	line-height: 1.5;
+	margin: 0 0 var(--space-8);
+	text-transform: uppercase;
+}
+
+.modular-zer .section-intro {
+	margin-bottom: var(--space-8);
 }
 
 .modular-accordion {
