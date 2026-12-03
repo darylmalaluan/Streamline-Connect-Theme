@@ -36,8 +36,8 @@ get_header();
 			</nav>
 			<div class="hero-copy">
 				<div class="hero-text">
-					<h1><?php echo slc_inline( 'facility_heading', __( 'Modular offices and<br>amenities for remote sites', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'facility_standfirst', __( 'The first people to use Streamline’s Zero Emission Rooms were our own crews. We needed offices and amenities that could operate without permanent mains power or a separate diesel generator. So we developed our own.', 'streamlineconnect' ) ); ?></div>
+					<h1><?php echo slc_inline( 'facility_heading', __( 'Modular facilities built<br>for people and operations', 'streamlineconnect' ) ); ?></h1>
+					<div class="hero-intro"><?php echo slc_rich( 'facility_standfirst', __( 'Off-grid and grid-connected solutions for remote and operational sites.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'Explore facilities', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'facility_jump_label', __( 'Explore facilities', 'streamlineconnect' ) ) ); ?></p>
@@ -54,9 +54,13 @@ get_header();
 
 	<section class="section facility-overview">
 		<div class="wrap facility-overview-row">
-			<div class="facility-overview-text"><?php echo slc_rich( 'facility_overview', __( 'Those facilities now serve other project teams too. Our Zero Emission Rooms (ZER) incorporate solar generation, battery storage and intelligent power management into site offices, crib rooms, respite spaces and ablution facilities.
+			<div class="facility-overview-text"><?php echo slc_rich( 'facility_overview', __( 'Streamline manufactures modular facilities for project and operational teams, including offices, crib rooms, ablutions, accommodation and customised solutions.
 
-Without a separate diesel generator, crews have a quieter environment for work and breaks, while site teams avoid the associated refuelling and routine engine servicing. Standard ZER configurations are available for hire or purchase, with customised options for different requirements.', 'streamlineconnect' ) ); ?></div>
+Facilities can be supplied for connection to existing site services or configured as Zero Emission Rooms, incorporating solar generation, battery storage and intelligent power management.
+
+The first people to use Streamline’s Zero Emission Rooms were our own crews.
+
+We needed offices and amenities that could be deployed without permanent mains power or a separate diesel generator, so we developed our own. That solution became ZER.', 'streamlineconnect' ) ); ?></div>
 			<?php
 			echo slc_picture(
 				array(
@@ -76,7 +80,7 @@ Without a separate diesel generator, crews have a quieter environment for work a
 		<div class="wrap">
 			<div class="section-intro">
 				<h2 class="section-heading" id="explore_our_facilities" tabindex="-1"><?php echo slc_inline( 'facility_explore_heading', __( 'Explore our facilities', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'facility_explore_intro', __( 'Browse the full range by application, power type and size, including our Zero Emission Rooms. From a single site office to amenities for a larger compound, you can choose facilities according to their intended use, occupancy and available services. For sites with suitable mains power, Streamline also manufactures grid-connected facilities. Layouts and fittings are tailored to their intended purpose, with associated electrical installations available through our teams.', 'streamlineconnect' ) ); ?></div>
+				<div><?php echo slc_rich( 'facility_explore_intro', __( 'Explore our range of modular facilities, with layouts and fit-outs tailored to your site, workforce and operational requirements.', 'streamlineconnect' ) ); ?></div>
 			</div>
 			<ul class="facility-cards">
 				<?php foreach ( slc_facilities_cards() as $card ) : ?>
@@ -149,10 +153,10 @@ Without a separate diesel generator, crews have a quieter environment for work a
 		echo slc_picture(
 			array(
 				'field'  => 'facility_built_image',
-				'file'   => 'images/facilities/built.jpg',
+				'file'   => 'images/facilities/built-yard.jpg',
 				'width'  => 1920,
 				'height' => 720,
-				'alt'    => slc_plain( 'facility_built_alt', __( 'Manufacturing bay for modular facilities.', 'streamlineconnect' ) ),
+				'alt'    => slc_plain( 'facility_built_alt', __( 'A Zero Emission Room and an Ora Banda Mining room in the yard outside the factory.', 'streamlineconnect' ) ),
 				'class'  => 'facility-built-photo',
 			)
 		);
@@ -161,7 +165,7 @@ Without a separate diesel generator, crews have a quieter environment for work a
 		<div class="wrap facility-built-copy">
 			<h2 id="facility_built_heading"><?php echo slc_inline( 'facility_built_heading', __( 'Built here.<br>Delivered with confidence.', 'streamlineconnect' ) ); ?></h2>
 			<div>
-				<div class="facility-built-text"><?php echo slc_rich( 'facility_built_body', __( 'We manufacture and fit out our facilities at Embleton, Western Australia. We incorporate the specified interiors and electrical systems before dispatch, with the remaining site requirements established for installation.', 'streamlineconnect' ) ); ?></div>
+				<div class="facility-built-text"><?php echo slc_rich( 'facility_built_body', __( 'We manufacture and fit out our modular facilities in Western Australia, completing electrical, mechanical and other integrated systems before they leave our facility. This reduces work on site and provides greater control over quality before delivery.', 'streamlineconnect' ) ); ?></div>
 				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'facility_built_url', slc_url( '/capabilities/modular-infrastructure/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'facility_built_link', __( 'Explore our modular infrastructure capability', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
 			</div>
 		</div>
@@ -195,24 +199,12 @@ Without a separate diesel generator, crews have a quieter environment for work a
 			<ol class="reason-grid">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
-						<p class="reason-index"><span aria-hidden="true">›</span> <?php echo esc_html( $reason['index'] ); ?></p>
+						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>
 						<h3><?php echo esc_html( $reason['title'] ); ?></h3>
 						<div><?php echo slc_rich( $reason['text_field'], $reason['text'] ); ?></div>
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<dl class="stats">
-				<?php foreach ( slc_stats() as $stat ) : ?>
-					<div>
-						<dt><?php echo esc_html( $stat['label'] ); ?></dt>
-						<dd>
-							<?php if ( '' !== $stat['prefix'] ) : ?><span class="stat-prefix"><?php echo esc_html( $stat['prefix'] ); ?></span><?php endif; ?>
-							<span class="stat-figure"><?php echo esc_html( $stat['figure'] ); ?></span>
-							<?php if ( '' !== $stat['suffix'] ) : ?><span class="stat-suffix"><?php echo esc_html( $stat['suffix'] ); ?></span><?php endif; ?>
-						</dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
 		</div>
 	</section>
 </main>

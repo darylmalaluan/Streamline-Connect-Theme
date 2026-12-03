@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'slc_prepare_facilities_page', 25 );
 add_action( 'acf/init', 'slc_seed_facilities_images', 40 );
+add_action( 'acf/init', 'slc_apply_facilities_wip_frame', 43 );
 
 /**
  * The Facilities page, under Products.
@@ -84,8 +85,8 @@ function slc_facilities_field_catalog() {
 	$add( 'text', 'facility_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'facility_breadcrumb_parent', 'Breadcrumb parent', 'Products' );
 	$add( 'text', 'facility_breadcrumb_current', 'Breadcrumb current', 'Facilities' );
-	$add( 'wysiwyg', 'facility_heading', 'Heading', 'Modular offices and<br>amenities for remote sites', 'inline' );
-	$add( 'wysiwyg', 'facility_standfirst', 'Standfirst', 'The first people to use Streamline’s Zero Emission Rooms were our own crews. We needed offices and amenities that could operate without permanent mains power or a separate diesel generator. So we developed our own.' );
+	$add( 'wysiwyg', 'facility_heading', 'Heading', 'Modular facilities built<br>for people and operations', 'inline' );
+	$add( 'wysiwyg', 'facility_standfirst', 'Standfirst', 'Off-grid and grid-connected solutions for remote and operational sites.' );
 	$add( 'text', 'facility_jump_label', 'Jump panel label', 'Explore facilities' );
 	foreach ( slc_facilities_jump_defaults() as $index => $jump ) {
 		$add( 'text', 'facility_jump_' . ( $index + 1 ), 'Jump link ' . ( $index + 1 ), $jump['label'] );
@@ -93,15 +94,19 @@ function slc_facilities_field_catalog() {
 	$add( 'text', 'facility_hero_button', 'Hero button', 'Discuss your facilities project' );
 
 	$add( 'tab', '', 'Facility overview' );
-	$add( 'wysiwyg', 'facility_overview', 'Overview', 'Those facilities now serve other project teams too. Our Zero Emission Rooms (ZER) incorporate solar generation, battery storage and intelligent power management into site offices, crib rooms, respite spaces and ablution facilities.
+	$add( 'wysiwyg', 'facility_overview', 'Overview', 'Streamline manufactures modular facilities for project and operational teams, including offices, crib rooms, ablutions, accommodation and customised solutions.
 
-Without a separate diesel generator, crews have a quieter environment for work and breaks, while site teams avoid the associated refuelling and routine engine servicing. Standard ZER configurations are available for hire or purchase, with customised options for different requirements.' );
+Facilities can be supplied for connection to existing site services or configured as Zero Emission Rooms, incorporating solar generation, battery storage and intelligent power management.
+
+The first people to use Streamline’s Zero Emission Rooms were our own crews.
+
+We needed offices and amenities that could be deployed without permanent mains power or a separate diesel generator, so we developed our own. That solution became ZER.' );
 	$add( 'image', 'facility_logo', 'Zero Emission Rooms logo', '', 'basic', 'Shown beside the overview.' );
 	$add( 'text', 'facility_logo_alt', 'Logo description', 'Zero Emission Rooms' );
 
 	$add( 'tab', '', 'Facility cards' );
 	$add( 'wysiwyg', 'facility_explore_heading', 'Heading', 'Explore our facilities', 'inline' );
-	$add( 'wysiwyg', 'facility_explore_intro', 'Intro', 'Browse the full range by application, power type and size, including our Zero Emission Rooms. From a single site office to amenities for a larger compound, you can choose facilities according to their intended use, occupancy and available services. For sites with suitable mains power, Streamline also manufactures grid-connected facilities. Layouts and fittings are tailored to their intended purpose, with associated electrical installations available through our teams.' );
+	$add( 'wysiwyg', 'facility_explore_intro', 'Intro', 'Explore our range of modular facilities, with layouts and fit-outs tailored to your site, workforce and operational requirements.' );
 	foreach ( slc_facilities_card_defaults() as $index => $card ) {
 		$n = $index + 1;
 		$add( 'image', "facility_card_{$n}_image", $card['title'] . ' photograph' );
@@ -129,10 +134,10 @@ Without a separate diesel generator, crews have a quieter environment for work a
 	$add( 'text', 'facility_projects_url', 'Section button link', '/projects/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Facility built' );
-	$add( 'image', 'facility_built_image', 'Photograph', '', 'basic', 'Factory photograph behind the statement.' );
-	$add( 'text', 'facility_built_alt', 'Photograph description', 'Manufacturing bay for modular facilities.' );
+	$add( 'image', 'facility_built_image', 'Photograph', '', 'basic', 'Finished rooms in the yard behind the statement.' );
+	$add( 'text', 'facility_built_alt', 'Photograph description', 'A Zero Emission Room and an Ora Banda Mining room in the yard outside the factory.' );
 	$add( 'wysiwyg', 'facility_built_heading', 'Heading', 'Built here.<br>Delivered with confidence.', 'inline' );
-	$add( 'wysiwyg', 'facility_built_body', 'Body', 'We manufacture and fit out our facilities at Embleton, Western Australia. We incorporate the specified interiors and electrical systems before dispatch, with the remaining site requirements established for installation.' );
+	$add( 'wysiwyg', 'facility_built_body', 'Body', 'We manufacture and fit out our modular facilities in Western Australia, completing electrical, mechanical and other integrated systems before they leave our facility. This reduces work on site and provides greater control over quality before delivery.' );
 	$add( 'text', 'facility_built_link', 'Link label', 'Explore our modular infrastructure capability' );
 	$add( 'text', 'facility_built_url', 'Link', '/capabilities/modular-infrastructure/', 'basic', 'Path or full URL.' );
 
@@ -195,7 +200,7 @@ function slc_facilities_card_defaults() {
 		array(
 			'title'  => __( 'Site offices', 'streamlineconnect' ),
 			'anchor' => 'site_offices',
-			'text'   => __( 'A dedicated space for supervisors, project administration, and team briefings, with layouts suited to the people and equipment that use it.', 'streamlineconnect' ),
+			'text'   => __( 'Practical workspaces configured around your team, equipment and site requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Explore site offices', 'streamlineconnect' ),
 			'url'    => '#site_offices',
 			'file'   => 'images/facilities/offices.png',
@@ -204,47 +209,29 @@ function slc_facilities_card_defaults() {
 		array(
 			'title'  => __( 'Crib rooms', 'streamlineconnect' ),
 			'anchor' => 'crib_rooms',
-			'text'   => __( 'Space for meals and breaks, with layouts and fittings suited to the number of people using the room.', 'streamlineconnect' ),
+			'text'   => __( 'Comfortable spaces for meals and breaks, configured to suit crew numbers and site requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Explore crib rooms', 'streamlineconnect' ),
 			'url'    => '#crib_rooms',
 			'file'   => 'images/facilities/crib.png',
 			'alt'    => __( 'A crib room with tables and chairs.', 'streamlineconnect' ),
 		),
 		array(
-			'title'  => __( 'Respite rooms', 'streamlineconnect' ),
-			'anchor' => 'respite_rooms',
-			'text'   => __( 'Comfortable spaces for rest and recovery away from outside activity, especially during long shifts at remote sites.', 'streamlineconnect' ),
-			'link'   => __( 'Explore respite rooms', 'streamlineconnect' ),
-			'url'    => '#respite_rooms',
-			'file'   => 'images/facilities/respite.png',
-			'alt'    => __( 'An open respite room with a pale floor.', 'streamlineconnect' ),
-		),
-		array(
 			'title'  => __( 'Ablution facilities', 'streamlineconnect' ),
 			'anchor' => 'ablution_facilities',
-			'text'   => __( 'Toilets and wash facilities, with water supply, wastewater arrangements and servicing access considered alongside the room itself.', 'streamlineconnect' ),
+			'text'   => __( 'Toilet, shower and wash facilities configured to suit workforce numbers and available site services.', 'streamlineconnect' ),
 			'link'   => __( 'Explore ablution facilities', 'streamlineconnect' ),
 			'url'    => '#ablution_facilities',
 			'file'   => 'images/facilities/ablution.png',
 			'alt'    => __( 'The interior of an ablution block.', 'streamlineconnect' ),
 		),
 		array(
-			'title'  => __( 'Accommodation', 'streamlineconnect' ),
-			'anchor' => 'accommodation',
-			'text'   => __( 'Modular accommodation gives project crews a place to sleep on remote and operational sites. Rooms are planned around the number of people, the shift pattern and the services available, including power, water and waste. Layouts can be paired with offices, crib rooms and ablutions so a crew compound is delivered together.', 'streamlineconnect' ),
-			'link'   => __( 'Discuss accommodation', 'streamlineconnect' ),
-			'url'    => '/contact/?capability=facilities',
-			'file'   => 'images/facilities/respite.png',
-			'alt'    => __( 'An open modular room with a pale floor.', 'streamlineconnect' ),
-		),
-		array(
-			'title'  => __( 'Custom Facilities', 'streamlineconnect' ),
+			'title'  => __( 'Custom facilities', 'streamlineconnect' ),
 			'anchor' => 'custom_facilities',
-			'text'   => __( 'Some sites need a layout, size or fitting that a standard module does not provide. Streamline designs custom facilities around the people, equipment and services they have to accommodate, including connected modules for a larger compound. The arrangement is settled before manufacture so the building arrives configured for its destination.', 'streamlineconnect' ),
-			'link'   => __( 'Discuss a custom facility', 'streamlineconnect' ),
-			'url'    => '/contact/?capability=facilities',
-			'file'   => 'images/modular/panel-4.jpg',
-			'alt'    => __( 'A custom modular building on a remote site.', 'streamlineconnect' ),
+			'text'   => __( 'Modular facilities configured around a specific operational, workforce and site requirements.', 'streamlineconnect' ),
+			'link'   => __( 'Explore custom facilities', 'streamlineconnect' ),
+			'url'    => '#custom_facilities',
+			'file'   => 'images/facilities/custom.jpg',
+			'alt'    => __( 'A white modular facility with a door and a screened window.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -288,10 +275,10 @@ function slc_seed_facilities_images() {
 		'facility_logo'          => array( 'images/facilities/zer-logo.svg', 'Zero Emission Rooms logo' ),
 		'facility_card_1_image'  => array( 'images/facilities/offices.png', 'Facilities, site office' ),
 		'facility_card_2_image'  => array( 'images/facilities/crib.png', 'Facilities, crib room' ),
-		'facility_card_3_image'  => array( 'images/facilities/respite.png', 'Facilities, respite room' ),
-		'facility_card_4_image'  => array( 'images/facilities/ablution.png', 'Facilities, ablution block' ),
+		'facility_card_3_image'  => array( 'images/facilities/ablution.png', 'Facilities, ablution block' ),
+		'facility_card_4_image'  => array( 'images/facilities/custom.jpg', 'Facilities, custom facility' ),
 		'facility_project_image' => array( 'images/facilities/project.jpg', 'Facilities, Pilbara Zero Emission Rooms' ),
-		'facility_built_image'   => array( 'images/facilities/built.jpg', 'Facilities, Embleton manufacturing' ),
+		'facility_built_image'   => array( 'images/facilities/built-yard.jpg', 'Facilities, finished rooms in the yard' ),
 	);
 
 	$ready = true;
@@ -309,5 +296,53 @@ function slc_seed_facilities_images() {
 
 	if ( $ready ) {
 		update_option( 'slc_facilities_images_seeded', '1', false );
+	}
+}
+
+/**
+ * Point the saved Facilities photographs at the current WIP frame.
+ *
+ * Card three was the respite room and card four was the ablution block.
+ * The frame keeps ablution in the third place and uses a custom facility
+ * for the fourth. The Built here photograph becomes the two finished rooms
+ * in the yard. Runs once, and only replaces those earlier theme photographs.
+ */
+function slc_apply_facilities_wip_frame() {
+	if ( '1' === get_option( 'slc_facilities_wip_frame' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$page = slc_facilities_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$respite  = (int) slc_import_theme_asset( 'images/facilities/respite.png', 'Facilities, respite room' );
+	$ablution = (int) slc_import_theme_asset( 'images/facilities/ablution.png', 'Facilities, ablution block' );
+	$custom   = (int) slc_import_theme_asset( 'images/facilities/custom.jpg', 'Facilities, custom facility' );
+	$old_yard = (int) slc_import_theme_asset( 'images/facilities/built.jpg', 'Facilities, Embleton manufacturing' );
+	$yard     = (int) slc_import_theme_asset( 'images/facilities/built-yard.jpg', 'Facilities, finished rooms in the yard' );
+	if ( ! $ablution || ! $custom || ! $yard ) {
+		return;
+	}
+
+	$id    = $page->ID;
+	$ready = true;
+	$card3 = (int) get_post_meta( $id, 'facility_card_3_image', true );
+	$card4 = (int) get_post_meta( $id, 'facility_card_4_image', true );
+	$built = (int) get_post_meta( $id, 'facility_built_image', true );
+
+	if ( $respite && $card3 === $respite && ! update_field( 'facility_card_3_image', $ablution, $id ) ) {
+		$ready = false;
+	}
+	if ( ( ! $card4 || ( $ablution && $card4 === $ablution ) ) && ! update_field( 'facility_card_4_image', $custom, $id ) ) {
+		$ready = false;
+	}
+	if ( $old_yard && $built === $old_yard && ! update_field( 'facility_built_image', $yard, $id ) ) {
+		$ready = false;
+	}
+
+	if ( $ready ) {
+		update_option( 'slc_facilities_wip_frame', '1', false );
 	}
 }

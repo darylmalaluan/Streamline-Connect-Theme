@@ -339,7 +339,7 @@ function slc_products_menu() {
 					),
 					array(
 						'label' => __( 'Accommodation', 'streamlineconnect' ),
-						'url'   => slc_url( '/products/facilities/#accommodation' ),
+						'url'   => slc_url( '/products/facilities/' ),
 					),
 					array(
 						'label' => __( 'Custom Facilities', 'streamlineconnect' ),

@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '53';
+	$version  = '54';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -1489,7 +1489,7 @@ function slc_section_preview_field( $field ) {
 		return $field;
 	}
 
-	$url = get_theme_file_uri( 'assets/images/admin/' . $slug . '.png' );
+	$url = add_query_arg( 'v', (string) filemtime( $path ), get_theme_file_uri( 'assets/images/admin/' . $slug . '.png' ) );
 	$field['label']   = __( 'Section Screenshot', 'streamlineconnect' );
 	$field['message'] = '<img src="' . esc_url( $url ) . '" alt="' . esc_attr__( 'Section screenshot', 'streamlineconnect' ) . '">';
 
