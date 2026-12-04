@@ -11,7 +11,6 @@ get_header();
 
 $slc_cards = slc_story_cards();
 $slc_links = slc_story_links();
-$slc_total = count( $slc_cards );
 ?>
 <main id="main">
 	<!-- Hero: shared header stays above this. Photograph, navy scrim, breadcrumb, and headline. No jump panel. -->
@@ -42,54 +41,62 @@ $slc_total = count( $slc_cards );
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'story_heading', __( 'Our Story', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'story_standfirst', __( 'Tony Farrell and Nick Jenkins had seen how far project managers could be from the crews doing the work. A client needed an answer, but that answer might have to pass through several layers of contractors before it came back.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'story_standfirst', __( 'Streamline Connect was established in 2018 with a clear ambition: to build a broader infrastructure business capable of delivering the communications networks and critical infrastructure required by modern industry.', 'streamlineconnect' ) ); ?></div>
 				</div>
 			</div>
 		</div>
 	</section>
-	<!-- Story carousel. Desktop shows two cards and moves one card at a time. -->
-	<section class="section story-carousel" data-story-carousel aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Our story', 'streamlineconnect' ); ?>">
+	<section class="section story-rows" aria-label="<?php esc_attr_e( 'Our story', 'streamlineconnect' ); ?>">
 		<div class="wrap">
-			<div class="story-viewport">
-				<ul class="story-track">
-					<?php foreach ( $slc_cards as $card ) : ?>
-						<li class="story-card">
+			<?php foreach ( $slc_cards as $index => $card ) : ?>
+				<article class="story-row<?php echo ( 1 === $index % 2 ) ? ' story-row--reverse' : ''; ?>">
+					<?php
+					echo slc_picture(
+						array(
+							'field'  => $card['image'],
+							'file'   => $card['file'],
+							'width'  => 892,
+							'height' => 596,
+							'alt'    => $card['alt'],
+							'class'  => 'story-row-photo',
+						)
+					);
+					?>
+					<div class="story-row-copy">
+						<p class="story-kicker"><?php echo esc_html( $card['kicker'] ); ?></p>
+						<h2><?php echo wp_kses( $card['title'], array( 'br' => array() ) ); ?></h2>
+						<?php if ( '' !== $card['lead'] ) : ?>
+							<p class="story-lead"><?php echo wp_kses( $card['lead'], array( 'br' => array(), 'em' => array(), 'strong' => array() ) ); ?></p>
+						<?php endif; ?>
+						<div class="story-row-text"><?php echo wp_kses_post( $card['text'] ); ?></div>
+					</div>
+				</article>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<section class="section section--navy" aria-labelledby="explore_streamline">
+		<div class="wrap">
+			<h2 class="section-heading story-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'story_links_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ul class="story-explore">
+				<?php foreach ( $slc_links as $link ) : ?>
+					<li>
+						<a class="story-explore-card" href="<?php echo esc_url( $link['url'] ); ?>">
 							<?php
 							echo slc_picture(
 								array(
-									'field'  => $card['image'],
-									'file'   => $card['file'],
-									'width'  => 892,
-									'height' => 500,
-									'alt'    => $card['alt'],
-									'class'  => 'story-card-photo',
+									'field'  => $link['image'],
+									'file'   => $link['file'],
+									'width'  => 824,
+									'height' => 548,
+									'alt'    => $link['alt'],
+									'class'  => 'story-explore-photo',
 								)
 							);
 							?>
-							<div class="story-card-text"><?php echo wp_kses_post( $card['text'] ); ?></div>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-			<div class="story-controls">
-				<p class="story-count" data-story-count aria-live="polite"><?php echo esc_html( sprintf( '1–%1$d / %2$d', min( 2, $slc_total ), $slc_total ) ); ?></p>
-				<div class="story-progress" aria-hidden="true"><span data-story-thumb></span></div>
-				<div class="story-nav">
-					<button class="story-arrow story-arrow--prev" type="button" data-story-prev disabled aria-label="<?php esc_attr_e( 'Previous', 'streamlineconnect' ); ?>"><?php slc_icon( 'arrow.svg' ); ?></button>
-					<button class="story-arrow" type="button" data-story-next aria-label="<?php esc_attr_e( 'Next', 'streamlineconnect' ); ?>"><?php slc_icon( 'arrow.svg' ); ?></button>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Three routes on from the story. -->
-	<section class="section section--navy story-links" aria-label="<?php esc_attr_e( 'Explore Streamline', 'streamlineconnect' ); ?>">
-		<div class="wrap">
-			<ul class="story-links-row">
-				<?php foreach ( $slc_links as $link ) : ?>
-					<li>
-						<a class="story-link" href="<?php echo esc_url( $link['url'] ); ?>">
-							<span class="story-link-icon"><?php slc_icon( $link['icon'] ); ?></span>
-							<div class="story-link-text"><?php echo wp_kses_post( $link['text'] ); ?></div>
+							<span class="story-explore-copy">
+								<span class="story-kicker"><?php echo esc_html( $link['kicker'] ); ?></span>
+								<span class="story-explore-title"><?php echo wp_kses( $link['title'], array( 'br' => array() ) ); ?></span>
+							</span>
 							<span class="text-link text-link--light"><?php echo esc_html( $link['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></span>
 						</a>
 					</li>
