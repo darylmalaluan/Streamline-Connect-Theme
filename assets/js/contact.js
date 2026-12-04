@@ -7,6 +7,12 @@
 	var typeField = form.querySelector("#enquiry-type");
 	var capability = form.querySelector("#capability");
 	var projectFields = form.querySelector("[data-contact-project]");
+	var fileFields = form.querySelector("[data-contact-file]");
+	var fileInput = form.querySelector("#resume");
+	var fileName = form.querySelector("[data-contact-file-name]");
+	var fileChoose = form.querySelector("[data-contact-choose]");
+	var fileRemove = form.querySelector("[data-contact-remove]");
+	var emptyLabel = fileName ? fileName.textContent : "No file chosen";
 	var routes = {
 		"/capabilities/communications-infrastructure/": "Communications infrastructure",
 		"/capabilities/power-and-energy/": "Power and energy",
@@ -38,15 +44,58 @@
 		});
 	}
 
-	function updateProjectFields() {
-		if (!projectFields || !typeField) {
-			return;
+	function showFile(file) {
+		if (fileName) {
+			fileName.textContent = file && file.name ? file.name : emptyLabel;
 		}
-		projectFields.hidden = typeField.value !== "Project enquiry";
+		if (fileRemove) {
+			fileRemove.hidden = !(file && file.name);
+		}
+	}
+
+	function clearFile() {
+		if (fileInput) {
+			fileInput.value = "";
+		}
+		showFile(null);
+	}
+
+	function updateEnquiryType() {
+		var value = typeField ? typeField.value : "";
+		if (projectFields) {
+			projectFields.hidden = value !== "Project enquiry";
+		}
+		if (fileFields) {
+			fileFields.hidden = value !== "Careers / Employment";
+		}
+		if (value !== "Careers / Employment") {
+			clearFile();
+		}
+		Array.prototype.forEach.call(form.querySelectorAll("[data-contact-helper]"), function (helper) {
+			helper.hidden = helper.getAttribute("data-contact-helper") !== (value === "Careers / Employment" ? "careers" : "default");
+		});
 	}
 
 	if (typeField) {
-		typeField.addEventListener("change", updateProjectFields);
+		typeField.addEventListener("change", updateEnquiryType);
+	}
+
+	if (fileChoose && fileInput) {
+		fileChoose.addEventListener("click", function () {
+			fileInput.click();
+		});
+	}
+
+	if (fileInput) {
+		fileInput.addEventListener("change", function () {
+			showFile(fileInput.files && fileInput.files[0]);
+		});
+	}
+
+	if (fileRemove) {
+		fileRemove.addEventListener("click", function () {
+			clearFile();
+		});
 	}
 
 	var params = new URLSearchParams(window.location.search);
@@ -70,7 +119,7 @@
 		selectValue(capability, prefill);
 	}
 
-	updateProjectFields();
+	updateEnquiryType();
 
 	var submit = form.querySelector(".contact-submit");
 
@@ -83,7 +132,11 @@
 	}
 
 	form.addEventListener("change", syncSubmit);
-	document.addEventListener("wpcf7reset", syncSubmit);
+	document.addEventListener("wpcf7reset", function () {
+		clearFile();
+		updateEnquiryType();
+		syncSubmit();
+	});
 	document.addEventListener("wpcf7mailsent", syncSubmit);
 	syncSubmit();
 })();

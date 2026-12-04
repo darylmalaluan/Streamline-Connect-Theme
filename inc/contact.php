@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_contact_page', 25 );
 add_action( 'init', 'slc_sync_contact_form', 30 );
 add_action( 'acf/init', 'slc_seed_contact_images', 40 );
+add_action( 'acf/init', 'slc_apply_contact_wip_frame', 43 );
 add_action( 'acf/init', 'slc_sync_contact_form', 50 );
 add_filter( 'wpcf7_autop_or_not', 'slc_contact_form_autop', 10, 2 );
 
@@ -120,11 +121,10 @@ function slc_contact_field_catalog() {
 	$add( 'text', 'contact_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'contact_breadcrumb_current', 'Breadcrumb current', 'Contact' );
 	$add( 'wysiwyg', 'contact_heading', 'Heading', 'Contact', 'inline' );
-	$add( 'wysiwyg', 'contact_standfirst', 'Standfirst', 'Whether you’re planning a project, contacting us as a supplier or making a general enquiry, you can reach Streamline here. Early project briefs are welcome.' );
+	$add( 'wysiwyg', 'contact_standfirst', 'Standfirst', 'Whether you have a project to discuss, want to work for us, are contacting us as a supplier or have a general enquiry, get in touch with the Streamline team.' );
 
 	$add( 'tab', '', 'Enquiry introduction' );
-	$add( 'wysiwyg', 'contact_intro_heading', 'Heading', 'Let’s talk about the job', 'inline' );
-	$add( 'wysiwyg', 'contact_intro_body', 'Body', 'Tell us a little about what you’re contacting us for.' );
+	$add( 'wysiwyg', 'contact_intro_heading', 'Heading', 'Get in touch', 'inline' );
 	$add( 'image', 'contact_intro_image', 'Photograph', '', 'basic', 'Photograph beside the enquiry form.' );
 	$add( 'text', 'contact_intro_alt', 'Photograph description', 'Streamline truck crane lifting equipment beside a solar-powered site container.' );
 
@@ -136,6 +136,12 @@ function slc_contact_field_catalog() {
 	$add( 'text', 'contact_label_timeframe', 'Timeframe label', 'Required timeframe (Optional)' );
 	$add( 'text', 'contact_label_enquiry', 'Enquiry label', 'Your enquiry (Required)' );
 	$add( 'text', 'contact_helper_enquiry', 'Enquiry helper', 'Tell us about your project or question, including any requirements or details you already have.' );
+	$add( 'text', 'contact_helper_careers', 'Careers enquiry helper', 'Tell us about the role you’re interested in, your experience and when you’re available.' );
+	$add( 'text', 'contact_label_resume', 'Resume label', 'Attach your resume (Optional)' );
+	$add( 'text', 'contact_helper_resume', 'Resume helper', 'PDF or Word document, up to 10 MB.' );
+	$add( 'text', 'contact_file_choose', 'Choose file label', 'Choose file' );
+	$add( 'text', 'contact_file_empty', 'No file label', 'No file chosen' );
+	$add( 'text', 'contact_file_remove', 'Remove file label', 'Remove' );
 	$add( 'text', 'contact_label_name', 'Name label', 'Name (Required)' );
 	$add( 'text', 'contact_label_company', 'Company label', 'Company (Optional)' );
 	$add( 'text', 'contact_label_email', 'Email label', 'Email (Required)' );
@@ -148,6 +154,7 @@ function slc_contact_field_catalog() {
 	$add( 'text', 'contact_error_required', 'Required field error', 'Please complete this field.' );
 	$add( 'text', 'contact_error_email', 'Email error', 'Enter a valid email address.' );
 	$add( 'text', 'contact_error_privacy', 'Privacy error', 'Please confirm that you have read the Privacy Policy.' );
+	$add( 'text', 'contact_error_file', 'File error', 'Please attach a PDF or Word document under 10 MB.' );
 
 	return $items;
 }
@@ -220,16 +227,27 @@ function slc_contact_form_markup() {
 		return '<div class="contact-field"><label>' . esc_html( slc_contact_copy( $label_key, $label ) ) . $control . '</label></div>';
 	};
 
-	$markup  = $field( 'contact_label_type', 'Enquiry type (Required)', '[select* enquiry-type id:enquiry-type class:contact-control "Project enquiry" "General enquiry" "Supplier enquiry" "Careers enquiry"]' );
+	$markup  = $field( 'contact_label_type', 'Enquiry type (Required)', '[select* enquiry-type id:enquiry-type class:contact-control "Project enquiry" "Careers / Employment" "Supplier enquiry" "General enquiry" "Accounts / Commercial"]' );
 	$markup .= '<div class="contact-project" data-contact-project>';
 	$markup .= $field( 'contact_label_capability', 'Capability, solution or product (Optional)', '[select capability id:capability class:contact-control include_blank ' . $capabilities . ']' );
-	$markup .= $field( 'contact_label_industry', 'Industry (Optional)', '[select industry id:industry class:contact-control include_blank ' . $industries . ']' );
-	$markup .= $field( 'contact_label_location', 'Site location (Optional)', '[text site-location id:site-location class:contact-control]' );
-	$markup .= $field( 'contact_label_timeframe', 'Required timeframe (Optional)', '[text timeframe id:timeframe class:contact-control]' );
+	$markup .= $field( 'contact_label_industry', 'Industry (Optional)', '[select industry id:industry class:contact-control first_as_label "Select industry." ' . $industries . ']' );
+	$markup .= $field( 'contact_label_location', 'Site location (Optional)', '[text site-location id:site-location class:contact-control placeholder "Suburb, region or project site."]' );
+	$markup .= $field( 'contact_label_timeframe', 'Required timeframe (Optional)', '[text timeframe id:timeframe class:contact-control placeholder "Target commencement or delivery date, if known."]' );
 	$markup .= '</div>';
 	$markup .= '<div class="contact-field"><label>' . esc_html( slc_contact_copy( 'contact_label_enquiry', 'Your enquiry (Required)' ) );
-	$markup .= '<span class="contact-helper">' . esc_html( slc_contact_copy( 'contact_helper_enquiry', 'Tell us about your project or question, including any requirements or details you already have.' ) ) . '</span>';
+	$markup .= '<span class="contact-helper" data-contact-helper="default">' . esc_html( slc_contact_copy( 'contact_helper_enquiry', 'Tell us about your project or question, including any requirements or details you already have.' ) ) . '</span>';
+	$markup .= '<span class="contact-helper" data-contact-helper="careers" hidden>' . esc_html( slc_contact_copy( 'contact_helper_careers', 'Tell us about the role you’re interested in, your experience and when you’re available.' ) ) . '</span>';
 	$markup .= '[textarea* enquiry id:enquiry class:contact-control]</label></div>';
+	$markup .= '<div class="contact-file" data-contact-file hidden>';
+	$markup .= '<label class="contact-label" for="resume">' . esc_html( slc_contact_copy( 'contact_label_resume', 'Attach your resume (Optional)' ) ) . '</label>';
+	$markup .= '<p class="contact-helper">' . esc_html( slc_contact_copy( 'contact_helper_resume', 'PDF or Word document, up to 10 MB.' ) ) . '</p>';
+	$markup .= '<div class="contact-file-row">';
+	$markup .= '<button class="contact-file-choose" type="button" data-contact-choose>' . esc_html( slc_contact_copy( 'contact_file_choose', 'Choose file' ) ) . '</button>';
+	$markup .= '<span class="contact-file-name" data-contact-file-name>' . esc_html( slc_contact_copy( 'contact_file_empty', 'No file chosen' ) ) . '</span>';
+	$markup .= '<button class="contact-file-remove" type="button" data-contact-remove hidden>' . esc_html( slc_contact_copy( 'contact_file_remove', 'Remove' ) ) . '</button>';
+	$markup .= '</div>';
+	$markup .= '[file resume limit:10485760 filetypes:pdf|doc|docx id:resume class:contact-file-input]';
+	$markup .= '</div>';
 	$markup .= '<div class="contact-pair">';
 	$markup .= $field( 'contact_label_name', 'Name (Required)', '[text* your-name akismet:author autocomplete:name id:your-name class:contact-control]' );
 	$markup .= $field( 'contact_label_company', 'Company (Optional)', '[text company autocomplete:organization id:company class:contact-control]' );
@@ -254,7 +272,10 @@ function slc_contact_form_messages() {
 		'mail_sent_ng'     => slc_contact_copy( 'contact_error', 'We couldn’t submit your enquiry. Please try again or contact us by phone or email.' ),
 		'invalid_required' => slc_contact_copy( 'contact_error_required', 'Please complete this field.' ),
 		'invalid_email'    => slc_contact_copy( 'contact_error_email', 'Enter a valid email address.' ),
-		'accept_terms'     => slc_contact_copy( 'contact_error_privacy', 'Please confirm that you have read the Privacy Policy.' ),
+		'accept_terms'             => slc_contact_copy( 'contact_error_privacy', 'Please confirm that you have read the Privacy Policy.' ),
+		'upload_failed'            => slc_contact_copy( 'contact_error_file', 'Please attach a PDF or Word document under 10 MB.' ),
+		'upload_file_type_invalid' => slc_contact_copy( 'contact_error_file', 'Please attach a PDF or Word document under 10 MB.' ),
+		'upload_file_too_large'    => slc_contact_copy( 'contact_error_file', 'Please attach a PDF or Word document under 10 MB.' ),
 	);
 }
 
@@ -315,7 +336,7 @@ function slc_sync_contact_form() {
 	$mail['sender']             = '[_site_title] <[_site_admin_email]>';
 	$mail['subject']            = '[enquiry-type] from [your-name]';
 	$mail['additional_headers'] = 'Reply-To: [your-name] <[your-email]>';
-	$mail['body']               = "Enquiry type: [enquiry-type]\nCapability, solution or product: [capability]\nIndustry: [industry]\nSite location: [site-location]\nRequired timeframe: [timeframe]\n\nEnquiry:\n[enquiry]\n\nName: [your-name]\nCompany: [company]\nEmail: [your-email]\nPhone: [phone]";
+	$mail['body']               = "Enquiry type: [enquiry-type]\nCapability, solution or product: [capability]\nIndustry: [industry]\nSite location: [site-location]\nRequired timeframe: [timeframe]\n\nEnquiry:\n[enquiry]\n\nResume: [resume]\n\nName: [your-name]\nCompany: [company]\nEmail: [your-email]\nPhone: [phone]";
 	$mail['exclude_blank']      = true;
 
 	$stored = $form->prop( 'messages' );
@@ -384,4 +405,34 @@ function slc_seed_contact_images() {
 	if ( $ready ) {
 		update_option( 'slc_contact_images_seeded', '1', false );
 	}
+}
+
+/**
+ * Bring saved Contact copy in line with the current WIP frame.
+ *
+ * The introduction sentence is removed. The hero and enquiry photographs stay.
+ * Runs once.
+ */
+function slc_apply_contact_wip_frame() {
+	if ( '1' === get_option( 'slc_contact_wip_frame' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_contact_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	slc_replace_saved_copy( $id, 'contact_standfirst', 'Whether you’re planning a project, contacting us as a supplier or making a general enquiry, you can reach Streamline here. Early project briefs are welcome.', 'Whether you have a project to discuss, want to work for us, are contacting us as a supplier or have a general enquiry, get in touch with the Streamline team.' );
+	slc_replace_saved_copy( $id, 'contact_intro_heading', 'Let’s talk about the job', 'Get in touch' );
+
+	if ( function_exists( 'acf_get_field' ) && function_exists( 'acf_delete_field' ) ) {
+		$field = acf_get_field( 'contact_intro_body' );
+		if ( is_array( $field ) && ! empty( $field['ID'] ) ) {
+			acf_delete_field( $field['ID'] );
+		}
+	}
+
+	update_option( 'slc_contact_wip_frame', '1', false );
 }

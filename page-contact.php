@@ -36,7 +36,7 @@ get_header();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'contact_heading', __( 'Contact', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'contact_standfirst', __( 'Whether you’re planning a project, contacting us as a supplier or making a general enquiry, you can reach Streamline here. Early project briefs are welcome.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'contact_standfirst', __( 'Whether you have a project to discuss, want to work for us, are contacting us as a supplier or have a general enquiry, get in touch with the Streamline team.', 'streamlineconnect' ) ); ?></div>
 				</div>
 			</div>
 		</div>
@@ -44,8 +44,7 @@ get_header();
 	<section class="section contact-enquiry" aria-labelledby="contact_intro_heading">
 		<div class="wrap contact-layout">
 			<div class="contact-intro">
-				<h2 class="section-heading" id="contact_intro_heading"><?php echo slc_inline( 'contact_intro_heading', __( 'Let’s talk about the job', 'streamlineconnect' ) ); ?></h2>
-				<div class="contact-intro-text"><?php echo slc_rich( 'contact_intro_body', __( 'Tell us a little about what you’re contacting us for.', 'streamlineconnect' ) ); ?></div>
+				<h2 class="section-heading" id="contact_intro_heading"><?php echo slc_inline( 'contact_intro_heading', __( 'Get in touch', 'streamlineconnect' ) ); ?></h2>
 				<?php
 				echo slc_picture(
 					array(
