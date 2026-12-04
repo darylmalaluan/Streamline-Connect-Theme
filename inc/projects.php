@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'slc_prepare_projects_page', 25 );
 add_action( 'acf/init', 'slc_seed_projects_image', 40 );
+add_action( 'acf/init', 'slc_apply_projects_wip_frame', 43 );
 
 /**
  * The Projects page.
@@ -77,12 +78,17 @@ function slc_projects_field_catalog() {
 	$add( 'text', 'projects_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'projects_breadcrumb_current', 'Breadcrumb current', 'Projects' );
 	$add( 'text', 'projects_heading', 'Heading', 'Projects' );
-	$add( 'wysiwyg', 'projects_intro', 'Introduction', 'From communications networks to power systems and modular facilities, see Streamline\'s experience on actual projects. These case studies cover the challenges clients faced, the work our teams undertook and what they delivered.' );
+	$add( 'wysiwyg', 'projects_intro', 'Introduction', 'Explore projects across communications, power and modular infrastructure, from metropolitan and regional sites to some of Australia’s most remote operating environments.' );
 	$add( 'image', 'projects_hero_image', 'Photograph' );
 	$add( 'text', 'projects_hero_alt', 'Photograph description', 'Modular buildings, a solar array, and a communications tower on red outback ground.' );
 
 	$add( 'tab', '', 'Listing cards' );
-	$add( 'text', 'projects_list_heading', 'Heading', 'Project case studies' );
+	$add( 'text', 'projects_list_heading', 'Heading', 'Our Projects' );
+	$add( 'text', 'projects_filter_all', 'All projects filter', 'All projects' );
+	$add( 'text', 'projects_filter_communications', 'Communications filter', 'Communications infrastructure' );
+	$add( 'text', 'projects_filter_power', 'Power filter', 'Power and energy' );
+	$add( 'text', 'projects_filter_modular', 'Modular filter', 'Modular infrastructure' );
+	$add( 'text', 'projects_filter_data', 'Data rooms filter', 'Data rooms' );
 	$add( 'text', 'projects_client_label', 'Client label', 'Client' );
 	$add( 'text', 'projects_region_label', 'Region label', 'Region' );
 	$add( 'text', 'projects_view_label', 'View label', 'View project' );
@@ -129,12 +135,28 @@ function slc_project_listing_cards() {
 
 		$client = slc_project_card_text( $project->ID, 'case_client' );
 		$region = slc_project_card_text( $project->ID, 'case_location' );
+		$labels = array();
+		$keys   = array();
+		if ( function_exists( 'slc_project_capability_names' ) ) {
+			foreach ( slc_project_capability_names( $project->ID ) as $name ) {
+				$key = slc_project_filter_key( $name );
+				if ( 'data room' === $key ) {
+					$key = 'data rooms';
+				}
+				if ( '' === $key ) {
+					continue;
+				}
+				$keys[]   = $key;
+				$labels[] = slc_project_filter_label( $name );
+			}
+		}
 
 		$cards[] = array(
 			'id'         => $project->ID,
 			'url'        => get_permalink( $project ),
 			'title'      => get_the_title( $project ),
-			'capability' => function_exists( 'slc_project_capability_names' ) ? implode( ' / ', slc_project_capability_names( $project->ID ) ) : '',
+			'capability' => implode( ' / ', $labels ),
+			'filters'    => array_values( array_unique( $keys ) ),
 			'client'     => '' !== $client ? $client : __( 'Company name', 'streamlineconnect' ),
 			'region'     => '' !== $region ? $region : __( 'Project location', 'streamlineconnect' ),
 			'image'      => $image,
@@ -168,4 +190,74 @@ function slc_seed_projects_image() {
 	if ( $id && update_field( 'projects_hero_image', $id, $page->ID ) ) {
 		update_option( 'slc_projects_image_seeded', '1', false );
 	}
+}
+
+/**
+ * Filter chips for the Projects listing, in frame order.
+ *
+ * @return array<string, array{0: string, 1: string}>
+ */
+function slc_project_filters() {
+	return array(
+		'all'                           => array( 'projects_filter_all', 'All projects' ),
+		'communications infrastructure' => array( 'projects_filter_communications', 'Communications infrastructure' ),
+		'power and energy'              => array( 'projects_filter_power', 'Power and energy' ),
+		'modular infrastructure'        => array( 'projects_filter_modular', 'Modular infrastructure' ),
+		'data rooms'                    => array( 'projects_filter_data', 'Data rooms' ),
+	);
+}
+
+/**
+ * A capability name reduced to the filter it belongs to.
+ *
+ * @param string $name Capability name.
+ * @return string
+ */
+function slc_project_filter_key( $name ) {
+	$key = html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
+	$key = str_replace( '&', 'and', $key );
+	$key = strtolower( $key );
+	$key = preg_replace( '/[^a-z0-9]+/', ' ', $key );
+
+	return trim( (string) $key );
+}
+
+/**
+ * The capability tag shown on a project card.
+ *
+ * @param string $name Capability name.
+ * @return string
+ */
+function slc_project_filter_label( $name ) {
+	$key    = slc_project_filter_key( $name );
+	$labels = array(
+		'communications infrastructure' => 'Communications infrastructure',
+		'power and energy'              => 'Power and energy',
+		'modular infrastructure'        => 'Modular infrastructure',
+		'data rooms'                    => 'Data rooms',
+		'data room'                     => 'Data rooms',
+	);
+
+	return isset( $labels[ $key ] ) ? $labels[ $key ] : $name;
+}
+
+/**
+ * Bring saved Projects listing copy in line with the current WIP frame.
+ *
+ * The hero photograph stays. Runs once.
+ */
+function slc_apply_projects_wip_frame() {
+	if ( '1' === get_option( 'slc_projects_wip_frame' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_projects_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $page->ID, 'projects_intro', 'From communications networks to power systems and modular facilities, see Streamline\'s experience on actual projects. These case studies cover the challenges clients faced, the work our teams undertook and what they delivered.', 'Explore projects across communications, power and modular infrastructure, from metropolitan and regional sites to some of Australia’s most remote operating environments.' );
+	slc_replace_saved_copy( $page->ID, 'projects_list_heading', 'Project case studies', 'Our Projects' );
+
+	update_option( 'slc_projects_wip_frame', '1', false );
 }

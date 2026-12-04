@@ -36,14 +36,46 @@
 }
 
 .projects-hero .hero-text {
-	max-width: 892px;
+	max-width: 1045px;
 }
 
 .projects-hero .hero-intro,
 .projects-hero .hero-intro p {
 	color: var(--white);
-	font-size: var(--text-md);
-	margin: 0;
+	font-size: var(--text-lg);
+	margin-top: var(--space-8);
+	max-width: none;
+}
+
+.project-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+	margin-top: var(--space-8);
+}
+
+.project-filter {
+	background: var(--white);
+	border: var(--border-width) solid var(--grey-500);
+	color: var(--navy-900);
+	cursor: pointer;
+	font-family: var(--font-body);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+	height: 44px;
+	line-height: 1.4;
+	padding: 0 var(--space-6);
+	text-transform: uppercase;
+}
+
+.project-filter.is-selected {
+	background: var(--navy-900);
+	border-color: var(--navy-900);
+	color: var(--white);
+}
+
+.project-card[hidden] {
+	display: none;
 }
 
 #project_case_studies {

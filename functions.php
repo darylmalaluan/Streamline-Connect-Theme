@@ -253,6 +253,17 @@ function slc_assets() {
 		);
 	}
 
+	if ( is_page( 'projects' ) || is_page_template( 'page-projects.php' ) ) {
+		$projects_js = get_theme_file_path( 'assets/js/projects.js' );
+		wp_enqueue_script(
+			'slc-projects',
+			get_theme_file_uri( 'assets/js/projects.js' ),
+			array(),
+			file_exists( $projects_js ) ? (string) filemtime( $projects_js ) : '1.0.0',
+			true
+		);
+	}
+
 	if ( is_page( 'contact' ) || is_page_template( 'page-contact.php' ) ) {
 		$contact_css = get_theme_file_path( 'assets/css/contact.css' );
 		$contact_js  = get_theme_file_path( 'assets/js/contact.js' );

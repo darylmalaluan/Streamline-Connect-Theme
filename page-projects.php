@@ -35,7 +35,7 @@ get_header();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'projects_heading', __( 'Projects', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'projects_intro', __( 'From communications networks to power systems and modular facilities, see Streamline\'s experience on actual projects. These case studies cover the challenges clients faced, the work our teams undertook and what they delivered.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'projects_intro', __( 'Explore projects across communications, power and modular infrastructure, from metropolitan and regional sites to some of Australia’s most remote operating environments.', 'streamlineconnect' ) ); ?></div>
 				</div>
 			</div>
 		</div>
@@ -43,12 +43,17 @@ get_header();
 
 	<section class="section" aria-labelledby="project_case_studies">
 		<div class="wrap">
-			<h2 class="section-heading" id="project_case_studies" tabindex="-1"><?php echo slc_inline( 'projects_list_heading', __( 'Project case studies', 'streamlineconnect' ) ); ?></h2>
+			<h2 class="section-heading" id="project_case_studies" tabindex="-1"><?php echo slc_inline( 'projects_list_heading', __( 'Our Projects', 'streamlineconnect' ) ); ?></h2>
+			<div class="project-filters" data-project-filters role="group" aria-label="<?php esc_attr_e( 'Project filters', 'streamlineconnect' ); ?>">
+				<?php foreach ( slc_project_filters() as $slc_filter => $slc_label ) : ?>
+					<button class="project-filter<?php echo 'all' === $slc_filter ? ' is-selected' : ''; ?>" type="button" data-project-filter="<?php echo esc_attr( $slc_filter ); ?>" aria-pressed="<?php echo 'all' === $slc_filter ? 'true' : 'false'; ?>"><?php echo esc_html( slc_plain( $slc_label[0], $slc_label[1] ) ); ?></button>
+				<?php endforeach; ?>
+			</div>
 			<?php $slc_cards = slc_project_listing_cards(); ?>
 			<?php if ( $slc_cards ) : ?>
 				<div class="project-grid">
 					<?php foreach ( $slc_cards as $card ) : ?>
-						<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>">
+						<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>" data-project-capabilities="<?php echo esc_attr( implode( '|', $card['filters'] ) ); ?>">
 							<div class="project-card-media">
 								<?php if ( $card['image'] ) : ?>
 									<?php echo wp_get_attachment_image( $card['image'], 'large', false, array( 'alt' => $card['alt'] ) ); ?>
