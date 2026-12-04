@@ -371,16 +371,12 @@ function slc_about_menu() {
 		'all_url'   => slc_url( '/about/' ),
 		'sections'  => array(
 			array(
-				'label' => __( 'Proximity to the work', 'streamlineconnect' ),
-				'url'   => slc_url( '/about/#proximity_to_the_work' ),
-			),
-			array(
-				'label' => __( 'Our people', 'streamlineconnect' ),
-				'url'   => slc_url( '/about/#our_people' ),
-			),
-			array(
 				'label' => __( 'Explore Streamline', 'streamlineconnect' ),
 				'url'   => slc_url( '/about/#explore_streamline' ),
+			),
+			array(
+				'label' => __( 'The people behind the work', 'streamlineconnect' ),
+				'url'   => slc_url( '/about/#the_people_behind_the_work' ),
 			),
 		),
 		'columns'   => array(

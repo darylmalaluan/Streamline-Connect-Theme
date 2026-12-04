@@ -39,7 +39,7 @@ $slc_explore = slc_about_explore();
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1 class="about-hero-title"><?php echo slc_inline( 'about_heading', __( 'About Streamline', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'about_standfirst', __( 'Streamline Connect delivers communications networks, power systems and modular infrastructure across Australia, including remote sites and live mine and rail operations. Our Belmont head office, Embleton manufacturing facility and High Wycombe plant maintenance yard are based in Western Australia.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'about_standfirst', __( 'Streamline Connect is an Australian infrastructure company delivering communications, power and modular infrastructure across metropolitan, regional and remote Australia. We bring together design, construction, manufacturing and integration capability within one organisation.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'about_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
@@ -53,40 +53,53 @@ $slc_explore = slc_about_explore();
 			</div>
 		</div>
 	</section>
-	<!-- Founders' statement. No attribution unless one is added later. -->
-	<section class="section section--navy about-quote" aria-label="<?php esc_attr_e( 'Founders', 'streamlineconnect' ); ?>">
+	<section class="section section--grey about-quote" aria-label="<?php esc_attr_e( 'Quote', 'streamlineconnect' ); ?>">
 		<div class="wrap about-quote-row">
 			<p class="about-quote-mark" aria-hidden="true">“</p>
-			<blockquote class="about-quote-text"><?php echo slc_rich( 'about_quote', __( 'Our founders, Tony Farrell and Nick Jenkins, wanted the freedom to make decisions and do the job right. We still expect the people making commitments to understand what the work will require on site.', 'streamlineconnect' ) ); ?></blockquote>
-		</div>
-	</section>
-	<!-- Proximity: heading beside the explanation, then one photograph. Id hook: #proximity_to_the_work. -->
-	<section class="section" aria-labelledby="proximity_to_the_work">
-		<div class="wrap">
-			<div class="section-intro">
-				<h2 class="section-heading" id="proximity_to_the_work" tabindex="-1"><?php echo slc_inline( 'about_proximity_heading', __( 'Proximity to the work', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'about_proximity_body', __( 'We love seeing a network go live, knowing our crews did the construction that made it possible. That’s why we’ve invested in our own people, plant and equipment, keeping construction knowledge and responsibility close to the job. We want to earn the next project through how we deliver this one.', 'streamlineconnect' ) ); ?></div>
+			<div class="about-quote-copy">
+				<p class="about-quote-text"><?php echo slc_inline( 'about_quote', __( 'Good work speaks for itself.', 'streamlineconnect' ) ); ?></p>
+				<div class="about-quote-body"><?php echo slc_rich( 'about_quote_body', __( 'We focus on delivering what we promise, doing the work well and building relationships that last beyond the project.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<?php
-			echo slc_picture(
-				array(
-					'field' => 'about_proximity_image',
-					'file'  => 'images/about/proximity.png',
-					'width' => 1808,
-					'height'=> 1017,
-					'alt'   => slc_plain( 'about_proximity_alt', __( 'Crew in high-visibility clothing lined up in front of modular containers at a yard.', 'streamlineconnect' ) ),
-					'class' => 'about-photo',
-				)
-			);
-			?>
 		</div>
 	</section>
-	<!-- Our people: heading row, then nine photographs in reading order. Id hook: #our_people. -->
-	<section class="section section--grey" aria-labelledby="our_people">
+	<!-- Explore: three cards. Id hook: #explore_streamline. -->
+	<section class="section section--navy" aria-labelledby="explore_streamline">
+		<div class="wrap">
+			<h2 class="section-heading about-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'about_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ul class="about-cards">
+				<?php foreach ( $slc_explore as $card ) : ?>
+					<li>
+						<a class="about-card" href="<?php echo esc_url( $card['url'] ); ?>">
+							<?php
+							echo slc_picture(
+								array(
+									'field'  => $card['image'],
+									'file'   => $card['file'],
+									'width'  => 640,
+									'height' => 320,
+									'alt'    => $card['alt'],
+									'class'  => 'about-card-photo',
+								)
+							);
+							?>
+							<span class="about-card-copy">
+								<span class="about-card-kicker"><?php echo esc_html( $card['kicker'] ); ?></span>
+								<span class="about-card-title"><?php echo wp_kses( $card['title'], array( 'br' => array() ) ); ?></span>
+								<span class="about-card-text"><?php echo wp_strip_all_tags( $card['text'] ); ?></span>
+							</span>
+							<span class="text-link text-link--light"><?php echo esc_html( $card['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+	</section>
+	<!-- People: heading row, then nine photographs in reading order. -->
+	<section class="section section--grey" aria-labelledby="the_people_behind_the_work">
 		<div class="wrap">
 			<div class="section-intro">
-				<h2 class="section-heading" id="our_people" tabindex="-1"><?php echo slc_inline( 'about_people_heading', __( 'Our people', 'streamlineconnect' ) ); ?></h2>
-				<div><?php echo slc_rich( 'about_people_body', __( 'Our site teams include civil crews, electricians and communications technicians. We want our people to have a future here, with opportunities to lead projects and develop teams of their own.', 'streamlineconnect' ) ); ?></div>
+				<h2 class="section-heading" id="the_people_behind_the_work" tabindex="-1"><?php echo slc_inline( 'about_people_heading', __( 'The people behind the work', 'streamlineconnect' ) ); ?></h2>
+				<div><?php echo slc_rich( 'about_people_body', __( "Our capability comes from the people who deliver the work. Across construction, electrical, communications, manufacturing and project delivery, our teams bring practical experience to the projects we undertake.\n\nWe want good people to build long-term careers at Streamline, developing their expertise, taking on greater responsibility and helping us build the capability we need for the future.", 'streamlineconnect' ) ); ?></div>
 			</div>
 			<div class="about-mosaic">
 				<div class="about-band">
@@ -113,37 +126,6 @@ $slc_explore = slc_about_explore();
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-	<!-- Explore: three cards. Id hook: #explore_streamline. -->
-	<section class="section section--navy" aria-labelledby="explore_streamline">
-		<div class="wrap">
-			<h2 class="section-heading about-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'about_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ul class="about-cards">
-				<?php foreach ( $slc_explore as $card ) : ?>
-					<li>
-						<a class="about-card" href="<?php echo esc_url( $card['url'] ); ?>">
-							<?php
-							echo slc_picture(
-								array(
-									'field'  => $card['image'],
-									'file'   => $card['file'],
-									'width'  => 640,
-									'height' => 320,
-									'alt'    => $card['alt'],
-									'class'  => 'about-card-photo',
-								)
-							);
-							?>
-							<span class="about-card-copy">
-								<span class="about-card-title"><?php echo esc_html( $card['title'] ); ?></span>
-								<span class="about-card-text"><?php echo wp_strip_all_tags( $card['text'] ); ?></span>
-							</span>
-							<span class="text-link text-link--light"><?php echo esc_html( $card['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></span>
-						</a>
-					</li>
-				<?php endforeach; ?>
-			</ul>
 		</div>
 	</section>
 </main>

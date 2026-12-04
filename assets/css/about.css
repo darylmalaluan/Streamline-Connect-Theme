@@ -41,19 +41,19 @@
 	color: var(--white);
 }
 
-/* Headline column matches the frame width. Standfirst stays body size, not the home hero lead. */
+/* Headline column matches the frame. Standfirst is the 20px body size. */
 .about-hero .hero-text {
-	max-width: 892px;
+	max-width: 1045px;
 }
 
 .about-hero .hero-intro,
 .about-hero .hero-intro p {
-	font-size: var(--text-md);
+	font-size: var(--text-lg);
 	margin-top: var(--space-8);
-	max-width: 739px;
+	max-width: none;
 }
 
-/* Founders' statement. The mark is decorative. */
+/* Quote. The mark is decorative. */
 .about-quote-row {
 	align-items: flex-start;
 	display: flex;
@@ -69,14 +69,21 @@
 	line-height: 0.7;
 }
 
-.about-quote-text,
-.about-quote-text p {
-	color: var(--white);
+.about-quote-text {
+	color: var(--navy-900);
 	font-family: var(--font-display);
-	font-size: clamp(24px, 1.875vw, 36px);
+	font-size: 36px;
 	font-weight: var(--weight-semibold);
-	letter-spacing: var(--track-tight);
-	line-height: var(--leading-h3);
+	letter-spacing: -0.04em;
+	line-height: 1.25;
+	margin: 0 0 var(--space-4);
+}
+
+.about-quote-body,
+.about-quote-body p {
+	color: var(--navy-900);
+	font-size: var(--text-2xl);
+	line-height: 1.5;
 	margin: 0;
 }
 
@@ -85,14 +92,6 @@
 		flex-direction: column;
 		gap: var(--space-4);
 	}
-}
-
-/* Full-width photograph under Proximity to the work. */
-.about-photo {
-	aspect-ratio: 1808 / 1017;
-	display: block;
-	object-fit: cover;
-	width: 100%;
 }
 
 /* Nine photographs. Desktop keeps the two-band mosaic. */
@@ -211,6 +210,13 @@
 	flex: 1;
 	flex-direction: column;
 	gap: var(--space-4);
+}
+
+.about-card-kicker {
+	color: var(--orange-500);
+	font-size: var(--text-md);
+	line-height: 1.5;
+	text-transform: uppercase;
 }
 
 .about-card-title {
