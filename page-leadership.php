@@ -9,8 +9,8 @@
 
 get_header();
 
-$slc_people = slc_leadership_people();
-$slc_total  = count( $slc_people );
+$slc_groups = slc_leadership_groups();
+$slc_links  = slc_leadership_links();
 ?>
 <main id="main">
 	<section class="hero leadership-hero" aria-label="<?php esc_attr_e( 'Leadership', 'streamlineconnect' ); ?>">
@@ -40,17 +40,23 @@ $slc_total  = count( $slc_people );
 			<div class="hero-copy">
 				<div class="hero-text">
 					<h1><?php echo slc_inline( 'leadership_heading', __( 'Leadership', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'leadership_standfirst', __( 'Streamline’s leadership draws on experience in construction, telecommunications, electrical systems and modular manufacturing. Our directors and senior managers oversee projects and client relationships, working with supervisors and technical specialists who know the demands of delivery.', 'streamlineconnect' ) ); ?></div>
+					<div class="hero-intro"><?php echo slc_rich( 'leadership_standfirst', __( 'Streamline remains founder-led, supported by an experienced leadership team drawn from across construction, communications, power, manufacturing and project delivery. Their combined experience reflects the breadth of the business we have become.', 'streamlineconnect' ) ); ?></div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="section leadership-team" data-leadership-carousel aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Leadership team', 'streamlineconnect' ); ?>">
-		<div class="wrap">
-			<div class="leadership-viewport">
-				<ul class="leadership-track">
-					<?php foreach ( $slc_people as $person ) : ?>
+	<?php foreach ( $slc_groups as $group ) : ?>
+		<section class="section leadership-group <?php echo esc_attr( $group['tone'] ); ?>" aria-labelledby="<?php echo esc_attr( $group['id'] ); ?>">
+			<div class="wrap leadership-group-row">
+				<div class="leadership-group-intro">
+					<h2 id="<?php echo esc_attr( $group['id'] ); ?>" tabindex="-1"><?php echo wp_kses( $group['heading'], array( 'br' => array() ) ); ?></h2>
+					<?php if ( '' !== $group['intro'] ) : ?>
+						<div class="leadership-group-text"><?php echo wp_kses_post( $group['intro'] ); ?></div>
+					<?php endif; ?>
+				</div>
+				<ul class="leadership-cards">
+					<?php foreach ( $group['people'] as $person ) : ?>
 						<li class="leader-card">
 							<?php
 							echo slc_picture(
@@ -65,66 +71,58 @@ $slc_total  = count( $slc_people );
 							);
 							?>
 							<div class="leader-copy">
-								<h2><?php echo esc_html( $person['name'] ); ?></h2>
+								<h3><?php echo esc_html( $person['name'] ); ?></h3>
 								<?php if ( '' !== $person['role'] ) : ?>
 									<p class="leader-role"><?php echo esc_html( $person['role'] ); ?></p>
 								<?php endif; ?>
-								<div class="leader-bio"><?php echo wp_kses_post( $person['bio'] ); ?></div>
-								<?php if ( '1' === $person['more'] ) : ?>
-									<button class="text-link leader-more" type="button" aria-expanded="false"><?php esc_html_e( 'Read more', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-link.svg' ); ?></button>
-								<?php endif; ?>
+								<div class="leader-bio"><?php echo wp_kses_post( '' !== $person['summary'] ? $person['summary'] : $person['bio'] ); ?></div>
+								<button class="text-link leader-more" type="button" aria-expanded="false"<?php echo '' !== $person['summary'] ? ' data-always="true"' : ''; ?>><?php esc_html_e( 'Read more', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-link.svg' ); ?></button>
 							</div>
-							<?php if ( '1' === $person['more'] ) : ?>
-								<div class="leader-overlay" hidden>
-									<div class="leader-overlay-head">
-										<h2><?php echo esc_html( $person['name'] ); ?></h2>
-										<button class="text-link text-link--light leader-close" type="button"><?php esc_html_e( 'Close', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-light.svg' ); ?></button>
-									</div>
-									<?php if ( '' !== $person['role'] ) : ?>
-										<p class="leader-role"><?php echo esc_html( $person['role'] ); ?></p>
-									<?php endif; ?>
-									<div class="leader-overlay-bio"><?php echo wp_kses_post( $person['bio'] ); ?></div>
+							<div class="leader-overlay" hidden>
+								<div class="leader-overlay-head">
+									<h3><?php echo esc_html( $person['name'] ); ?></h3>
+									<button class="text-link text-link--light leader-close" type="button"><?php esc_html_e( 'Close', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-light.svg' ); ?></button>
 								</div>
-							<?php endif; ?>
+								<?php if ( '' !== $person['role'] ) : ?>
+									<p class="leader-role"><?php echo esc_html( $person['role'] ); ?></p>
+								<?php endif; ?>
+								<div class="leader-overlay-bio"><?php echo wp_kses_post( $person['bio'] ); ?></div>
+							</div>
 						</li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
-			<div class="leadership-controls">
-				<p class="leadership-count" data-leadership-count aria-live="polite"><?php echo esc_html( sprintf( '1–%1$d / %2$d', min( 3, $slc_total ), $slc_total ) ); ?></p>
-				<div class="leadership-progress" aria-hidden="true"><span data-leadership-thumb></span></div>
-				<div class="leadership-nav">
-					<button class="leadership-arrow leadership-arrow--prev" type="button" data-leadership-prev disabled aria-label="<?php esc_attr_e( 'Previous', 'streamlineconnect' ); ?>"><?php slc_icon( 'arrow.svg' ); ?></button>
-					<button class="leadership-arrow" type="button" data-leadership-next aria-label="<?php esc_attr_e( 'Next', 'streamlineconnect' ); ?>"><?php slc_icon( 'arrow.svg' ); ?></button>
-				</div>
-			</div>
-		</div>
-	</section>
+		</section>
+	<?php endforeach; ?>
 
-	<section class="leadership-capabilities" aria-labelledby="leadership_team_heading">
-		<?php
-		echo slc_picture(
-			array(
-				'field'  => 'leadership_team_image',
-				'file'   => 'images/leadership/team.png',
-				'width'  => 1920,
-				'height' => 720,
-				'alt'    => slc_plain( 'leadership_team_alt', __( 'Yellow construction plant and a cable reel on red earth.', 'streamlineconnect' ) ),
-				'class'  => 'leadership-capabilities-photo',
-			)
-		);
-		?>
-		<div class="leadership-capabilities-scrim" aria-hidden="true"></div>
-		<div class="wrap leadership-capabilities-copy">
-			<h2 id="leadership_team_heading"><?php echo slc_inline( 'leadership_team_heading', __( 'Team Capabilities', 'streamlineconnect' ) ); ?></h2>
-			<div>
-				<div class="leadership-capabilities-text"><?php echo slc_rich( 'leadership_team_body', __( 'Streamline’s expertise extends throughout its workforce.
-
-On fibre projects, civil crews and plant operators select construction methods to suit the route and ground conditions. Communications technicians install, test and commission networks, while electricians work on the associated power infrastructure. At Embleton, manufacturing specialists fabricate and fit out equipment rooms, with inspections and testing undertaken before dispatch.
-
-Engineers and project managers coordinate work across these disciplines. Clients can also speak directly with the people who understand the technical details firsthand, including those responsible for installation and commissioning.', 'streamlineconnect' ) ); ?></div>
-				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'leadership_team_url', slc_url( '/capabilities/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'leadership_team_link', __( 'Explore our capabilities', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
-			</div>
+	<section class="section section--navy" aria-labelledby="explore_streamline">
+		<div class="wrap">
+			<h2 class="section-heading leadership-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'leadership_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ul class="leadership-explore">
+				<?php foreach ( $slc_links as $link ) : ?>
+					<li>
+						<a class="leadership-explore-card" href="<?php echo esc_url( $link['url'] ); ?>">
+							<?php
+							echo slc_picture(
+								array(
+									'field'  => $link['image'],
+									'file'   => $link['file'],
+									'width'  => 824,
+									'height' => 548,
+									'alt'    => $link['alt'],
+									'class'  => 'leadership-explore-photo',
+								)
+							);
+							?>
+							<span class="leadership-explore-copy">
+								<span class="leadership-kicker"><?php echo esc_html( $link['kicker'] ); ?></span>
+								<span class="leadership-explore-title"><?php echo wp_kses( $link['title'], array( 'br' => array() ) ); ?></span>
+							</span>
+							<span class="text-link text-link--light"><?php echo esc_html( $link['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	</section>
 </main>
