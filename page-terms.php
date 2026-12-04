@@ -31,8 +31,12 @@ Suppliers and other relevant parties should review the applicable documents to u
 	<section class="terms-body">
 		<div class="wrap terms-layout">
 			<nav class="terms-toc" aria-label="<?php echo esc_attr( slc_plain( 'terms_toc_label', __( 'On this page', 'streamlineconnect' ) ) ); ?>" data-legal-toc>
+				<button class="terms-toc-toggle" type="button" aria-expanded="false" aria-controls="terms-toc-list">
+					<span><?php echo esc_html( slc_plain( 'terms_toc_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></span>
+					<?php slc_icon( 'chevron.svg' ); ?>
+				</button>
 				<p><?php echo esc_html( slc_plain( 'terms_toc_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
-				<ul>
+				<ul id="terms-toc-list">
 					<?php foreach ( $slc_terms_documents as $document ) : ?>
 						<li><a href="#<?php echo esc_attr( $document['id'] ); ?>"><?php echo wp_strip_all_tags( $document['heading'] ); ?></a></li>
 					<?php endforeach; ?>

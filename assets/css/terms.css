@@ -58,6 +58,10 @@
 	margin: 0;
 }
 
+.terms-intro p + p {
+	margin-top: var(--space-6);
+}
+
 @media (max-width: 1023px) {
 	.terms-intro {
 		padding-top: 0;
@@ -70,14 +74,28 @@
 
 .terms-layout {
 	align-items: start;
+	column-gap: var(--space-6);
 	display: grid;
-	gap: var(--space-16);
-	grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.terms-toc {
+	grid-column: 1 / span 4;
+}
+
+.terms-sections {
+	grid-column: 6 / span 7;
 }
 
 @media (max-width: 1023px) {
 	.terms-layout {
 		grid-template-columns: 1fr;
+		row-gap: var(--space-10);
+	}
+
+	.terms-toc,
+	.terms-sections {
+		grid-column: 1 / -1;
 	}
 }
 
@@ -85,7 +103,15 @@
 	background: var(--grey-100);
 	padding: var(--space-8);
 	position: sticky;
-	top: calc(var(--header-stuck) + var(--space-4));
+	top: var(--space-8);
+}
+
+body:has(.site-header) .terms-toc {
+	top: calc(var(--header) + var(--space-8));
+}
+
+.terms-toc-toggle {
+	display: none;
 }
 
 .terms-toc p {
@@ -117,8 +143,53 @@
 	color: var(--navy-900);
 	font-family: var(--font-display);
 	font-weight: var(--weight-semibold);
+	letter-spacing: 0.02em;
 	line-height: var(--leading-none);
 	padding-left: 18px;
+}
+
+@media (max-width: 1023px) {
+	.terms-toc {
+		padding: 0;
+		position: static;
+	}
+
+	.terms-toc p {
+		display: none;
+	}
+
+	.terms-toc-toggle {
+		align-items: center;
+		background: none;
+		border: 0;
+		color: var(--navy-900);
+		display: flex;
+		font-family: var(--font-display);
+		font-size: var(--text-md);
+		font-weight: var(--weight-semibold);
+		justify-content: space-between;
+		line-height: var(--leading-none);
+		padding: var(--space-8);
+		width: 100%;
+	}
+
+	.terms-toc-toggle .icon {
+		height: 12px;
+		width: 12px;
+	}
+
+	.terms-toc.is-open .terms-toc-toggle .icon {
+		transform: rotate(180deg);
+	}
+
+	.terms-toc ul {
+		display: none;
+		padding: 0 var(--space-8) var(--space-8);
+	}
+
+	.terms-toc.is-open ul {
+		display: block;
+	}
 }
 
 .terms-sections {
@@ -128,7 +199,11 @@
 }
 
 .terms-sections section {
-	scroll-margin-top: calc(var(--header-stuck) + var(--space-6));
+	scroll-margin-top: var(--space-8);
+}
+
+body:has(.site-header) .terms-sections section {
+	scroll-margin-top: calc(var(--header) + var(--space-8));
 }
 
 .terms-sections h2 {

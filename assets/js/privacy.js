@@ -21,7 +21,7 @@
 		});
 	}
 
-	var toggle = toc.querySelector(".privacy-toc-toggle");
+	var toggle = toc.querySelector("button[aria-controls]");
 	if (toggle) {
 		toggle.addEventListener("click", function () {
 			var open = toc.classList.toggle("is-open");
