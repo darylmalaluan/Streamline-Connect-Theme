@@ -13,6 +13,7 @@ add_action( 'init', 'slc_prepare_contact_page', 25 );
 add_action( 'init', 'slc_sync_contact_form', 30 );
 add_action( 'acf/init', 'slc_seed_contact_images', 40 );
 add_action( 'acf/init', 'slc_apply_contact_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_contact_intro_photo', 44 );
 add_action( 'acf/init', 'slc_sync_contact_form', 50 );
 add_filter( 'wpcf7_autop_or_not', 'slc_contact_form_autop', 10, 2 );
 
@@ -126,7 +127,7 @@ function slc_contact_field_catalog() {
 	$add( 'tab', '', 'Enquiry introduction' );
 	$add( 'wysiwyg', 'contact_intro_heading', 'Heading', 'Get in touch', 'inline' );
 	$add( 'image', 'contact_intro_image', 'Photograph', '', 'basic', 'Photograph beside the enquiry form.' );
-	$add( 'text', 'contact_intro_alt', 'Photograph description', 'Streamline truck crane lifting equipment beside a solar-powered site container.' );
+	$add( 'text', 'contact_intro_alt', 'Photograph description', 'A bulldozer secured on a low-loader on a red dirt road.' );
 
 	$add( 'tab', '', 'Form copy' );
 	$add( 'text', 'contact_label_type', 'Enquiry type label', 'Enquiry type (Required)' );
@@ -387,7 +388,7 @@ function slc_seed_contact_images() {
 
 	$assets = array(
 		'contact_hero_image'  => array( 'images/contact/hero.png', 'Contact hero, communications site at dusk' ),
-		'contact_intro_image' => array( 'images/contact/enquiry.jpg', 'Contact, truck crane beside a solar-powered container' ),
+		'contact_intro_image' => array( 'images/contact/low-loader.jpg', 'Contact, bulldozer on a low-loader' ),
 	);
 
 	$ready = true;
@@ -410,7 +411,7 @@ function slc_seed_contact_images() {
 /**
  * Bring saved Contact copy in line with the current WIP frame.
  *
- * The introduction sentence is removed. The hero and enquiry photographs stay.
+ * The introduction sentence is removed. The hero photograph stays.
  * Runs once.
  */
 function slc_apply_contact_wip_frame() {
@@ -435,4 +436,42 @@ function slc_apply_contact_wip_frame() {
 	}
 
 	update_option( 'slc_contact_wip_frame', '1', false );
+}
+
+/**
+ * Use the frame photograph beside the enquiry form.
+ *
+ * Swaps the saved image only while it still points at the truck photograph.
+ * Runs once.
+ */
+function slc_apply_contact_intro_photo() {
+	if ( '1' === get_option( 'slc_contact_intro_photo' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_import_theme_asset' ) ) {
+		return;
+	}
+
+	$page = slc_contact_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id       = $page->ID;
+	$previous = (int) slc_import_theme_asset( 'images/contact/enquiry.jpg', 'Contact, truck crane beside a solar-powered container' );
+	$next     = (int) slc_import_theme_asset( 'images/contact/low-loader.jpg', 'Contact, bulldozer on a low-loader' );
+	$current  = (int) get_post_meta( $id, 'contact_intro_image', true );
+	if ( $previous && $next && $current === $previous ) {
+		update_field( 'contact_intro_image', $next, $id );
+	}
+
+	if ( function_exists( 'slc_replace_saved_copy' ) ) {
+		slc_replace_saved_copy(
+			$id,
+			'contact_intro_alt',
+			'Streamline truck crane lifting equipment beside a solar-powered site container.',
+			'A bulldozer secured on a low-loader on a red dirt road.'
+		);
+	}
+
+	if ( $next ) {
+		update_option( 'slc_contact_intro_photo', '1', false );
+	}
 }

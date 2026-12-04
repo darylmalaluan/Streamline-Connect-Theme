@@ -49,10 +49,10 @@ get_header();
 				echo slc_picture(
 					array(
 						'field'  => 'contact_intro_image',
-						'file'   => 'images/contact/enquiry.jpg',
+						'file'   => 'images/contact/low-loader.jpg',
 						'width'  => 739,
 						'height' => 493,
-						'alt'    => slc_plain( 'contact_intro_alt', __( 'Streamline truck crane lifting equipment beside a solar-powered site container.', 'streamlineconnect' ) ),
+						'alt'    => slc_plain( 'contact_intro_alt', __( 'A bulldozer secured on a low-loader on a red dirt road.', 'streamlineconnect' ) ),
 						'class'  => 'contact-photo',
 					)
 				);
