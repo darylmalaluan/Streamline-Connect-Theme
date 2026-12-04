@@ -238,7 +238,7 @@ function slc_capability_menu() {
 					),
 					array(
 						'label' => __( 'Renewable & Hybrid Energy', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/power-and-energy/#renewable_and_hybrid_energy' ),
+						'url'   => slc_url( '/capabilities/power-and-energy/' ),
 					),
 					array(
 						'label' => __( 'Remote Power', 'streamlineconnect' ),
@@ -246,7 +246,7 @@ function slc_capability_menu() {
 					),
 					array(
 						'label' => __( 'Battery Energy Storage', 'streamlineconnect' ),
-						'url'   => slc_url( '/capabilities/power-and-energy/#battery_energy_storage' ),
+						'url'   => slc_url( '/capabilities/power-and-energy/' ),
 					),
 				),
 			),

@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'slc_prepare_power_page', 25 );
 add_action( 'acf/init', 'slc_seed_power_images', 40 );
+add_action( 'acf/init', 'slc_apply_power_wip_frame', 43 );
 
 /**
  * The Power and Energy page, under Capabilities.
@@ -68,10 +69,11 @@ function slc_power_service_defaults() {
 		array(
 			'number' => 1,
 			'anchor' => 'electrical_infrastructure',
-			'title'  => __( 'Electrical work around the<br>services you already use', 'streamlineconnect' ),
-			'text'   => __( 'Your new supply is planned around the services you already use and the equipment you need to connect. Our electricians install and upgrade the low-voltage distribution supplying communications equipment and facilities, and modify existing site electrical installations.', 'streamlineconnect' ),
-			'file'   => 'images/power/electrical.jpg',
-			'alt'    => __( 'Cell tower and antennas.', 'streamlineconnect' ),
+			'kicker' => __( '01 Electrical Infrastructure', 'streamlineconnect' ),
+			'title'  => __( 'Power infrastructure for your site and equipment', 'streamlineconnect' ),
+			'text'   => __( 'We deliver electrical infrastructure for new and existing sites, including distribution, equipment connections and supporting civil works. Solutions are designed around the equipment being powered, existing site services and operational requirements.', 'streamlineconnect' ),
+			'file'   => 'images/power/switchboards.jpg',
+			'alt'    => __( 'Open switchboards in an electrical room.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Discuss your electrical requirements', 'streamlineconnect' ),
@@ -80,28 +82,13 @@ function slc_power_service_defaults() {
 			),
 		),
 		array(
-			'number' => 5,
-			'anchor' => 'renewable_and_hybrid_energy',
-			'title'  => __( 'Renewable & Hybrid Energy', 'streamlineconnect' ),
-			'text'   => __( 'Streamline designs renewable and hybrid supplies around the load they need to carry and the power already available on site. Solar generation, battery storage and a backup source can be combined so communications equipment and facilities keep operating when mains power is limited or unavailable.', 'streamlineconnect' ),
-			'file'   => 'images/power/hero.jpg',
-			'alt'    => __( 'Solar array beside a communications tower and equipment building.', 'streamlineconnect' ),
-			'links'  => array(
-				array(
-					'label' => __( 'Discuss your renewable energy project', 'streamlineconnect' ),
-					'url'   => '/contact/?capability=power-and-energy',
-				),
-			),
-		),
-		array(
 			'number' => 2,
 			'anchor' => 'remote_power',
-			'title'  => __( 'Power designed for remote operation', 'streamlineconnect' ),
-			'text'   => __( 'We plan your solar, battery or hybrid supply around the equipment it needs to power and the electricity already available at the site.
-
-Monitoring and control give your operators system status and performance information. Your maintenance team uses it to plan inspections and servicing before travelling to site.', 'streamlineconnect' ),
-			'file'   => '',
-			'alt'    => '',
+			'kicker' => __( '02 Remote & Hybrid Power', 'streamlineconnect' ),
+			'title'  => __( 'Reliable power where the grid isn’t available', 'streamlineconnect' ),
+			'text'   => __( 'We deliver solar, battery and hybrid power systems for remote infrastructure and operational sites. Systems are designed around load, required availability, site conditions and maintainability, with monitoring and control incorporated where required.', 'streamlineconnect' ),
+			'file'   => 'images/power/remote.jpg',
+			'alt'    => __( 'A solar array beside a communications container and tower.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Discuss your remote power project', 'streamlineconnect' ),
@@ -110,35 +97,20 @@ Monitoring and control give your operators system status and performance informa
 			),
 		),
 		array(
-			'number' => 6,
-			'anchor' => 'battery_energy_storage',
-			'title'  => __( 'Battery Energy Storage', 'streamlineconnect' ),
-			'text'   => __( 'Battery storage keeps critical equipment running through a loss of mains power or a gap in generation. We size the storage around the equipment load, the backup time required and how the batteries will be inspected and serviced. On combined projects, the storage is planned with the electrical installation and the facility it supports.', 'streamlineconnect' ),
-			'file'   => 'images/power/project.jpg',
-			'alt'    => __( 'Zero Emission Rooms at a remote site in warm evening light.', 'streamlineconnect' ),
-			'links'  => array(
-				array(
-					'label' => __( 'Discuss your battery storage project', 'streamlineconnect' ),
-					'url'   => '/contact/?capability=power-and-energy',
-				),
-			),
-		),
-		array(
 			'number' => 3,
-			'anchor' => 'factory_tested_fitout',
-			'title'  => __( 'Electrical fit-out tested before deployment', 'streamlineconnect' ),
-			'text'   => __( 'We use the equipment load and cooling requirements to specify a Data Room’s power distribution and backup. At Embleton, we inspect and test the electrical fit-out before dispatch. Factory Acceptance Testing also checks how a Data Room’s power, cooling and controls operate together. Final connections to site power and networks are completed after installation, followed by integration and commissioning.
-
-Explore the power and backup options within our Data Rooms.', 'streamlineconnect' ),
-			'file'   => '',
-			'alt'    => '',
+			'anchor' => 'integrated_power_systems',
+			'kicker' => __( '03 Integrated Power Systems', 'streamlineconnect' ),
+			'title'  => __( 'Integrated power systems for modular infrastructure', 'streamlineconnect' ),
+			'text'   => __( 'We integrate electrical distribution, backup power, monitoring and control within Communication Equipment Rooms, Modular Data Centres and other modular infrastructure. Systems can be installed and tested before deployment, reducing site work and simplifying final connection and commissioning.', 'streamlineconnect' ),
+			'file'   => 'images/power/integrated.jpg',
+			'alt'    => __( 'Equipment racks inside an open modular room.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
-					'label' => __( 'Explore Communication Equipment Rooms.', 'streamlineconnect' ),
+					'label' => __( 'Explore Communication Equipment Rooms', 'streamlineconnect' ),
 					'url'   => '/products/data-rooms/#communication_equipment_rooms',
 				),
 				array(
-					'label' => __( 'Explore Modular Data Centres.', 'streamlineconnect' ),
+					'label' => __( 'Explore Modular Data Centres', 'streamlineconnect' ),
 					'url'   => '/products/data-rooms/#modular_data_centres',
 				),
 			),
@@ -146,15 +118,14 @@ Explore the power and backup options within our Data Rooms.', 'streamlineconnect
 		array(
 			'number' => 4,
 			'anchor' => 'zero_emission_rooms',
-			'title'  => __( 'Solar and battery power<br>in Zero Emission Rooms', 'streamlineconnect' ),
-			'text'   => __( 'Our Zero Emission Rooms (ZER) give your crews offices and amenities with solar panels, battery storage and intelligent power management.
-
-ZER began with a requirement from our own remote crews. We developed and used the facilities on our own projects before offering them to other teams.', 'streamlineconnect' ),
-			'file'   => '',
-			'alt'    => '',
+			'kicker' => __( '04 Zero Emission Rooms', 'streamlineconnect' ),
+			'title'  => __( 'Off-grid power for Zero Emission Rooms', 'streamlineconnect' ),
+			'text'   => __( 'Zero Emission Rooms combine solar generation, battery storage and intelligent power management to support facilities without permanent mains power or a separate diesel generator. Developed originally for our own remote operations, ZER demonstrates how we integrate power and modular infrastructure into a complete solution.', 'streamlineconnect' ),
+			'file'   => 'images/power/zer.jpg',
+			'alt'    => __( 'White Zero Emission Rooms with rooftop solar on red ground.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
-					'label' => __( 'Explore Zero Emission Rooms.', 'streamlineconnect' ),
+					'label' => __( 'Explore Zero Emission Rooms', 'streamlineconnect' ),
 					'url'   => '/products/facilities/#explore_our_facilities',
 				),
 			),
@@ -173,6 +144,7 @@ function slc_power_services() {
 		$n             = $row['number'];
 		$row['image']  = "power_service_{$n}_image";
 		$row['alt']    = slc_plain( "power_service_{$n}_alt", $row['alt'] );
+		$row['kicker'] = slc_plain( "power_service_{$n}_kicker", $row['kicker'] );
 		$row['title']  = slc_inline( "power_service_{$n}_title", $row['title'] );
 		$row['text']   = slc_rich( "power_service_{$n}_text", $row['text'] );
 		foreach ( $row['links'] as $link_index => &$link ) {
@@ -196,16 +168,21 @@ function slc_power_jumps() {
 	$rows = array(
 		array(
 			'field' => 'power_jump_1',
-			'label' => __( 'Related projects', 'streamlineconnect' ),
-			'url'   => '#related_projects',
+			'label' => __( 'Power Solutions', 'streamlineconnect' ),
+			'url'   => '#power_solutions',
 		),
 		array(
 			'field' => 'power_jump_2',
+			'label' => __( 'Power Projects', 'streamlineconnect' ),
+			'url'   => '#related_projects',
+		),
+		array(
+			'field' => 'power_jump_3',
 			'label' => __( 'How we deliver', 'streamlineconnect' ),
 			'url'   => '#how_we_deliver',
 		),
 		array(
-			'field' => 'power_jump_3',
+			'field' => 'power_jump_4',
 			'label' => __( 'Why Streamline', 'streamlineconnect' ),
 			'url'   => '#why_streamline',
 		),
@@ -245,8 +222,8 @@ function slc_power_field_catalog() {
 	$add( 'text', 'power_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'power_breadcrumb_parent', 'Breadcrumb parent', 'Capabilities' );
 	$add( 'text', 'power_breadcrumb_current', 'Breadcrumb current', 'Power & Energy' );
-	$add( 'wysiwyg', 'power_heading', 'Heading', 'Power systems backed<br>by construction and manufacturing', 'inline' );
-	$add( 'wysiwyg', 'power_standfirst', 'Standfirst', 'Streamline installs and upgrades low-voltage, renewable, hybrid and stand-alone power systems, including monitoring and control. Our electrical and civil crews understand the groundworks, equipment connections and maintenance access required, allowing us to resolve site requirements before installation.' );
+	$add( 'wysiwyg', 'power_heading', 'Heading', 'Power infrastructure<br>for critical operations', 'inline' );
+	$add( 'wysiwyg', 'power_standfirst', 'Standfirst', 'Streamline delivers electrical, renewable, hybrid and stand-alone power systems for communications infrastructure, modular facilities and operational sites. Our teams bring together electrical, civil and manufacturing capability to deliver practical systems designed around site conditions, reliability requirements and long-term operation.' );
 	$add( 'text', 'power_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_power_jumps() as $jump ) {
 		$add( 'text', $jump['field'], $jump['label'], $jump['label'] );
@@ -254,10 +231,12 @@ function slc_power_field_catalog() {
 	$add( 'text', 'power_hero_button', 'Hero button', 'Discuss your power project' );
 
 	$add( 'tab', '', 'Power services' );
+	$add( 'wysiwyg', 'power_services_intro', 'Intro', 'From grid-connected electrical infrastructure to remote solar, battery and hybrid systems, Streamline delivers power solutions matched to the operating requirements of the site.' );
 	foreach ( slc_power_service_defaults() as $service ) {
 		$n = $service['number'];
-		$add( 'image', "power_service_{$n}_image", "Photograph {$n}", '', 'basic', 'Leave empty where the frame has no photograph.' );
+		$add( 'image', "power_service_{$n}_image", "Photograph {$n}" );
 		$add( 'text', "power_service_{$n}_alt", "Photograph {$n} description", $service['alt'] );
+		$add( 'text', "power_service_{$n}_kicker", "Service {$n} label", $service['kicker'] );
 		$add( 'wysiwyg', "power_service_{$n}_title", "Service {$n} title", $service['title'], 'inline' );
 		$add( 'wysiwyg', "power_service_{$n}_text", "Service {$n} body", $service['text'] );
 		foreach ( $service['links'] as $link_index => $link ) {
@@ -279,7 +258,7 @@ function slc_power_field_catalog() {
 	$add( 'text', 'power_project_sector', 'Sector', 'Mining and resources' );
 	$add( 'text', 'power_project_client', 'Client', 'Mining operator' );
 	$add( 'text', 'power_project_location', 'Location', 'Pilbara, WA' );
-	$add( 'text', 'power_projects_bar', 'Section button', 'View our projects.' );
+	$add( 'text', 'power_projects_bar', 'Section button', 'View our projects' );
 	$add( 'text', 'power_projects_url', 'Section button link', '/projects/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Power enquiry' );
@@ -304,9 +283,12 @@ function slc_seed_power_images() {
 	}
 
 	$assets = array(
-		'power_hero_image'     => array( 'images/power/hero.jpg', 'Power and Energy hero, solar array and tower' ),
-		'power_service_1_image' => array( 'images/power/electrical.jpg', 'Power and Energy, cell tower and antennas' ),
-		'power_project_image'  => array( 'images/power/project.jpg', 'Power and Energy, remote Zero Emission Rooms' ),
+		'power_hero_image'      => array( 'images/power/hero.jpg', 'Power and Energy hero, solar array and tower' ),
+		'power_service_1_image' => array( 'images/power/switchboards.jpg', 'Power and Energy, switchboards' ),
+		'power_service_2_image' => array( 'images/power/remote.jpg', 'Power and Energy, remote solar' ),
+		'power_service_3_image' => array( 'images/power/integrated.jpg', 'Power and Energy, integrated racks' ),
+		'power_service_4_image' => array( 'images/power/zer.jpg', 'Power and Energy, Zero Emission Rooms' ),
+		'power_project_image'   => array( 'images/power/project.jpg', 'Power and Energy, remote Zero Emission Rooms' ),
 	);
 
 	$ready = true;
@@ -324,4 +306,80 @@ function slc_seed_power_images() {
 	if ( $ready ) {
 		update_option( 'slc_power_images_seeded', '1', false );
 	}
+}
+
+/**
+ * Bring saved Power and Energy copy and photographs in line with the current WIP frame.
+ *
+ * Renewable and battery rows leave. A photograph changes only when that field
+ * is still empty or still the previous theme file. Runs once.
+ */
+function slc_apply_power_wip_frame() {
+	if ( '1' === get_option( 'slc_power_wip_frame' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_power_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id   = $page->ID;
+	$copy = array(
+		array( 'power_heading', 'Power systems backed by construction and manufacturing', 'Power infrastructure<br>for critical operations' ),
+		array( 'power_standfirst', 'Streamline installs and upgrades low-voltage, renewable, hybrid and stand-alone power systems, including monitoring and control. Our electrical and civil crews understand the groundworks, equipment connections and maintenance access required, allowing us to resolve site requirements before installation.', 'Streamline delivers electrical, renewable, hybrid and stand-alone power systems for communications infrastructure, modular facilities and operational sites. Our teams bring together electrical, civil and manufacturing capability to deliver practical systems designed around site conditions, reliability requirements and long-term operation.' ),
+		array( 'power_jump_1', 'Related projects', 'Power Solutions' ),
+		array( 'power_jump_2', 'How we deliver', 'Power Projects' ),
+		array( 'power_jump_3', 'Why Streamline', 'How we deliver' ),
+		array( 'power_service_1_title', 'Electrical work around the services you already use', 'Power infrastructure for your site and equipment' ),
+		array( 'power_service_1_text', 'Your new supply is planned around the services you already use and the equipment you need to connect. Our electricians install and upgrade the low-voltage distribution supplying communications equipment and facilities, and modify existing site electrical installations.', 'We deliver electrical infrastructure for new and existing sites, including distribution, equipment connections and supporting civil works. Solutions are designed around the equipment being powered, existing site services and operational requirements.' ),
+		array( 'power_service_1_alt', 'Cell tower and antennas.', 'Open switchboards in an electrical room.' ),
+		array( 'power_service_2_title', 'Power designed for remote operation', 'Reliable power where the grid isn’t available' ),
+		array( 'power_service_2_text', 'We plan your solar, battery or hybrid supply around the equipment it needs to power and the electricity already available at the site. Monitoring and control give your operators system status and performance information. Your maintenance team uses it to plan inspections and servicing before travelling to site.', 'We deliver solar, battery and hybrid power systems for remote infrastructure and operational sites. Systems are designed around load, required availability, site conditions and maintainability, with monitoring and control incorporated where required.' ),
+		array( 'power_service_3_title', 'Electrical fit-out tested before deployment', 'Integrated power systems for modular infrastructure' ),
+		array( 'power_service_3_text', 'We use the equipment load and cooling requirements to specify a Data Room’s power distribution and backup. At Embleton, we inspect and test the electrical fit-out before dispatch. Factory Acceptance Testing also checks how a Data Room’s power, cooling and controls operate together. Final connections to site power and networks are completed after installation, followed by integration and commissioning. Explore the power and backup options within our Data Rooms.', 'We integrate electrical distribution, backup power, monitoring and control within Communication Equipment Rooms, Modular Data Centres and other modular infrastructure. Systems can be installed and tested before deployment, reducing site work and simplifying final connection and commissioning.' ),
+		array( 'power_service_3_link_1', 'Explore Communication Equipment Rooms.', 'Explore Communication Equipment Rooms' ),
+		array( 'power_service_3_link_2', 'Explore Modular Data Centres.', 'Explore Modular Data Centres' ),
+		array( 'power_service_4_title', 'Solar and battery power in Zero Emission Rooms', 'Off-grid power for Zero Emission Rooms' ),
+		array( 'power_service_4_text', 'Our Zero Emission Rooms (ZER) give your crews offices and amenities with solar panels, battery storage and intelligent power management. ZER began with a requirement from our own remote crews. We developed and used the facilities on our own projects before offering them to other teams.', 'Zero Emission Rooms combine solar generation, battery storage and intelligent power management to support facilities without permanent mains power or a separate diesel generator. Developed originally for our own remote operations, ZER demonstrates how we integrate power and modular infrastructure into a complete solution.' ),
+		array( 'power_service_4_link_1', 'Explore Zero Emission Rooms.', 'Explore Zero Emission Rooms' ),
+		array( 'power_projects_bar', 'View our projects.', 'View our projects' ),
+	);
+	foreach ( $copy as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	$tower = (int) slc_import_theme_asset( 'images/power/electrical.jpg', 'Power and Energy, cell tower and antennas' );
+	$boards = (int) slc_import_theme_asset( 'images/power/switchboards.jpg', 'Power and Energy, switchboards' );
+	$current = (int) get_post_meta( $id, 'power_service_1_image', true );
+	if ( $tower && $boards && $current === $tower ) {
+		update_field( 'power_service_1_image', $boards, $id );
+	}
+
+	$photos = array(
+		2 => array( 'images/power/remote.jpg', 'Power and Energy, remote solar' ),
+		3 => array( 'images/power/integrated.jpg', 'Power and Energy, integrated racks' ),
+		4 => array( 'images/power/zer.jpg', 'Power and Energy, Zero Emission Rooms' ),
+	);
+	foreach ( $photos as $number => $asset ) {
+		if ( (int) get_post_meta( $id, "power_service_{$number}_image", true ) ) {
+			continue;
+		}
+		$attachment = (int) slc_import_theme_asset( $asset[0], $asset[1] );
+		if ( $attachment ) {
+			update_field( "power_service_{$number}_image", $attachment, $id );
+		}
+	}
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	if ( $settings ) {
+		foreach ( array( 'menu_3_link_2_url' => '#renewable_and_hybrid_energy', 'menu_3_link_4_url' => '#battery_energy_storage' ) as $key => $fragment ) {
+			$menu = (string) get_post_meta( $settings, $key, true );
+			if ( false !== strpos( $menu, $fragment ) ) {
+				update_field( $key, str_replace( $fragment, '', $menu ), $settings );
+			}
+		}
+	}
+
+	update_option( 'slc_power_wip_frame', '1', false );
 }

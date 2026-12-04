@@ -36,8 +36,8 @@ get_header();
 			</nav>
 			<div class="hero-copy">
 				<div class="hero-text">
-					<h1><?php echo slc_inline( 'power_heading', __( 'Power systems backed<br>by construction and manufacturing', 'streamlineconnect' ) ); ?></h1>
-					<div class="hero-intro"><?php echo slc_rich( 'power_standfirst', __( 'Streamline installs and upgrades low-voltage, renewable, hybrid and stand-alone power systems, including monitoring and control. Our electrical and civil crews understand the groundworks, equipment connections and maintenance access required, allowing us to resolve site requirements before installation.', 'streamlineconnect' ) ); ?></div>
+					<h1><?php echo slc_inline( 'power_heading', __( 'Power infrastructure<br>for critical operations', 'streamlineconnect' ) ); ?></h1>
+					<div class="hero-intro"><?php echo slc_rich( 'power_standfirst', __( 'Streamline delivers electrical, renewable, hybrid and stand-alone power systems for communications infrastructure, modular facilities and operational sites. Our teams bring together electrical, civil and manufacturing capability to deliver practical systems designed around site conditions, reliability requirements and long-term operation.', 'streamlineconnect' ) ); ?></div>
 				</div>
 				<nav class="jump" aria-label="<?php echo esc_attr( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?>">
 					<p><?php echo esc_html( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
@@ -52,33 +52,29 @@ get_header();
 		</div>
 	</section>
 
-	<section class="section power-services" aria-label="<?php esc_attr_e( 'Power and electrical services', 'streamlineconnect' ); ?>">
+	<section class="section power-services" id="power_solutions" aria-labelledby="power_services_intro">
 		<div class="wrap">
-			<ul class="power-rows">
+			<div class="power-intro" id="power_services_intro"><?php echo slc_rich( 'power_services_intro', __( 'From grid-connected electrical infrastructure to remote solar, battery and hybrid systems, Streamline delivers power solutions matched to the operating requirements of the site.', 'streamlineconnect' ) ); ?></div>
+			<ul class="power-grid">
 				<?php foreach ( slc_power_services() as $service ) : ?>
-					<li class="power-row" id="<?php echo esc_attr( $service['anchor'] ); ?>" tabindex="-1">
-						<?php if ( '' !== $service['file'] ) : ?>
-							<?php
-							echo slc_picture(
-								array(
-									'field'  => $service['image'],
-									'file'   => $service['file'],
-									'width'  => 716,
-									'height' => 477,
-									'alt'    => $service['alt'],
-									'class'  => 'power-row-photo',
-								)
-							);
-							?>
-						<?php else : ?>
-							<div class="power-row-placeholder" aria-hidden="true"></div>
-						<?php endif; ?>
-						<div class="power-row-copy">
-							<div>
-								<h2><?php echo wp_kses( $service['title'], array( 'br' => array(), 'em' => array(), 'strong' => array() ) ); ?></h2>
-								<div class="power-row-text"><?php echo wp_kses_post( $service['text'] ); ?></div>
-							</div>
-							<div class="power-row-links">
+					<li class="power-card" id="<?php echo esc_attr( $service['anchor'] ); ?>" tabindex="-1">
+						<?php
+						echo slc_picture(
+							array(
+								'field'  => $service['image'],
+								'file'   => $service['file'],
+								'width'  => 812,
+								'height' => 540,
+								'alt'    => $service['alt'],
+								'class'  => 'power-card-photo',
+							)
+						);
+						?>
+						<div class="power-card-copy">
+							<p class="power-kicker"><?php echo esc_html( $service['kicker'] ); ?></p>
+							<h2><?php echo wp_kses( $service['title'], array( 'br' => array(), 'em' => array(), 'strong' => array() ) ); ?></h2>
+							<div class="power-card-text"><?php echo wp_kses_post( $service['text'] ); ?></div>
+							<div class="power-card-links">
 								<?php foreach ( $service['links'] as $link ) : ?>
 									<a class="text-link" href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
 								<?php endforeach; ?>
@@ -126,7 +122,7 @@ get_header();
 				</dl>
 			</div>
 		</article>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'power_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'power_projects_bar', __( 'View our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'power_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'power_projects_bar', __( 'View our projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">
@@ -157,24 +153,12 @@ get_header();
 			<ol class="reason-grid">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
-						<p class="reason-index"><span aria-hidden="true">›</span> <?php echo esc_html( $reason['index'] ); ?></p>
+						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>
 						<h3><?php echo esc_html( $reason['title'] ); ?></h3>
 						<div><?php echo slc_rich( $reason['text_field'], $reason['text'] ); ?></div>
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<dl class="stats">
-				<?php foreach ( slc_stats() as $stat ) : ?>
-					<div>
-						<dt><?php echo esc_html( $stat['label'] ); ?></dt>
-						<dd>
-							<?php if ( '' !== $stat['prefix'] ) : ?><span class="stat-prefix"><?php echo esc_html( $stat['prefix'] ); ?></span><?php endif; ?>
-							<span class="stat-figure"><?php echo esc_html( $stat['figure'] ); ?></span>
-							<?php if ( '' !== $stat['suffix'] ) : ?><span class="stat-suffix"><?php echo esc_html( $stat['suffix'] ); ?></span><?php endif; ?>
-						</dd>
-					</div>
-				<?php endforeach; ?>
-			</dl>
 		</div>
 	</section>
 </main>
