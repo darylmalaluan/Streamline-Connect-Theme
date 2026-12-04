@@ -11,7 +11,30 @@
 
 	function setCurrent(id) {
 		links.forEach(function (link) {
-			link.classList.toggle("is-current", link.getAttribute("href") === "#" + id);
+			var current = link.getAttribute("href") === "#" + id;
+			link.classList.toggle("is-current", current);
+			if (current) {
+				link.setAttribute("aria-current", "true");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		});
+	}
+
+	var toggle = toc.querySelector(".privacy-toc-toggle");
+	if (toggle) {
+		toggle.addEventListener("click", function () {
+			var open = toc.classList.toggle("is-open");
+			toggle.setAttribute("aria-expanded", open ? "true" : "false");
+		});
+		links.forEach(function (link) {
+			link.addEventListener("click", function () {
+				if (!window.matchMedia("(max-width: 1023px)").matches) {
+					return;
+				}
+				toc.classList.remove("is-open");
+				toggle.setAttribute("aria-expanded", "false");
+			});
 		});
 	}
 

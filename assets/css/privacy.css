@@ -70,14 +70,28 @@
 
 .privacy-layout {
 	align-items: start;
+	column-gap: var(--space-6);
 	display: grid;
-	gap: var(--space-16);
-	grid-template-columns: minmax(220px, 360px) minmax(0, 1fr);
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.privacy-toc {
+	grid-column: 1 / span 4;
+}
+
+.privacy-sections {
+	grid-column: 6 / span 7;
 }
 
 @media (max-width: 1023px) {
 	.privacy-layout {
 		grid-template-columns: 1fr;
+		row-gap: var(--space-10);
+	}
+
+	.privacy-toc,
+	.privacy-sections {
+		grid-column: 1 / -1;
 	}
 }
 
@@ -85,7 +99,15 @@
 	background: var(--grey-100);
 	padding: var(--space-8);
 	position: sticky;
-	top: calc(var(--header-stuck) + var(--space-4));
+	top: var(--space-8);
+}
+
+body:has(.site-header) .privacy-toc {
+	top: calc(var(--header) + var(--space-8));
+}
+
+.privacy-toc-toggle {
+	display: none;
 }
 
 .privacy-toc p {
@@ -117,8 +139,53 @@
 	color: var(--navy-900);
 	font-family: var(--font-display);
 	font-weight: var(--weight-semibold);
+	letter-spacing: 0.02em;
 	line-height: var(--leading-none);
 	padding-left: 18px;
+}
+
+@media (max-width: 1023px) {
+	.privacy-toc {
+		padding: 0;
+		position: static;
+	}
+
+	.privacy-toc p {
+		display: none;
+	}
+
+	.privacy-toc-toggle {
+		align-items: center;
+		background: none;
+		border: 0;
+		color: var(--navy-900);
+		display: flex;
+		font-family: var(--font-display);
+		font-size: var(--text-md);
+		font-weight: var(--weight-semibold);
+		justify-content: space-between;
+		line-height: var(--leading-none);
+		padding: var(--space-8);
+		width: 100%;
+	}
+
+	.privacy-toc-toggle .icon {
+		height: 12px;
+		width: 12px;
+	}
+
+	.privacy-toc.is-open .privacy-toc-toggle .icon {
+		transform: rotate(180deg);
+	}
+
+	.privacy-toc ul {
+		display: none;
+		padding: 0 var(--space-8) var(--space-8);
+	}
+
+	.privacy-toc.is-open ul {
+		display: block;
+	}
 }
 
 .privacy-sections {
@@ -128,7 +195,11 @@
 }
 
 .privacy-sections section {
-	scroll-margin-top: calc(var(--header-stuck) + var(--space-6));
+	scroll-margin-top: var(--space-8);
+}
+
+body:has(.site-header) .privacy-sections section {
+	scroll-margin-top: calc(var(--header) + var(--space-8));
 }
 
 .privacy-sections h2 {
@@ -153,14 +224,15 @@
 	margin: 0;
 }
 
+.privacy-copy ul {
+	list-style: disc;
+	padding-left: 30px;
+}
+
 .privacy-copy p + ul,
 .privacy-copy ul + p,
 .privacy-copy p + p {
 	margin-top: var(--space-6);
-}
-
-.privacy-copy ul {
-	padding-left: 30px;
 }
 
 .privacy-copy li + li {
@@ -170,6 +242,12 @@
 .privacy-copy a {
 	color: inherit;
 	font-weight: var(--weight-semibold);
+	text-decoration: underline;
+}
+
+.privacy-copy a[href^="tel:"] {
+	font-weight: inherit;
+	text-decoration: none;
 }
 
 .privacy-sections .text-link {

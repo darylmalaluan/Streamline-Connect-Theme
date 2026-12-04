@@ -29,8 +29,12 @@ $slc_privacy_sections = slc_privacy_sections();
 	<section class="privacy-body">
 		<div class="wrap privacy-layout">
 			<nav class="privacy-toc" aria-label="<?php echo esc_attr( slc_plain( 'privacy_toc_label', __( 'On this page', 'streamlineconnect' ) ) ); ?>" data-legal-toc>
+				<button class="privacy-toc-toggle" type="button" aria-expanded="false" aria-controls="privacy-toc-list">
+					<span><?php echo esc_html( slc_plain( 'privacy_toc_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></span>
+					<?php slc_icon( 'chevron.svg' ); ?>
+				</button>
 				<p><?php echo esc_html( slc_plain( 'privacy_toc_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
-				<ul>
+				<ul id="privacy-toc-list">
 					<?php foreach ( $slc_privacy_sections as $section ) : ?>
 						<li><a href="#<?php echo esc_attr( $section['id'] ); ?>"><?php echo wp_strip_all_tags( $section['heading'] ); ?></a></li>
 					<?php endforeach; ?>
