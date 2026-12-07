@@ -2380,6 +2380,13 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	margin-bottom: var(--space-6);
 }
 
+/* Accreditation marks and the licence badge stack from the left. */
+.accreditations {
+	align-items: flex-start;
+	display: flex;
+	flex-direction: column;
+}
+
 /* Row of accreditation marks. */
 .accreditations ul {
 	display: flex;
@@ -2394,15 +2401,44 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	width: 58px;
 }
 
-/* Contractor licence under the ISO marks. */
+/* Contractor licence under the ISO marks. Navy badge from the WIP footer. */
 .accreditations .licence {
-	color: var(--grey-700);
-	margin: var(--space-4) 0 0;
+	align-items: center;
+	background: var(--navy-900);
+	border-radius: 4px;
+	color: var(--white);
+	display: inline-flex;
+	font-size: 10px;
+	font-weight: var(--weight-regular);
+	gap: var(--space-2);
+	line-height: 1.2;
+	align-self: flex-start;
+	flex: none;
+	margin: var(--space-3) 0 0;
+	padding: var(--space-2);
 	text-transform: none;
+	width: max-content;
+}
+
+.accreditations .licence .icon {
+	height: 12px;
+	width: 12px;
 }
 
 .accreditations .licence span {
+	display: inline;
+}
+
+.accreditations .licence-rule {
+	background: var(--white);
 	display: block;
+	flex: none;
+	height: 12px;
+	width: 1px;
+}
+
+.accreditations .licence span:last-child {
+	font-weight: var(--weight-semibold);
 }
 
 /* Footer link columns. */

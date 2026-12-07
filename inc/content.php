@@ -1036,12 +1036,12 @@ function slc_footer_columns() {
 					'url'   => slc_url( '/capabilities/communications-infrastructure/' ),
 				),
 				array(
-					'label' => __( 'Power & Energy', 'streamlineconnect' ),
-					'url'   => slc_url( '/capabilities/power-and-energy/' ),
-				),
-				array(
 					'label' => __( 'Modular', 'streamlineconnect' ),
 					'url'   => slc_url( '/capabilities/modular-infrastructure/' ),
+				),
+				array(
+					'label' => __( 'Power & Energy', 'streamlineconnect' ),
+					'url'   => slc_url( '/capabilities/power-and-energy/' ),
 				),
 			),
 		),

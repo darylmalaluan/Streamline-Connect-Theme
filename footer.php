@@ -127,7 +127,9 @@ if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 					<li><?php echo slc_picture( array( 'field' => 'iso_14001', 'file' => 'images/iso-14001.png', 'width' => 58, 'height' => 128, 'alt' => __( 'ISO 14001 environmental management', 'streamlineconnect' ), 'attr_field' => 'iso_14001' ) ); ?></li>
 				</ul>
 				<p class="licence">
+					<?php slc_icon( 'lightning.svg' ); ?>
 					<span<?php echo slc_attr_html( 'footer_licence' ); ?>><?php echo esc_html( slc_plain( 'footer_licence', __( 'Electrical Contractors License', 'streamlineconnect' ) ) ); ?></span>
+					<span class="licence-rule" aria-hidden="true"></span>
 					<span<?php echo slc_attr_html( 'footer_licence_number' ); ?>><?php echo esc_html( slc_plain( 'footer_licence_number', 'EC014858' ) ); ?></span>
 				</p>
 			</div>
