@@ -420,7 +420,6 @@ function slc_create_pages() {
 	$keep[] = $about;
 	$keep[] = slc_ensure_page( 'Our Story', 'our-story', slc_section_html( array( 'about' => 'About', 'our_story' => 'Our Story' ) ), $about );
 	$keep[] = slc_ensure_page( 'Leadership', 'leadership', slc_section_html( array( 'management' => 'Management', 'team_capabilities' => 'Team Capabilities' ) ), $about );
-	$keep[] = slc_ensure_page( 'How we deliver', 'how-we-deliver', '<p>' . esc_html__( 'From a defined construction package to a broader infrastructure project, Streamline involves the people responsible for delivery in planning the work. Our own crews undertake the core stages, supported by trusted contractors under our management where required. On projects involving both site construction and manufacturing, these activities proceed in parallel.', 'streamlineconnect' ) . '</p>' . slc_section_html( array( 'the_delivery_model' => 'The Delivery Model', 'facilities' => 'Facilities' ) ), $about );
 
 	$contact = slc_ensure_page( 'Contact', 'contact', '<p>' . esc_html__( 'Tell us what you\'re planning, where the site is and the programme you\'re working on.', 'streamlineconnect' ) . '</p><p><a href="mailto:hello@streamlineconnect.com.au">hello@streamlineconnect.com.au</a></p><p>' . esc_html__( 'Perth, Western Australia', 'streamlineconnect' ) . '</p>' );
 	$keep[]  = $contact;
@@ -451,6 +450,43 @@ function slc_create_pages() {
 	flush_rewrite_rules( false );
 }
 add_action( 'init', 'slc_create_pages', 20 );
+add_action( 'init', 'slc_retire_how_we_deliver_page', 26 );
+
+/**
+ * The WIP board has no How we deliver page. Move it to the trash once,
+ * and send saved links to the Home section.
+ */
+function slc_retire_how_we_deliver_page() {
+	if ( 'removed' === get_option( 'slc_how_we_deliver_page' ) ) {
+		return;
+	}
+
+	$page = get_page_by_path( 'about/how-we-deliver' );
+	if ( ! $page instanceof WP_Post ) {
+		$page = get_page_by_path( 'how-we-deliver' );
+	}
+	if ( $page instanceof WP_Post && 'trash' !== $page->post_status ) {
+		wp_trash_post( $page->ID );
+	}
+
+	global $wpdb;
+	$rows = $wpdb->get_results( "SELECT meta_id, meta_value FROM {$wpdb->postmeta} WHERE meta_value LIKE '%/about/how-we-deliver%'" );
+	foreach ( $rows as $row ) {
+		$next = preg_replace( '#/about/how-we-deliver/?(\#[^"\'\s<]*)?#', '/home/#how_we_deliver', (string) $row->meta_value );
+		if ( ! is_string( $next ) || $next === $row->meta_value ) {
+			continue;
+		}
+		$wpdb->update(
+			$wpdb->postmeta,
+			array( 'meta_value' => $next ),
+			array( 'meta_id' => (int) $row->meta_id ),
+			array( '%s' ),
+			array( '%d' )
+		);
+	}
+
+	update_option( 'slc_how_we_deliver_page', 'removed', false );
+}
 add_action( 'init', 'slc_ensure_legal_pages', 21 );
 add_action( 'init', 'slc_publish_under_construction_front', 30 );
 

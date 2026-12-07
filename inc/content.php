@@ -431,10 +431,6 @@ function slc_about_menu() {
 						'label' => __( 'Explore our capabilities', 'streamlineconnect' ),
 						'url'   => slc_url( '/capabilities/' ),
 					),
-					array(
-						'label' => __( 'See how we deliver', 'streamlineconnect' ),
-						'url'   => slc_url( '/about/how-we-deliver/' ),
-					),
 				),
 			),
 			array(
@@ -445,21 +441,6 @@ function slc_about_menu() {
 					array(
 						'label' => __( 'Team capabilities', 'streamlineconnect' ),
 						'url'   => slc_url( '/about/leadership/#leadership_team_heading' ),
-					),
-				),
-			),
-			array(
-				'title'   => __( 'How we deliver', 'streamlineconnect' ),
-				'url'     => slc_url( '/about/how-we-deliver/' ),
-				'summary' => __( 'We work from design through to commissioning, with support continuing after handover. Our own crews and technical teams handle the core work.', 'streamlineconnect' ),
-				'links'   => array(
-					array(
-						'label' => __( 'The delivery model', 'streamlineconnect' ),
-						'url'   => slc_url( '/about/how-we-deliver/#the_delivery_model' ),
-					),
-					array(
-						'label' => __( 'Facilities', 'streamlineconnect' ),
-						'url'   => slc_url( '/about/how-we-deliver/#facilities' ),
 					),
 				),
 			),
@@ -1105,7 +1086,7 @@ function slc_footer_columns() {
 				),
 				array(
 					'label' => __( 'How we deliver', 'streamlineconnect' ),
-					'url'   => slc_url( '/about/how-we-deliver/' ),
+					'url'   => slc_url( '/home/#how_we_deliver' ),
 				),
 				array(
 					'label' => __( 'Industries', 'streamlineconnect' ),

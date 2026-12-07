@@ -118,7 +118,7 @@ Our extensive remote experience means we understand the additional challenges th
 
 	$add( 'tab', '', 'Comms enquiry' );
 	$add( 'wysiwyg', 'comms_enquiry_heading', 'Heading', 'Discuss your communications project', 'inline' );
-	$add( 'wysiwyg', 'comms_enquiry_body', 'Body', 'Tell us about the network you’re planning, the site and the programme you’re working on. We’ll establish Streamline’s scope and the steps needed to get the work underway.' );
+	$add( 'wysiwyg', 'comms_enquiry_body', 'Body', 'Tell us what you’re planning, where it needs to be delivered and the operational requirements of the network. We’ll work with you to define a practical approach to design, construction, integration and commissioning.' );
 	$add( 'text', 'comms_enquiry_label', 'Button', 'Discuss your project' );
 
 	return $items;

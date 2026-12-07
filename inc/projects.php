@@ -93,6 +93,9 @@ function slc_projects_field_catalog() {
 	$add( 'text', 'projects_region_label', 'Region label', 'Region' );
 	$add( 'text', 'projects_view_label', 'View label', 'View project' );
 
+	$add( 'tab', '', 'Listing enquiry' );
+	$add( 'wysiwyg', 'projects_enquiry_body', 'Body', 'Whether your scope is already defined or you need help developing the solution, talk to us about what you’re looking to deliver.' );
+
 	return $items;
 }
 

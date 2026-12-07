@@ -119,7 +119,7 @@ function slc_leadership_field_catalog() {
 	$add( 'tab', '', 'Leadership enquiry' );
 	$add( 'wysiwyg', 'leadership_enquiry_heading', 'Heading', 'Discuss your project', 'inline' );
 	$add( 'wysiwyg', 'leadership_enquiry_body', 'Body', 'Tell us what you’re planning, where the site is and the programme you’re working on.' );
-	$add( 'text', 'leadership_enquiry_label', 'Button', 'Discuss your project.' );
+	$add( 'text', 'leadership_enquiry_label', 'Button', 'Discuss your project' );
 
 	return $items;
 }
@@ -351,7 +351,7 @@ function slc_leadership_link_defaults() {
 			'kicker' => __( 'How We Deliver', 'streamlineconnect' ),
 			'title'  => __( 'See how our capabilities come together<br>in project delivery', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
-			'url'    => '/about/how-we-deliver/',
+			'url'    => '/home/#how_we_deliver',
 			'file'   => 'images/about/explore-3.png',
 			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
 		),

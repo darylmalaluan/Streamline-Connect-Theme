@@ -263,8 +263,8 @@ function slc_power_field_catalog() {
 
 	$add( 'tab', '', 'Power enquiry' );
 	$add( 'wysiwyg', 'power_enquiry_heading', 'Heading', 'Discuss your power project', 'inline' );
-	$add( 'wysiwyg', 'power_enquiry_body', 'Body', 'Tell us what needs powering, where it will operate and which services are already available.' );
-	$add( 'text', 'power_enquiry_label', 'Button', 'Discuss your project.' );
+	$add( 'wysiwyg', 'power_enquiry_body', 'Body', 'Whether you have a defined scope or need help developing the right solution, tell us what needs to be delivered and where. We can work to your requirements or help develop a practical power solution for the site.' );
+	$add( 'text', 'power_enquiry_label', 'Button', 'Discuss your project' );
 
 	return $items;
 }

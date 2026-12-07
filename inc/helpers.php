@@ -202,6 +202,25 @@ function slc_rich( $key, $fallback = '' ) {
 }
 
 /**
+ * Body copy from one page, or the theme fallback when that field is empty.
+ *
+ * @param int    $post_id  Page that stores the field.
+ * @param string $key      Field name.
+ * @param string $fallback Theme copy.
+ * @return string
+ */
+function slc_rich_from( $post_id, $key, $fallback = '' ) {
+	$value = ( $post_id && function_exists( 'get_field' ) ) ? get_field( $key, $post_id ) : null;
+	$html  = is_string( $value ) && '' !== trim( wp_strip_all_tags( $value ) ) ? $value : $fallback;
+
+	if ( ! preg_match( '/<(?:p|br|ul|ol|div|h[1-6]|blockquote)\b/i', $html ) ) {
+		$html = wpautop( $html );
+	}
+
+	return wp_kses_post( $html );
+}
+
+/**
  * URL from a text field, or the theme destination.
  *
  * @param string $key      Field name.

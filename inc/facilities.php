@@ -142,9 +142,9 @@ We needed offices and amenities that could be deployed without permanent mains p
 	$add( 'text', 'facility_built_url', 'Link', '/capabilities/modular-infrastructure/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Facility enquiry' );
-	$add( 'wysiwyg', 'facility_enquiry_heading', 'Heading', 'Discuss your<br>facilities project', 'inline' );
-	$add( 'wysiwyg', 'facility_enquiry_body', 'Body', 'Tell us which facilities your team needs, how many people they’ll serve and where they’ll be used. We’ll discuss suitable configurations, power options and any supporting infrastructure required.' );
-	$add( 'text', 'facility_enquiry_label', 'Button', 'Discuss your project' );
+	$add( 'wysiwyg', 'facility_enquiry_heading', 'Heading', 'Discuss your facility<br>requirements', 'inline' );
+	$add( 'wysiwyg', 'facility_enquiry_body', 'Body', 'Tell us what you need, how many people it needs to support and where it will be used. We’ll help determine the right facility, configuration and power solution for your site.' );
+	$add( 'text', 'facility_enquiry_label', 'Button', 'Discuss your requirements' );
 
 	return $items;
 }

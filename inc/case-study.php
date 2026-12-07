@@ -41,13 +41,23 @@ add_action( 'admin_post_slc_toggle_project_featured', 'slc_toggle_project_featur
 add_action( 'wp_ajax_slc_toggle_project_featured', 'slc_toggle_project_featured' );
 
 /**
- * Temporary. Hide the site header, enquiry band, and footer on every page
- * while the client is still filling the site in.
+ * Temporary. The header and footer are visible so they can be checked.
+ * Set this back to true to hide them again.
  *
  * @return bool
  */
 function slc_project_chrome_hidden() {
-	return true;
+	return false;
+}
+
+/**
+ * Temporary. The shared enquiry band is visible with the header and footer.
+ * Set this back to true to hide the band again.
+ *
+ * @return bool
+ */
+function slc_project_enquiry_hidden() {
+	return false;
 }
 
 /**

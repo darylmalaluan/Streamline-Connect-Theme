@@ -15,7 +15,8 @@ $slc_enquiry_heading       = __( 'Tell us about your project', 'streamlineconnec
 $slc_enquiry_body_field    = 'enquiry_body';
 $slc_enquiry_body          = __( 'Tell us what you\'re planning, where the site is and the programme you\'re working on.', 'streamlineconnect' );
 $slc_enquiry_label_field   = 'discuss_enquiry_label';
-$slc_enquiry_label         = __( 'Discuss your project.', 'streamlineconnect' );
+$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
+$slc_enquiry_body_post     = 0;
 
 if ( function_exists( 'slc_is_capabilities_page' ) && slc_is_capabilities_page() ) {
 	$slc_enquiry_heading_field = 'capabilities_enquiry_heading';
@@ -31,25 +32,25 @@ if ( function_exists( 'slc_is_story_page' ) && slc_is_story_page() ) {
 	$slc_enquiry_body_field    = 'story_enquiry_body';
 	$slc_enquiry_body          = __( 'Tell us what you’re planning, where the site is and the programme you’re working to.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'story_enquiry_label';
-	$slc_enquiry_label         = __( 'Discuss your project.', 'streamlineconnect' );
+	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
 }
 
 if ( function_exists( 'slc_is_communications_page' ) && slc_is_communications_page() ) {
 	$slc_enquiry_heading_field = 'comms_enquiry_heading';
 	$slc_enquiry_heading       = __( 'Discuss your communications project', 'streamlineconnect' );
 	$slc_enquiry_body_field    = 'comms_enquiry_body';
-	$slc_enquiry_body          = __( 'Tell us about the network you’re planning, the site and the programme you’re working on. We’ll establish Streamline’s scope and the steps needed to get the work underway.', 'streamlineconnect' );
+	$slc_enquiry_body          = __( 'Tell us what you’re planning, where it needs to be delivered and the operational requirements of the network. We’ll work with you to define a practical approach to design, construction, integration and commissioning.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'comms_enquiry_label';
 	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
 }
 
 if ( function_exists( 'slc_is_facilities_page' ) && slc_is_facilities_page() ) {
 	$slc_enquiry_heading_field = 'facility_enquiry_heading';
-	$slc_enquiry_heading       = __( 'Discuss your<br>facilities project', 'streamlineconnect' );
+	$slc_enquiry_heading       = __( 'Discuss your facility<br>requirements', 'streamlineconnect' );
 	$slc_enquiry_body_field    = 'facility_enquiry_body';
-	$slc_enquiry_body          = __( 'Tell us which facilities your team needs, how many people they’ll serve and where they’ll be used. We’ll discuss suitable configurations, power options and any supporting infrastructure required.', 'streamlineconnect' );
+	$slc_enquiry_body          = __( 'Tell us what you need, how many people it needs to support and where it will be used. We’ll help determine the right facility, configuration and power solution for your site.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'facility_enquiry_label';
-	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
+	$slc_enquiry_label         = __( 'Discuss your requirements', 'streamlineconnect' );
 }
 
 if ( function_exists( 'slc_is_data_rooms_page' ) && slc_is_data_rooms_page() ) {
@@ -63,11 +64,11 @@ if ( function_exists( 'slc_is_data_rooms_page' ) && slc_is_data_rooms_page() ) {
 
 if ( function_exists( 'slc_is_modular_page' ) && slc_is_modular_page() ) {
 	$slc_enquiry_heading_field = 'modular_enquiry_heading';
-	$slc_enquiry_heading       = __( 'Tell us about your project', 'streamlineconnect' );
+	$slc_enquiry_heading       = __( 'Discuss your facility<br>requirements', 'streamlineconnect' );
 	$slc_enquiry_body_field    = 'modular_enquiry_body';
-	$slc_enquiry_body          = __( 'Tell us what infrastructure you’re planning, where the room will operate and what services are already available. We’ll work through the manufacturing requirements and any site works needed for installation.', 'streamlineconnect' );
+	$slc_enquiry_body          = __( 'Tell us what you need, how many people it needs to support and where it will be used. We’ll help determine the right facility, configuration and power solution for your site.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'modular_enquiry_label';
-	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
+	$slc_enquiry_label         = __( 'Discuss your requirements', 'streamlineconnect' );
 }
 
 if ( function_exists( 'slc_is_leadership_page' ) && slc_is_leadership_page() ) {
@@ -76,25 +77,39 @@ if ( function_exists( 'slc_is_leadership_page' ) && slc_is_leadership_page() ) {
 	$slc_enquiry_body_field    = 'leadership_enquiry_body';
 	$slc_enquiry_body          = __( 'Tell us what you’re planning, where the site is and the programme you’re working on.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'leadership_enquiry_label';
-	$slc_enquiry_label         = __( 'Discuss your project.', 'streamlineconnect' );
+	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
 }
 
 if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 	$slc_enquiry_heading_field = 'power_enquiry_heading';
 	$slc_enquiry_heading       = __( 'Discuss your power project', 'streamlineconnect' );
 	$slc_enquiry_body_field    = 'power_enquiry_body';
-	$slc_enquiry_body          = __( 'Tell us what needs powering, where it will operate and which services are already available.', 'streamlineconnect' );
+	$slc_enquiry_body          = __( 'Whether you have a defined scope or need help developing the right solution, tell us what needs to be delivered and where. We can work to your requirements or help develop a practical power solution for the site.', 'streamlineconnect' );
 	$slc_enquiry_label_field   = 'power_enquiry_label';
-	$slc_enquiry_label         = __( 'Discuss your project.', 'streamlineconnect' );
+	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
+}
+
+if ( function_exists( 'slc_is_about_page' ) && slc_is_about_page() ) {
+	$slc_enquiry_heading_field = 'about_enquiry_heading';
+	$slc_enquiry_heading       = __( 'Discuss your project', 'streamlineconnect' );
+}
+
+if ( ( function_exists( 'slc_is_projects_page' ) && slc_is_projects_page() ) || ( function_exists( 'slc_is_case_study' ) && slc_is_case_study() ) ) {
+	$slc_enquiry_body_field = 'projects_enquiry_body';
+	$slc_enquiry_body       = __( 'Whether your scope is already defined or you need help developing the solution, talk to us about what you’re looking to deliver.', 'streamlineconnect' );
+	if ( function_exists( 'slc_is_case_study' ) && slc_is_case_study() && function_exists( 'slc_projects_page_post' ) ) {
+		$slc_projects_page     = slc_projects_page_post();
+		$slc_enquiry_body_post = $slc_projects_page instanceof WP_Post ? (int) $slc_projects_page->ID : 0;
+	}
 }
 ?>
-<?php if ( ( ! function_exists( 'slc_project_chrome_hidden' ) || ! slc_project_chrome_hidden() ) && ( ! function_exists( 'slc_is_contact_page' ) || ! slc_is_contact_page() ) && ( ! function_exists( 'slc_is_privacy_page' ) || ! slc_is_privacy_page() ) && ( ! function_exists( 'slc_is_terms_page' ) || ! slc_is_terms_page() ) ) : ?>
+<?php if ( ( ! function_exists( 'slc_project_enquiry_hidden' ) || ! slc_project_enquiry_hidden() ) && ( ! function_exists( 'slc_is_contact_page' ) || ! slc_is_contact_page() ) && ( ! function_exists( 'slc_is_privacy_page' ) || ! slc_is_privacy_page() ) && ( ! function_exists( 'slc_is_terms_page' ) || ! slc_is_terms_page() ) ) : ?>
 <!-- Enquiry band: headline, then the note and button. Capabilities uses its own copy. The Contact page uses its own form instead. -->
 <section class="enquiry" aria-labelledby="<?php echo esc_attr( slc_content_id( $slc_enquiry_heading_field, 'enquiry_heading' ) ); ?>">
 	<div class="wrap enquiry-layout">
 		<h2<?php echo slc_attr_html( $slc_enquiry_heading_field, '', 'enquiry_heading' ); ?> data-reveal style="--i:0"><?php echo slc_inline( $slc_enquiry_heading_field, $slc_enquiry_heading ); ?></h2>
 		<div class="enquiry-copy">
-			<div<?php echo slc_attr_html( $slc_enquiry_body_field ); ?> data-reveal style="--i:1"><?php echo slc_rich( $slc_enquiry_body_field, $slc_enquiry_body ); ?></div>
+			<div<?php echo slc_attr_html( $slc_enquiry_body_field ); ?> data-reveal style="--i:1"><?php echo $slc_enquiry_body_post ? slc_rich_from( $slc_enquiry_body_post, $slc_enquiry_body_field, $slc_enquiry_body ) : slc_rich( $slc_enquiry_body_field, $slc_enquiry_body ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<a<?php echo slc_attr_html( $slc_enquiry_label_field, 'btn' ); ?> data-reveal style="--i:2" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( $slc_enquiry_label_field, $slc_enquiry_label ) ); ?><?php slc_icon( 'plus.svg' ); ?></a>
 		</div>
 	</div>

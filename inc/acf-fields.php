@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '65';
+	$version  = '66';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -608,7 +608,7 @@ function slc_field_catalog() {
 	$add( 'tab', '', 'Enquiry', '', 'basic', false, 'theme' );
 	$add( 'wysiwyg', 'enquiry_heading', 'Heading', 'Tell us about your project', 'inline', false, 'theme' );
 	$add( 'wysiwyg', 'enquiry_body', 'Body', "Tell us what you're planning, where the site is and the programme you're working on.", 'basic', false, 'theme' );
-	$add( 'text', 'discuss_enquiry_label', 'Button', 'Discuss your project.', 'basic', false, 'theme' );
+	$add( 'text', 'discuss_enquiry_label', 'Button', 'Discuss your project', 'basic', false, 'theme' );
 
 	$add( 'tab', '', 'Footer', '', 'basic', false, 'theme' );
 	$add( 'image', 'footer_logo', 'Logo', '', 'basic', false, 'theme' );
@@ -1312,6 +1312,76 @@ function slc_replace_saved_copy( $post_id, $key, $previous, $next ) {
 
 	update_field( $key, $next, $post_id );
 }
+
+/**
+ * Bring each orange enquiry band in line with the current WIP frames.
+ *
+ * Runs once. Replaces a field only while it still has the previous sentence.
+ */
+function slc_apply_enquiry_band() {
+	if ( '1' === get_option( 'slc_enquiry_band_copy' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	$pages    = array(
+		'about'      => get_page_by_path( 'about' ),
+		'projects'   => function_exists( 'slc_projects_page_post' ) ? slc_projects_page_post() : null,
+		'comms'      => function_exists( 'slc_communications_page_post' ) ? slc_communications_page_post() : null,
+		'facilities' => function_exists( 'slc_facilities_page_post' ) ? slc_facilities_page_post() : null,
+		'modular'    => function_exists( 'slc_modular_page_post' ) ? slc_modular_page_post() : null,
+		'power'      => function_exists( 'slc_power_page_post' ) ? slc_power_page_post() : null,
+		'story'      => function_exists( 'slc_story_page_post' ) ? slc_story_page_post() : null,
+		'leadership' => function_exists( 'slc_leadership_page_post' ) ? slc_leadership_page_post() : null,
+	);
+	foreach ( $pages as $page ) {
+		if ( ! $page instanceof WP_Post ) {
+			return;
+		}
+	}
+	if ( ! $settings ) {
+		return;
+	}
+
+	$facility_heading = 'Discuss your facility<br>requirements';
+	$facility_body    = 'Tell us what you need, how many people it needs to support and where it will be used. We’ll help determine the right facility, configuration and power solution for your site.';
+	$comms_body       = 'Tell us what you’re planning, where it needs to be delivered and the operational requirements of the network. We’ll work with you to define a practical approach to design, construction, integration and commissioning.';
+	$power_body       = 'Whether you have a defined scope or need help developing the right solution, tell us what needs to be delivered and where. We can work to your requirements or help develop a practical power solution for the site.';
+	$projects_body    = 'Whether your scope is already defined or you need help developing the solution, talk to us about what you’re looking to deliver.';
+
+	slc_replace_saved_copy( $settings, 'discuss_enquiry_label', 'Discuss your project.', 'Discuss your project' );
+	slc_replace_saved_copy( $pages['about']->ID, 'about_enquiry_heading', '', 'Discuss your project' );
+	slc_replace_saved_copy( $pages['projects']->ID, 'projects_enquiry_body', '', $projects_body );
+	slc_replace_saved_copy(
+		$pages['comms']->ID,
+		'comms_enquiry_body',
+		'Tell us about the network you’re planning, the site and the programme you’re working on. We’ll establish Streamline’s scope and the steps needed to get the work underway.',
+		$comms_body
+	);
+	slc_replace_saved_copy( $pages['facilities']->ID, 'facility_enquiry_heading', array( 'Discuss your<br>facilities project', 'Discuss your facilities project' ), $facility_heading );
+	slc_replace_saved_copy(
+		$pages['facilities']->ID,
+		'facility_enquiry_body',
+		'Tell us which facilities your team needs, how many people they’ll serve and where they’ll be used. We’ll discuss suitable configurations, power options and any supporting infrastructure required.',
+		$facility_body
+	);
+	slc_replace_saved_copy( $pages['facilities']->ID, 'facility_enquiry_label', 'Discuss your project', 'Discuss your requirements' );
+	slc_replace_saved_copy( $pages['modular']->ID, 'modular_enquiry_heading', 'Tell us about your project', $facility_heading );
+	slc_replace_saved_copy(
+		$pages['modular']->ID,
+		'modular_enquiry_body',
+		'Tell us what infrastructure you’re planning, where the room will operate and what services are already available. We’ll work through the manufacturing requirements and any site works needed for installation.',
+		$facility_body
+	);
+	slc_replace_saved_copy( $pages['modular']->ID, 'modular_enquiry_label', 'Discuss your project', 'Discuss your requirements' );
+	slc_replace_saved_copy( $pages['power']->ID, 'power_enquiry_body', 'Tell us what needs powering, where it will operate and which services are already available.', $power_body );
+	slc_replace_saved_copy( $pages['power']->ID, 'power_enquiry_label', 'Discuss your project.', 'Discuss your project' );
+	slc_replace_saved_copy( $pages['story']->ID, 'story_enquiry_label', 'Discuss your project.', 'Discuss your project' );
+	slc_replace_saved_copy( $pages['leadership']->ID, 'leadership_enquiry_label', 'Discuss your project.', 'Discuss your project' );
+
+	update_option( 'slc_enquiry_band_copy', '1', false );
+}
+add_action( 'acf/init', 'slc_apply_enquiry_band', 30 );
 
 /**
  * Bring saved page copy in line with the current WIP text.

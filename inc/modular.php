@@ -143,9 +143,9 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 	$add( 'text', 'modular_projects_url', 'Section button link', '/projects/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular enquiry' );
-	$add( 'wysiwyg', 'modular_enquiry_heading', 'Heading', 'Tell us about your project', 'inline' );
-	$add( 'wysiwyg', 'modular_enquiry_body', 'Body', 'Tell us what infrastructure you’re planning, where the room will operate and what services are already available. We’ll work through the manufacturing requirements and any site works needed for installation.' );
-	$add( 'text', 'modular_enquiry_label', 'Button', 'Discuss your project' );
+	$add( 'wysiwyg', 'modular_enquiry_heading', 'Heading', 'Discuss your facility<br>requirements', 'inline' );
+	$add( 'wysiwyg', 'modular_enquiry_body', 'Body', 'Tell us what you need, how many people it needs to support and where it will be used. We’ll help determine the right facility, configuration and power solution for your site.' );
+	$add( 'text', 'modular_enquiry_label', 'Button', 'Discuss your requirements' );
 
 	return $items;
 }

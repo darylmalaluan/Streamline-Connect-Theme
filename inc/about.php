@@ -105,6 +105,9 @@ function slc_about_field_catalog() {
 		$add( 'text', "about_explore_{$n}_url", $card['kicker'] . ' link', $card['url'], 'basic', 'Path or full URL.' );
 	}
 
+	$add( 'tab', '', 'About enquiry' );
+	$add( 'wysiwyg', 'about_enquiry_heading', 'Heading', 'Discuss your project', 'inline' );
+
 	return $items;
 }
 
@@ -184,7 +187,7 @@ function slc_about_explore_defaults() {
 			'title'  => __( 'From planning through<br>to delivery', 'streamlineconnect' ),
 			'text'   => __( 'See how we bring together design, construction, manufacturing, installation and commissioning, with the flexibility to deliver a defined scope or help develop the solution.', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
-			'url'    => '/about/how-we-deliver/',
+			'url'    => '/home/#how_we_deliver',
 			'file'   => 'images/about/explore-3.png',
 			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
 		),

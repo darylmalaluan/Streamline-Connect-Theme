@@ -116,7 +116,7 @@ function slc_story_field_catalog() {
 	$add( 'tab', '', 'Story enquiry' );
 	$add( 'wysiwyg', 'story_enquiry_heading', 'Heading', 'Discuss your project', 'inline' );
 	$add( 'wysiwyg', 'story_enquiry_body', 'Body', 'Tell us what you’re planning, where the site is and the programme you’re working to.' );
-	$add( 'text', 'story_enquiry_label', 'Button', 'Discuss your project.' );
+	$add( 'text', 'story_enquiry_label', 'Button', 'Discuss your project' );
 
 	return $items;
 }
@@ -182,7 +182,7 @@ function slc_story_link_defaults() {
 			'kicker' => __( 'How We Deliver', 'streamlineconnect' ),
 			'title'  => __( 'See how our capabilities come together<br>in project delivery', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
-			'url'    => '/about/how-we-deliver/',
+			'url'    => '/home/#how_we_deliver',
 			'file'   => 'images/about/explore-3.png',
 			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
 		),
@@ -307,7 +307,7 @@ function slc_apply_story_wip_frame() {
 
 	$link_url = (string) get_post_meta( $id, 'story_link_2_url', true );
 	if ( false !== strpos( $link_url, '/capabilities' ) && false === strpos( $link_url, 'how-we-deliver' ) ) {
-		update_field( 'story_link_2_url', '/about/how-we-deliver/', $id );
+		update_field( 'story_link_2_url', '/home/#how_we_deliver', $id );
 	}
 
 	$swaps = array(
