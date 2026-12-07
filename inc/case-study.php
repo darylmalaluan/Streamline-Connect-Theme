@@ -25,10 +25,7 @@ add_action( 'init', 'slc_migrate_project_posts', 30 );
 add_action( 'acf/init', 'slc_seed_project_detail_images', 40 );
 add_action( 'template_redirect', 'slc_redirect_legacy_project_url' );
 add_action( 'template_redirect', 'slc_limit_project_editor_pages', 1 );
-add_action( 'admin_menu', 'slc_hide_project_editor_profile', 999 );
-add_action( 'admin_bar_menu', 'slc_hide_project_editor_profile_bar', 99999 );
 add_action( 'admin_bar_menu', 'slc_trim_project_editor_toolbar', 99999 );
-add_action( 'admin_init', 'slc_block_project_editor_profile' );
 add_action( 'pre_get_posts', 'slc_limit_project_editor_media_query' );
 add_filter( 'ajax_query_attachments_args', 'slc_limit_project_editor_media_ajax' );
 add_filter( 'wp_count_attachments', 'slc_project_editor_attachment_counts', 10, 2 );
@@ -85,37 +82,6 @@ function slc_limit_project_editor_pages() {
 }
 
 /**
- * Hide Profile from a Project Editor. Logout stays in the account menu.
- */
-function slc_hide_project_editor_profile() {
-	if ( ! slc_is_project_editor_user() ) {
-		return;
-	}
-
-	remove_menu_page( 'profile.php' );
-}
-
-/**
- * Remove the account menu's profile link for a Project Editor.
- *
- * @param WP_Admin_Bar $bar Admin bar.
- */
-function slc_hide_project_editor_profile_bar( $bar ) {
-	if ( ! slc_is_project_editor_user() ) {
-		return;
-	}
-
-	$bar->remove_node( 'edit-profile' );
-	$bar->remove_node( 'user-info' );
-
-	$account = $bar->get_node( 'my-account' );
-	if ( $account ) {
-		$account->href = admin_url( 'edit.php?post_type=project' );
-		$bar->add_node( $account );
-	}
-}
-
-/**
  * Keep a Project Editor inside Projects from the top bar.
  *
  * The Streamline logo keeps its name. Visit Site, search, and New are removed.
@@ -131,23 +97,6 @@ function slc_trim_project_editor_toolbar( $bar ) {
 	$bar->remove_node( 'search' );
 	$bar->remove_node( 'command-palette' );
 	$bar->remove_node( 'new-content' );
-}
-
-/**
- * Send a Project Editor who opens Profile back to Projects.
- */
-function slc_block_project_editor_profile() {
-	if ( wp_doing_ajax() || ! slc_is_project_editor_user() ) {
-		return;
-	}
-
-	global $pagenow;
-	if ( 'profile.php' !== $pagenow ) {
-		return;
-	}
-
-	wp_safe_redirect( admin_url( 'edit.php?post_type=project' ) );
-	exit;
 }
 
 /**
@@ -729,16 +678,16 @@ function slc_register_capability_taxonomy() {
 }
 
 /**
- * The three capabilities, in menu order.
+ * The capabilities, in menu order.
  *
  * @return string[]
  */
 function slc_capability_names() {
-	return array( 'Communications Infrastructure', 'Power & Energy', 'Modular Infrastructure' );
+	return array( 'Communications Infrastructure', 'Power & Energy', 'Modular Infrastructure', 'Data Rooms' );
 }
 
 /**
- * Add the three capabilities once, and keep a typed value when it matches one.
+ * Add the capabilities once, and keep a typed value when it matches one.
  */
 function slc_seed_capabilities() {
 	if ( ! taxonomy_exists( 'capability' ) ) {
@@ -760,14 +709,14 @@ function slc_seed_capabilities() {
 		}
 	}
 
-	if ( '1' === get_option( 'slc_capability_terms' ) ) {
-		return;
-	}
-
 	foreach ( slc_capability_names() as $name ) {
 		if ( ! term_exists( $name, 'capability' ) ) {
 			wp_insert_term( $name, 'capability' );
 		}
+	}
+
+	if ( '1' === get_option( 'slc_capability_terms' ) ) {
+		return;
 	}
 
 	$projects = get_posts(
@@ -1016,13 +965,13 @@ function slc_set_project_featured( $post_id, $featured ) {
 }
 
 /**
- * Put the featured star between Capability and Date.
+ * Put Set to Featured between Capability and Date.
  *
  * @param string[] $columns List columns.
  * @return string[]
  */
 function slc_project_featured_column( $columns ) {
-	$label = '<span class="dashicons dashicons-star-filled" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Featured', 'streamlineconnect' ) . '</span>';
+	$label = __( 'Set to Featured', 'streamlineconnect' );
 	$next  = array();
 	foreach ( $columns as $key => $column ) {
 		if ( 'date' === $key ) {
@@ -1084,9 +1033,9 @@ function slc_project_featured_assets( $hook ) {
 		return;
 	}
 
-	$css = '.fixed .column-featured,.column-featured{width:2.5em;text-align:center;}'
-		. '.column-featured .dashicons{width:20px;height:20px;font-size:20px;vertical-align:middle;}'
-		. 'th.column-featured .dashicons{color:#1d2327;}'
+	$css = '.fixed .column-featured,.column-featured{width:11em;text-align:center;padding-left:1em;padding-right:1em;}'
+		. '.column-featured .slc-feature-toggle{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;vertical-align:middle;}'
+		. '.column-featured .dashicons{width:20px;height:20px;font-size:20px;}'
 		. 'a.slc-feature-toggle{display:inline-flex;color:#c3c4c7;text-decoration:none;}'
 		. 'a.slc-feature-toggle.is-featured{color:#dba617;}'
 		. 'a.slc-feature-toggle:hover,a.slc-feature-toggle:focus{color:#1d2327;}'
