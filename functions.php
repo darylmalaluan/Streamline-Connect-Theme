@@ -264,15 +264,19 @@ function slc_assets() {
 		);
 	}
 
-	if ( is_page( 'contact' ) || is_page_template( 'page-contact.php' ) ) {
+	$contact_view = is_page( 'contact' ) || is_page_template( 'page-contact.php' );
+	$thanks_view  = is_page( 'thank-you' ) || is_page_template( 'page-thank-you.php' );
+	if ( $contact_view || $thanks_view ) {
 		$contact_css = get_theme_file_path( 'assets/css/contact.css' );
-		$contact_js  = get_theme_file_path( 'assets/js/contact.js' );
 		wp_enqueue_style(
 			'slc-contact',
 			get_theme_file_uri( 'assets/css/contact.css' ),
 			array( 'slc-theme' ),
 			file_exists( $contact_css ) ? (string) filemtime( $contact_css ) : '1.0.0'
 		);
+	}
+	if ( $contact_view ) {
+		$contact_js = get_theme_file_path( 'assets/js/contact.js' );
 		wp_enqueue_script(
 			'slc-contact',
 			get_theme_file_uri( 'assets/js/contact.js' ),

@@ -137,6 +137,14 @@
 		updateEnquiryType();
 		syncSubmit();
 	});
-	document.addEventListener("wpcf7mailsent", syncSubmit);
+	document.addEventListener("wpcf7mailsent", function (event) {
+		if (!form.contains(event.target)) {
+			return;
+		}
+		var next = form.getAttribute("data-thank-you");
+		if (next) {
+			window.location.assign(next);
+		}
+	});
 	syncSubmit();
 })();

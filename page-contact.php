@@ -58,7 +58,7 @@ get_header();
 				);
 				?>
 			</div>
-			<div class="contact-form">
+			<div class="contact-form" data-thank-you="<?php echo esc_url( slc_url( '/thank-you/' ) ); ?>">
 				<?php echo slc_contact_form_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</div>

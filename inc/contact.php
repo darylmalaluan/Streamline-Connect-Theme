@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'init', 'slc_prepare_contact_page', 25 );
+add_action( 'init', 'slc_prepare_thank_you_page', 25 );
 add_action( 'init', 'slc_sync_contact_form', 30 );
 add_action( 'acf/init', 'slc_seed_contact_images', 40 );
 add_action( 'acf/init', 'slc_apply_contact_wip_frame', 43 );
@@ -56,6 +57,76 @@ function slc_prepare_contact_page() {
 	}
 
 	update_post_meta( $page->ID, '_wp_page_template', 'page-contact.php' );
+}
+
+/**
+ * Publish the Thank you page and keep it on the Contact hero template.
+ */
+function slc_prepare_thank_you_page() {
+	$page = get_page_by_path( 'thank-you' );
+	if ( ! $page instanceof WP_Post ) {
+		$created = wp_insert_post(
+			array(
+				'post_title'   => 'Thank you',
+				'post_name'    => 'thank-you',
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '',
+			),
+			true
+		);
+		if ( is_wp_error( $created ) || ! $created ) {
+			return;
+		}
+		update_post_meta( (int) $created, '_wp_page_template', 'page-thank-you.php' );
+		return;
+	}
+
+	if ( 'page-thank-you.php' !== get_page_template_slug( $page->ID ) ) {
+		update_post_meta( $page->ID, '_wp_page_template', 'page-thank-you.php' );
+	}
+}
+
+/**
+ * The Contact hero photograph, for the Contact page and the Thank you page.
+ *
+ * @return string
+ */
+function slc_contact_hero_image() {
+	$page = slc_contact_page_post();
+	$id   = 0;
+	$alt  = __( 'Communications tower and site buildings on red earth at dusk.', 'streamlineconnect' );
+	if ( $page instanceof WP_Post && function_exists( 'get_field' ) ) {
+		$id   = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( 'contact_hero_image', $page->ID ) ) : 0;
+		$saved = get_field( 'contact_hero_alt', $page->ID );
+		if ( is_string( $saved ) && '' !== trim( wp_strip_all_tags( $saved ) ) ) {
+			$alt = trim( wp_strip_all_tags( $saved ) );
+		}
+	}
+
+	if ( $id && function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( $id ) ) {
+		$html = wp_get_attachment_image(
+			$id,
+			'full',
+			false,
+			array(
+				'class'         => 'hero-photo',
+				'loading'       => 'eager',
+				'decoding'      => 'async',
+				'fetchpriority' => 'high',
+				'alt'           => $alt,
+			)
+		);
+		if ( $html ) {
+			return $html;
+		}
+	}
+
+	return sprintf(
+		'<img src="%1$s" alt="%2$s" width="1920" height="800" class="hero-photo" loading="eager" decoding="async" fetchpriority="high">',
+		esc_url( get_theme_file_uri( 'assets/images/contact/hero.png' ) ),
+		esc_attr( $alt )
+	);
 }
 
 /**

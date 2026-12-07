@@ -12,6 +12,38 @@
 	}
 }
 
+/* Same shape as Send enquiry. Orange at rest, navy on hover. */
+.contact-hero--thanks .btn {
+	background: var(--orange-500);
+	color: var(--navy-900);
+	margin-top: var(--space-8);
+	max-width: 100%;
+	width: 370px;
+}
+
+.contact-hero--thanks .btn:hover,
+.contact-hero--thanks .btn:focus-visible {
+	background: var(--navy-900);
+	color: var(--white);
+}
+
+/* The thank-you page has no form under the hero, so the photograph fills the screen. */
+.contact-hero--thanks.hero {
+	height: calc(100vh - var(--header));
+	height: calc(100svh - var(--header));
+	height: calc(100dvh - var(--header));
+	min-height: min-content;
+}
+
+@media (max-width: 1439px) {
+	.contact-hero--thanks.hero {
+		height: calc(100vh - var(--header));
+		height: calc(100svh - var(--header));
+		height: calc(100dvh - var(--header));
+		min-height: min-content;
+	}
+}
+
 .contact-crumb {
 	align-items: center;
 	color: var(--white);

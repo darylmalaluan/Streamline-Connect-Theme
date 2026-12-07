@@ -129,7 +129,7 @@ function slc_nav_items() {
 			'url'     => slc_url( '/projects/' ),
 			'root'    => 'projects',
 			'menu'    => false,
-			'chevron' => false,
+			'chevron' => true,
 		),
 		array(
 			'label'   => __( 'About', 'streamlineconnect' ),
@@ -352,11 +352,49 @@ function slc_products_menu() {
 			'title' => __( 'Zero Emission Rooms', 'streamlineconnect' ),
 			'text'  => __( 'Off-grid facilities without dependence on diesel generation.', 'streamlineconnect' ),
 			'url'   => $zer,
-			'file'  => 'images/modular/panel-1.jpg',
-			'alt'   => __( 'A white Zero Emission Room with rooftop solar panels.', 'streamlineconnect' ),
+			'file'  => 'images/products/menu-zer.png',
+			'alt'   => __( 'A white Zero Emission Room with a green ZER mark.', 'streamlineconnect' ),
 		),
 	);
 }
+
+/**
+ * Use the cut-out Zero Emission Room in the Products menu.
+ *
+ * Swaps the saved photograph only while it still points at the rooftop photograph.
+ * Runs once.
+ */
+function slc_apply_products_menu_photo() {
+	if ( '1' === get_option( 'slc_products_menu_photo' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_import_theme_asset' ) ) {
+		return;
+	}
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	if ( ! $settings ) {
+		return;
+	}
+
+	$previous = (int) slc_import_theme_asset( 'images/modular/panel-1.jpg', 'Modular Infrastructure, Zero Emission Room' );
+	$current  = (int) get_post_meta( $settings, 'menu_products_feature_image', true );
+	if ( $previous && $current === $previous ) {
+		$next = (int) slc_import_theme_asset( 'images/products/menu-zer.png', 'Products menu, Zero Emission Room' );
+		if ( $next ) {
+			update_field( 'menu_products_feature_image', $next, $settings );
+		}
+	}
+
+	if ( function_exists( 'slc_replace_saved_copy' ) ) {
+		slc_replace_saved_copy(
+			$settings,
+			'menu_products_feature_alt',
+			'A white Zero Emission Room with rooftop solar panels.',
+			'A white Zero Emission Room with a green ZER mark.'
+		);
+	}
+
+	update_option( 'slc_products_menu_photo', '1', false );
+}
+add_action( 'acf/init', 'slc_apply_products_menu_photo', 45 );
 
 /**
  * About menu. Columns are the pages under About, and each link is a section on that page.
