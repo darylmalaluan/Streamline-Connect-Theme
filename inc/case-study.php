@@ -41,13 +41,12 @@ add_action( 'admin_post_slc_toggle_project_featured', 'slc_toggle_project_featur
 add_action( 'wp_ajax_slc_toggle_project_featured', 'slc_toggle_project_featured' );
 
 /**
- * Temporary. The header and footer are visible so they can be checked.
- * Set this back to true to hide them again.
+ * The header and footer stay visible, except on the under-construction page.
  *
  * @return bool
  */
 function slc_project_chrome_hidden() {
-	return false;
+	return function_exists( 'slc_is_under_construction_page' ) && slc_is_under_construction_page();
 }
 
 /**

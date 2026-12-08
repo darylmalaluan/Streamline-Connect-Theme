@@ -103,7 +103,7 @@ if ( ( function_exists( 'slc_is_projects_page' ) && slc_is_projects_page() ) || 
 	}
 }
 ?>
-<?php if ( ( ! function_exists( 'slc_project_enquiry_hidden' ) || ! slc_project_enquiry_hidden() ) && ( ! function_exists( 'slc_is_contact_page' ) || ! slc_is_contact_page() ) && ( ! function_exists( 'slc_is_privacy_page' ) || ! slc_is_privacy_page() ) && ( ! function_exists( 'slc_is_terms_page' ) || ! slc_is_terms_page() ) ) : ?>
+<?php if ( ( ! function_exists( 'slc_project_enquiry_hidden' ) || ! slc_project_enquiry_hidden() ) && ( ! function_exists( 'slc_is_under_construction_page' ) || ! slc_is_under_construction_page() ) && ( ! function_exists( 'slc_is_contact_page' ) || ! slc_is_contact_page() ) && ( ! function_exists( 'slc_is_privacy_page' ) || ! slc_is_privacy_page() ) && ( ! function_exists( 'slc_is_terms_page' ) || ! slc_is_terms_page() ) ) : ?>
 <!-- Enquiry band: headline, then the note and button. Capabilities uses its own copy. The Contact page uses its own form instead. -->
 <section class="enquiry" aria-labelledby="<?php echo esc_attr( slc_content_id( $slc_enquiry_heading_field, 'enquiry_heading' ) ); ?>">
 	<div class="wrap enquiry-layout">
