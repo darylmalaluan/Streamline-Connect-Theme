@@ -79,14 +79,16 @@ $slc_links  = slc_leadership_links();
 								<button class="text-link leader-more" type="button" aria-expanded="false"<?php echo '' !== $person['summary'] ? ' data-always="true"' : ''; ?>><?php esc_html_e( 'Read more', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-link.svg' ); ?></button>
 							</div>
 							<div class="leader-overlay" hidden>
-								<div class="leader-overlay-head">
-									<h3><?php echo esc_html( $person['name'] ); ?></h3>
-									<button class="text-link text-link--light leader-close" type="button"><?php esc_html_e( 'Close', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-light.svg' ); ?></button>
+								<div class="leader-overlay-panel">
+									<div class="leader-overlay-head">
+										<h3><?php echo esc_html( $person['name'] ); ?></h3>
+										<button class="text-link text-link--light leader-close" type="button"><?php esc_html_e( 'Close', 'streamlineconnect' ); ?><?php slc_icon( 'arrow-light.svg' ); ?></button>
+									</div>
+									<?php if ( '' !== $person['role'] ) : ?>
+										<p class="leader-role"><?php echo esc_html( $person['role'] ); ?></p>
+									<?php endif; ?>
+									<div class="leader-overlay-bio"><?php echo wp_kses_post( $person['bio'] ); ?></div>
 								</div>
-								<?php if ( '' !== $person['role'] ) : ?>
-									<p class="leader-role"><?php echo esc_html( $person['role'] ); ?></p>
-								<?php endif; ?>
-								<div class="leader-overlay-bio"><?php echo wp_kses_post( $person['bio'] ); ?></div>
 							</div>
 						</li>
 					<?php endforeach; ?>

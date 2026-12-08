@@ -40,21 +40,81 @@
 		});
 	}
 
-	function closeCard(card) {
+	var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	function focusWithoutScroll(node) {
+		if (!node) {
+			return;
+		}
+		var root = document.documentElement;
+		var previous = root.style.scrollBehavior;
+		root.style.scrollBehavior = "auto";
+		node.focus({ preventScroll: true });
+		root.style.scrollBehavior = previous;
+	}
+
+	function clearClose(card) {
+		var overlay = card.querySelector(".leader-overlay");
+		if (card._slcCloseTimer) {
+			window.clearTimeout(card._slcCloseTimer);
+			card._slcCloseTimer = 0;
+		}
+		if (card._slcOpenTimer) {
+			window.clearTimeout(card._slcOpenTimer);
+			card._slcOpenTimer = 0;
+		}
+		if (overlay && card._slcOnClose) {
+			overlay.removeEventListener("transitionend", card._slcOnClose);
+			card._slcOnClose = null;
+		}
+		if (overlay && card._slcOnOpen) {
+			overlay.removeEventListener("transitionend", card._slcOnOpen);
+			card._slcOnOpen = null;
+		}
+	}
+
+	function finishClose(card) {
+		var overlay = card.querySelector(".leader-overlay");
+		clearClose(card);
+		if (!overlay || card.classList.contains("is-open")) {
+			return;
+		}
+		overlay.hidden = true;
+		card.classList.remove("is-closing");
+		var back = card._slcReturnFocus;
+		card._slcReturnFocus = null;
+		if (back) {
+			focusWithoutScroll(back);
+		}
+	}
+
+	function closeCard(card, returnFocus) {
 		var overlay = card.querySelector(".leader-overlay");
 		var button = card.querySelector(".leader-more");
 		if (!overlay || !card.classList.contains("is-open")) {
 			return;
 		}
+		clearClose(card);
+		card._slcReturnFocus = returnFocus ? button : null;
 		card.classList.add("is-closing");
 		card.classList.remove("is-open");
 		if (button) {
 			button.setAttribute("aria-expanded", "false");
 		}
-		window.setTimeout(function () {
-			overlay.hidden = true;
-			card.classList.remove("is-closing");
-		}, 260);
+		if (reduceMotion) {
+			finishClose(card);
+			return;
+		}
+		card._slcOnClose = function (event) {
+			if (event.target !== overlay || event.propertyName.indexOf("transform") === -1) {
+				return;
+			}
+			finishClose(card);
+		};
+		overlay.addEventListener("transitionend", card._slcOnClose);
+		card._slcCloseTimer = window.setTimeout(function () {
+			finishClose(card);
+		}, 600);
 	}
 
 	function openCard(card) {
@@ -68,37 +128,69 @@
 		if (!overlay) {
 			return;
 		}
+		clearClose(card);
+		card.classList.remove("is-closing");
 		overlay.hidden = false;
-		window.requestAnimationFrame(function () {
+		if (reduceMotion) {
 			card.classList.add("is-open");
-		});
+		} else {
+			void overlay.offsetWidth;
+			card.classList.add("is-open");
+		}
 		if (button) {
 			button.setAttribute("aria-expanded", "true");
 		}
 		var close = card.querySelector(".leader-close");
-		if (close) {
-			close.focus();
+		if (!close) {
+			return;
 		}
+		if (reduceMotion) {
+			focusWithoutScroll(close);
+			return;
+		}
+		card._slcOnOpen = function (event) {
+			if (event.target !== overlay || event.propertyName.indexOf("transform") === -1) {
+				return;
+			}
+			overlay.removeEventListener("transitionend", card._slcOnOpen);
+			card._slcOnOpen = null;
+			if (card.classList.contains("is-open")) {
+				focusWithoutScroll(close);
+			}
+		};
+		overlay.addEventListener("transitionend", card._slcOnOpen);
+		card._slcOpenTimer = window.setTimeout(function () {
+			card._slcOpenTimer = 0;
+			if (!card._slcOnOpen || !card.classList.contains("is-open")) {
+				return;
+			}
+			overlay.removeEventListener("transitionend", card._slcOnOpen);
+			card._slcOnOpen = null;
+			focusWithoutScroll(close);
+		}, 600);
 	}
 
 	cards.forEach(function (card) {
 		var more = card.querySelector(".leader-more");
 		var close = card.querySelector(".leader-close");
 		if (more) {
+			more.addEventListener("mousedown", function (event) {
+				event.preventDefault();
+			});
 			more.addEventListener("click", function () {
 				if (card.classList.contains("is-open")) {
-					closeCard(card);
+					closeCard(card, true);
 					return;
 				}
 				openCard(card);
 			});
 		}
 		if (close) {
+			close.addEventListener("mousedown", function (event) {
+				event.preventDefault();
+			});
 			close.addEventListener("click", function () {
-				closeCard(card);
-				if (more) {
-					more.focus();
-				}
+				closeCard(card, true);
 			});
 		}
 	});
@@ -107,7 +199,9 @@
 		if (event.key !== "Escape") {
 			return;
 		}
-		cards.forEach(closeCard);
+		cards.forEach(function (card) {
+			closeCard(card);
+		});
 	});
 
 	revealButtons();
