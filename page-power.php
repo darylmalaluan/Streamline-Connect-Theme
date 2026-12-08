@@ -95,35 +95,7 @@ get_header();
 				<div><?php echo slc_rich( 'power_projects_intro', __( 'Explore Streamline’s electrical, renewable energy and remote power projects. See how our teams install power systems around the equipment, site services and operating conditions they need to support.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<article class="project">
-			<?php
-			echo slc_picture(
-				array(
-					'field'  => 'power_project_image',
-					'file'   => 'images/power/project.jpg',
-					'width'  => 716,
-					'height' => 477,
-					'alt'    => slc_plain( 'power_project_alt', __( 'Zero Emission Rooms at a remote site in warm evening light.', 'streamlineconnect' ) ),
-					'class'  => 'power-project-photo',
-				)
-			);
-			?>
-			<div class="project-copy">
-				<h3><?php echo esc_html( slc_plain( 'power_project_title', __( 'Rio Tinto rail operations', 'streamlineconnect' ) ) ); ?></h3>
-				<div class="project-summary"><?php echo slc_rich( 'power_project_summary', __( 'ZER supplied 20-foot office configurations to support rail operations, providing relocatable infrastructure that meets the changing requirements of regional rail environments.', 'streamlineconnect' ) ); ?></div>
-				<ul class="chips">
-					<li><?php echo esc_html( slc_plain( 'power_project_chip_1', __( 'Facilities', 'streamlineconnect' ) ) ); ?></li>
-					<li><?php echo esc_html( slc_plain( 'power_project_chip_2', __( 'Power', 'streamlineconnect' ) ) ); ?></li>
-				</ul>
-			</div>
-			<div class="project-spec">
-				<dl>
-					<div><dt><?php esc_html_e( 'Sector', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'power_project_sector', __( 'Mining and resources', 'streamlineconnect' ) ) ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Client', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'power_project_client', __( 'Mining operator', 'streamlineconnect' ) ) ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Location', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'power_project_location', __( 'Pilbara, WA', 'streamlineconnect' ) ) ); ?></dd></div>
-				</dl>
-			</div>
-		</article>
+		<?php slc_the_featured_projects(); ?>
 		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'power_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'power_projects_bar', __( 'View our projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 

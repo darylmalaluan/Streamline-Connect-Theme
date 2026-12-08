@@ -118,35 +118,7 @@ That experience informs the Communication Equipment Rooms (CERs) and Modular Dat
 				<div><?php echo slc_rich( 'dataroom_projects_intro', __( 'Streamline’s Zero Emission offices, crib rooms and ablution blocks supported crews installing a major wireless network at a Pilbara mine site. Powered by integrated solar and battery systems, they provided the project team with offices and amenities without separate diesel generators.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<article class="project">
-			<?php
-			echo slc_picture(
-				array(
-					'field'  => 'dataroom_project_image',
-					'file'   => 'images/facilities/project.jpg',
-					'width'  => 716,
-					'height' => 477,
-					'alt'    => slc_plain( 'dataroom_project_alt', __( 'Zero Emission Rooms lined along a red-dirt track at sunset.', 'streamlineconnect' ) ),
-					'class'  => 'dataroom-project-photo',
-				)
-			);
-			?>
-			<div class="project-copy">
-				<h3><?php echo esc_html( slc_plain( 'dataroom_project_title', __( 'Rio Tinto rail operations', 'streamlineconnect' ) ) ); ?></h3>
-				<div class="project-summary"><?php echo slc_rich( 'dataroom_project_summary', __( 'ZER supplied 20-foot office configurations to support rail operations, providing relocatable infrastructure that meets the changing requirements of regional rail environments.', 'streamlineconnect' ) ); ?></div>
-				<ul class="chips">
-					<li><?php echo esc_html( slc_plain( 'dataroom_project_chip_1', __( 'Facilities', 'streamlineconnect' ) ) ); ?></li>
-					<li><?php echo esc_html( slc_plain( 'dataroom_project_chip_2', __( 'Power', 'streamlineconnect' ) ) ); ?></li>
-				</ul>
-			</div>
-			<div class="project-spec">
-				<dl>
-					<div><dt><?php esc_html_e( 'Sector', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'dataroom_project_sector', __( 'Mining and resources', 'streamlineconnect' ) ) ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Client', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'dataroom_project_client', __( 'Mining operator', 'streamlineconnect' ) ) ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Location', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'dataroom_project_location', __( 'Pilbara, WA', 'streamlineconnect' ) ) ); ?></dd></div>
-				</dl>
-			</div>
-		</article>
+		<?php slc_the_featured_projects(); ?>
 		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'dataroom_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'dataroom_projects_bar', __( 'Explore projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 

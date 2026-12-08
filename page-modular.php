@@ -141,35 +141,7 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore the modular infrastructure Streamline has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<article class="project">
-			<?php
-			echo slc_picture(
-				array(
-					'field'  => 'modular_project_image',
-					'file'   => 'images/facilities/project.jpg',
-					'width'  => 716,
-					'height' => 477,
-					'alt'    => slc_plain( 'modular_project_alt', __( 'Zero Emission Rooms lined along a red-dirt track at sunset.', 'streamlineconnect' ) ),
-					'class'  => 'modular-project-photo',
-				)
-			);
-			?>
-			<div class="project-copy">
-				<h3><?php echo esc_html( slc_plain( 'modular_project_title', __( 'Rio Tinto rail operations', 'streamlineconnect' ) ) ); ?></h3>
-				<div class="project-summary"><?php echo slc_rich( 'modular_project_summary', __( 'ZER supplied 20-foot office configurations to support rail operations, providing relocatable infrastructure that meets the changing requirements of regional rail environments.', 'streamlineconnect' ) ); ?></div>
-				<ul class="chips">
-					<li><?php echo esc_html( slc_plain( 'modular_project_chip_1', __( 'Facilities', 'streamlineconnect' ) ) ); ?></li>
-					<li><?php echo esc_html( slc_plain( 'modular_project_chip_2', __( 'Power', 'streamlineconnect' ) ) ); ?></li>
-				</ul>
-			</div>
-			<div class="project-spec">
-				<dl>
-					<div><dt><?php esc_html_e( 'Sector', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'modular_project_sector', __( 'Mining and resources', 'streamlineconnect' ) ) ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Client', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'modular_project_client', __( 'Mining operator', 'streamlineconnect' ) ) ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Location', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( slc_plain( 'modular_project_location', __( 'Pilbara, WA', 'streamlineconnect' ) ) ); ?></dd></div>
-				</dl>
-			</div>
-		</article>
+		<?php slc_the_featured_projects(); ?>
 		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'Explore our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 

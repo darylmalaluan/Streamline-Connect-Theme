@@ -951,6 +951,55 @@ function slc_featured_projects() {
 }
 
 /**
+ * Related-project rows for the pages that share that section.
+ *
+ * @param bool $reveal Add the home scroll reveal.
+ */
+function slc_the_featured_projects( $reveal = false ) {
+	foreach ( slc_featured_projects() as $project_index => $project ) {
+		$reveal_attr = $reveal ? ' data-reveal style="--i:' . esc_attr( (string) ( $project_index + 2 ) ) . '"' : '';
+		?>
+		<article class="project"<?php echo $reveal_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<?php if ( $project['image'] ) : ?>
+				<?php echo wp_get_attachment_image( $project['image'], 'large', false, array( 'alt' => $project['alt'] ) ); ?>
+			<?php else : ?>
+				<div class="project-photo" aria-hidden="true"></div>
+			<?php endif; ?>
+			<div class="project-copy">
+				<h3><a href="<?php echo esc_url( $project['url'] ); ?>"><?php echo esc_html( $project['title'] ); ?></a></h3>
+				<?php if ( '' !== $project['summary'] ) : ?>
+					<div class="project-summary"><p><?php echo esc_html( $project['summary'] ); ?></p></div>
+				<?php endif; ?>
+				<?php if ( $project['chips'] ) : ?>
+					<ul class="chips">
+						<?php foreach ( $project['chips'] as $chip ) : ?>
+							<li><?php echo esc_html( $chip ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
+			</div>
+			<div class="project-spec">
+				<dl>
+					<?php if ( '' !== $project['sector'] ) : ?>
+						<div><dt><?php esc_html_e( 'Sector', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( $project['sector'] ); ?></dd></div>
+					<?php endif; ?>
+					<?php if ( '' !== $project['client'] ) : ?>
+						<div><dt><?php esc_html_e( 'Client', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( $project['client'] ); ?></dd></div>
+					<?php endif; ?>
+					<?php if ( '' !== $project['location'] ) : ?>
+						<div><dt><?php esc_html_e( 'Location', 'streamlineconnect' ); ?></dt><dd><?php echo esc_html( $project['location'] ); ?></dd></div>
+					<?php endif; ?>
+				</dl>
+				<?php if ( '' !== $project['pdf'] ) : ?>
+					<a class="text-link" href="<?php echo esc_url( $project['pdf'] ); ?>" download><?php echo esc_html( $project['pdf_label'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+				<?php endif; ?>
+			</div>
+		</article>
+		<?php
+	}
+}
+
+/**
  * Save the featured flag for a project.
  *
  * @param int  $post_id  Project id.
