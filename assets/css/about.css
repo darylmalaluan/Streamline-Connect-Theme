@@ -94,6 +94,11 @@
 	}
 }
 
+/* Width the desktop rows are measured from. */
+.about-mosaic-frame {
+	container-type: inline-size;
+}
+
 /* Twelve photographs. Desktop keeps the four-row bento. */
 .about-mosaic {
 	display: grid;
@@ -114,12 +119,36 @@
 	}
 }
 
+/* Each desktop row matches its tallest photograph. */
+@media (min-width: 1024px) {
+	.about-mosaic {
+		grid-template-rows:
+			calc((3 * 100cqi - 3 * var(--space-6)) / 8)
+			calc((100cqi - 2 * var(--space-6)) / 4)
+			calc(9 * (100cqi - var(--space-6)) / 32)
+			calc((100cqi - 2 * var(--space-6)) / 4);
+	}
+}
+
 /* One bento photograph. */
 .about-shot {
 	margin: 0;
 	min-height: 0;
 	min-width: 0;
 	overflow: hidden;
+}
+
+/* Opens the photograph over the page. */
+.about-shot-open {
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0;
+	text-align: start;
+}
+
+.about-shot-open:focus-visible {
+	outline-offset: calc(-1 * var(--focus-offset));
 }
 
 .about-shot img {
@@ -192,6 +221,122 @@
 /* Wide 16:9 tile. */
 .about-shot--ratio-16-9 {
 	aspect-ratio: 16 / 9;
+}
+
+/* Desktop tiles fill the shared row instead of leaving a gap under a shorter photograph. */
+@media (min-width: 1024px) {
+	.about-shot--ratio-3-4,
+	.about-shot--ratio-4-3,
+	.about-shot--ratio-1,
+	.about-shot--ratio-wide,
+	.about-shot--ratio-9-16,
+	.about-shot--ratio-16-9 {
+		aspect-ratio: auto;
+		height: 100%;
+	}
+}
+
+/* The page stays still while a photograph is open. */
+html.about-lightbox-open {
+	overflow: hidden;
+}
+
+/* Full photograph over the same navy scrim as the open mega menu. */
+.about-lightbox {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	height: 100%;
+	justify-content: center;
+	margin: 0;
+	max-height: none;
+	max-width: none;
+	overflow: hidden;
+	padding: var(--space-12);
+	width: 100%;
+}
+
+.about-lightbox[open] {
+	display: flex;
+}
+
+.about-lightbox::backdrop {
+	background: var(--overlay);
+}
+
+/* Fade the scrim and photograph in together. */
+@keyframes about-lightbox-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+.about-lightbox[open],
+.about-lightbox[open]::backdrop {
+	animation: about-lightbox-in var(--duration) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.about-lightbox[open],
+	.about-lightbox[open]::backdrop {
+		animation: none;
+	}
+}
+
+/* White mat around the opened photograph. */
+.about-lightbox-frame {
+	background: var(--white);
+	max-height: calc(100vh - (var(--space-12) * 2));
+	max-width: calc(100vw - (var(--space-12) * 2));
+	padding: 10px;
+	position: relative;
+}
+
+/* X at the top-right corner of the white mat. */
+.about-lightbox-close {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	display: flex;
+	height: var(--touch);
+	justify-content: center;
+	padding: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+	transform: translate(100%, -100%);
+	width: var(--touch);
+}
+
+.about-lightbox-close .icon {
+	height: 20px;
+	width: 20px;
+}
+
+/* The opened photograph, inset by the white mat. */
+.about-lightbox-photo {
+	display: block;
+	height: auto;
+	max-height: calc(100vh - (var(--space-12) * 2) - 20px);
+	max-width: calc(100vw - (var(--space-12) * 2) - 20px);
+	object-fit: contain;
+	width: auto;
+}
+
+/* Two-up tiles share one shape, so a shorter photograph does not leave a gap. */
+@media (max-width: 1023px) and (min-width: 768px) {
+	.about-shot--ratio-3-4,
+	.about-shot--ratio-4-3,
+	.about-shot--ratio-1,
+	.about-shot--ratio-wide,
+	.about-shot--ratio-9-16,
+	.about-shot--ratio-16-9 {
+		aspect-ratio: 4 / 3;
+	}
 }
 
 /* Explore heading sits above the cards. The navy section heading colour comes from theme.css. */

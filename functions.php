@@ -96,11 +96,19 @@ function slc_assets() {
 
 	if ( is_page( 'about' ) || is_page_template( 'page-about.php' ) ) {
 		$about_css = get_theme_file_path( 'assets/css/about.css' );
+		$about_js = get_theme_file_path( 'assets/js/about.js' );
 		wp_enqueue_style(
 			'slc-about',
 			get_theme_file_uri( 'assets/css/about.css' ),
 			array( 'slc-theme' ),
 			file_exists( $about_css ) ? (string) filemtime( $about_css ) : '1.0.0'
+		);
+		wp_enqueue_script(
+			'slc-about',
+			get_theme_file_uri( 'assets/js/about.js' ),
+			array(),
+			file_exists( $about_js ) ? (string) filemtime( $about_js ) : '1.0.0',
+			true
 		);
 	}
 

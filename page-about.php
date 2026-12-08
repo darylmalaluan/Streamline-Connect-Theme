@@ -101,11 +101,19 @@ $slc_explore = slc_about_explore();
 				<h2 class="section-heading" id="the_people_behind_the_work" tabindex="-1"><?php echo slc_inline( 'about_people_heading', __( 'The people behind the work', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'about_people_body', __( "Our capability comes from the people who deliver the work. Across construction, electrical, communications, manufacturing and project delivery, our teams bring practical experience to the projects we undertake.\n\nWe want good people to build long-term careers at Streamline, developing their expertise, taking on greater responsibility and helping us build the capability we need for the future.", 'streamlineconnect' ) ); ?></div>
 			</div>
-			<div class="about-mosaic">
-				<?php foreach ( $slc_people as $shot ) : ?>
-					<figure class="about-shot about-shot--span-<?php echo esc_attr( $shot['span'] ); ?> about-shot--ratio-<?php echo esc_attr( $shot['ratio'] ); ?>"><?php echo slc_about_shot( $shot ); ?></figure>
-				<?php endforeach; ?>
+			<div class="about-mosaic-frame">
+				<div class="about-mosaic">
+					<?php foreach ( $slc_people as $shot ) : ?>
+						<button class="about-shot about-shot-open about-shot--span-<?php echo esc_attr( $shot['span'] ); ?> about-shot--ratio-<?php echo esc_attr( $shot['ratio'] ); ?>" type="button" aria-haspopup="dialog" aria-controls="about_lightbox"><?php echo slc_about_shot( $shot ); ?></button>
+					<?php endforeach; ?>
+				</div>
 			</div>
+			<dialog class="about-lightbox" id="about_lightbox">
+				<div class="about-lightbox-frame">
+					<button class="about-lightbox-close" type="button" aria-label="<?php esc_attr_e( 'Close', 'streamlineconnect' ); ?>"><?php slc_icon( 'close.svg' ); ?></button>
+					<img class="about-lightbox-photo" alt="">
+				</div>
+			</dialog>
 		</div>
 	</section>
 </main>
