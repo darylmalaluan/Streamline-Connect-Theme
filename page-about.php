@@ -94,7 +94,7 @@ $slc_explore = slc_about_explore();
 			</ul>
 		</div>
 	</section>
-	<!-- People: heading row, then nine photographs in reading order. -->
+	<!-- People: heading row, then twelve photographs in the bento. -->
 	<section class="section section--grey" aria-labelledby="the_people_behind_the_work">
 		<div class="wrap">
 			<div class="section-intro">
@@ -102,29 +102,9 @@ $slc_explore = slc_about_explore();
 				<div><?php echo slc_rich( 'about_people_body', __( "Our capability comes from the people who deliver the work. Across construction, electrical, communications, manufacturing and project delivery, our teams bring practical experience to the projects we undertake.\n\nWe want good people to build long-term careers at Streamline, developing their expertise, taking on greater responsibility and helping us build the capability we need for the future.", 'streamlineconnect' ) ); ?></div>
 			</div>
 			<div class="about-mosaic">
-				<div class="about-band">
-					<figure class="about-shot about-shot--feature"><?php echo slc_about_shot( $slc_people[0] ); ?></figure>
-					<div class="about-band__split">
-						<div class="about-stack">
-							<figure class="about-shot"><?php echo slc_about_shot( $slc_people[1] ); ?></figure>
-							<figure class="about-shot"><?php echo slc_about_shot( $slc_people[2] ); ?></figure>
-						</div>
-						<figure class="about-shot"><?php echo slc_about_shot( $slc_people[3] ); ?></figure>
-					</div>
-				</div>
-				<div class="about-band">
-					<div class="about-band__split">
-						<div class="about-stack">
-							<figure class="about-shot"><?php echo slc_about_shot( $slc_people[4] ); ?></figure>
-							<figure class="about-shot"><?php echo slc_about_shot( $slc_people[5] ); ?></figure>
-						</div>
-						<figure class="about-shot"><?php echo slc_about_shot( $slc_people[6] ); ?></figure>
-					</div>
-					<div class="about-stack">
-						<figure class="about-shot"><?php echo slc_about_shot( $slc_people[7] ); ?></figure>
-						<figure class="about-shot"><?php echo slc_about_shot( $slc_people[8] ); ?></figure>
-					</div>
-				</div>
+				<?php foreach ( $slc_people as $shot ) : ?>
+					<figure class="about-shot about-shot--span-<?php echo esc_attr( $shot['span'] ); ?> about-shot--ratio-<?php echo esc_attr( $shot['ratio'] ); ?>"><?php echo slc_about_shot( $shot ); ?></figure>
+				<?php endforeach; ?>
 			</div>
 		</div>
 	</section>

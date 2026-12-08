@@ -400,3 +400,90 @@
 		});
 	});
 })();
+
+(function () {
+	/*
+	 * Home hero. Advances every 6 seconds with a 600ms fade.
+	 * Pauses while the pointer is over the hero or keyboard focus is inside it.
+	 * Reduced motion leaves the first photograph in place.
+	 */
+	var root = document.querySelector("[data-hero-slides]");
+	if (!root) {
+		return;
+	}
+
+	var hero = root.closest(".hero");
+	var photos = Array.prototype.slice.call(root.querySelectorAll(".hero-photo"));
+	var bars = hero ? Array.prototype.slice.call(hero.querySelectorAll(".hero-bars button")) : [];
+	var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	var index = 0;
+	var timer = null;
+	var paused = false;
+
+	function show(next) {
+		if (!photos.length || next === index) {
+			return;
+		}
+		photos[index].classList.remove("is-current");
+		if (bars[index]) {
+			bars[index].setAttribute("aria-selected", "false");
+		}
+		index = next;
+		photos[index].classList.add("is-current");
+		if (bars[index]) {
+			bars[index].setAttribute("aria-selected", "true");
+		}
+	}
+
+	function stop() {
+		if (timer) {
+			window.clearInterval(timer);
+			timer = null;
+		}
+	}
+
+	function start() {
+		if (reduceMotion || paused || photos.length < 2 || timer) {
+			return;
+		}
+		timer = window.setInterval(function () {
+			show((index + 1) % photos.length);
+		}, 6000);
+	}
+
+	if (hero) {
+		hero.addEventListener("pointerenter", function (event) {
+			if (event.pointerType === "touch") {
+				return;
+			}
+			paused = true;
+			stop();
+		});
+		hero.addEventListener("pointerleave", function (event) {
+			if (event.pointerType === "touch") {
+				return;
+			}
+			paused = false;
+			start();
+		});
+		hero.addEventListener("focusin", function () {
+			paused = true;
+			stop();
+		});
+		hero.addEventListener("focusout", function (event) {
+			if (hero.contains(event.relatedTarget)) {
+				return;
+			}
+			paused = false;
+			start();
+		});
+	}
+
+	bars.forEach(function (bar, barIndex) {
+		bar.addEventListener("click", function () {
+			show(barIndex);
+		});
+	});
+
+	start();
+})();

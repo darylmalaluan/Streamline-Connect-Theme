@@ -19,8 +19,8 @@ $slc_links  = slc_leadership_links();
 			array(
 				'field'         => 'leadership_hero_image',
 				'file'          => 'images/our-story/roots.jpg',
-				'width'         => 1920,
-				'height'        => 800,
+				'width'         => 2752,
+				'height'        => 1536,
 				'alt'           => slc_plain( 'leadership_hero_alt', __( 'Two people walking a rocky site toward a tower and a crane.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',

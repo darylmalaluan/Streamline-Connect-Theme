@@ -81,7 +81,7 @@ function slc_story_field_catalog() {
 
 	$add( 'tab', '', 'Story hero' );
 	$add( 'image', 'story_hero_image', 'Photograph', '', 'basic', 'Crew photograph behind the headline.' );
-	$add( 'text', 'story_hero_alt', 'Photograph description', 'Streamline crew lined up in front of modular rooms.' );
+	$add( 'text', 'story_hero_alt', 'Photograph description', 'The Streamline crew in front of an Incident Management room.' );
 	$add( 'text', 'story_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'story_breadcrumb_parent', 'Breadcrumb parent', 'About' );
 	$add( 'text', 'story_breadcrumb_current', 'Breadcrumb current', 'Our Story' );
@@ -245,7 +245,7 @@ function slc_seed_story_images() {
 	}
 
 	$assets = array(
-		'story_hero_image'    => array( 'images/our-story/hero.png', 'Our Story hero, crew at the yard' ),
+		'story_hero_image'    => array( 'images/about/proximity-team.jpg', 'Our Story hero, crew at the Incident Management room' ),
 		'story_card_1_image'  => array( 'images/our-story/fibre.jpg', 'Our Story, underground fibre' ),
 		'story_card_2_image'  => array( 'images/communications/panel-2.png', 'Our Story, wireless mast' ),
 		'story_card_3_image'  => array( 'images/our-story/manufacture.png', 'Our Story, manufacture' ),

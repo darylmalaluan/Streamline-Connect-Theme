@@ -1094,6 +1094,80 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	width: 100%;
 }
 
+/* Stacked Home hero photographs. */
+.hero-slides {
+	inset: 0;
+	position: absolute;
+}
+
+/* A Home hero photograph waiting its turn. */
+.hero-slides .hero-photo {
+	opacity: 0;
+	transition: opacity 600ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-slides .hero-photo {
+		transition: none;
+	}
+
+	.hero-slides .hero-photo:not(.is-current) {
+		display: none;
+	}
+}
+
+/* The Home hero photograph on screen. */
+.hero-slides .hero-photo.is-current {
+	opacity: 1;
+}
+
+/* Hero photograph controls. Minimal bars at the bottom left. */
+.hero-bars {
+	bottom: var(--space-6);
+	display: flex;
+	gap: var(--space-2);
+	left: max(var(--gutter), calc((100% - var(--content)) / 2));
+	position: absolute;
+	z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-bars {
+		display: none;
+	}
+}
+
+/* Extra room under the Home copy so the photograph bars sit clear of it. */
+.hero:has(.hero-bars) .hero-body {
+	padding-bottom: calc(var(--gutter) + 28px);
+}
+
+/* One hero photograph bar. */
+.hero-bars button {
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	height: 20px;
+	padding: 8px 0;
+	width: 28px;
+}
+
+.hero-bars button:focus-visible {
+	outline: 2px solid var(--white);
+	outline-offset: 2px;
+}
+
+.hero-bars button::after {
+	background: rgb(255 255 255 / 45%);
+	content: "";
+	display: block;
+	height: 4px;
+}
+
+.hero-bars button[aria-selected="true"]::after {
+	background: var(--white);
+}
+
 /* Navy scrim over the hero photograph. */
 .hero-scrim {
 	background: var(--overlay-soft);
@@ -2129,6 +2203,11 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	max-width: 100%;
 	object-fit: contain;
 	width: auto;
+}
+
+/* Roy Hill mark. The frame draws this one taller than the shared logo height. */
+.logo-grid .logo-roy-hill {
+	max-height: 68px;
 }
 
 /* Built here: statement beside the photograph and product links. */

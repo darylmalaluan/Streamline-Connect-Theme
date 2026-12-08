@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '66';
+	$version  = '67';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -528,7 +528,7 @@ function slc_field_catalog() {
 	$add( 'wysiwyg', 'hero_heading', 'Heading', 'Critical Infrastructure.<br>Designed and Delivered.', 'inline' );
 	$add( 'wysiwyg', 'hero_body', 'Body', 'Streamline Connect combines design, manufacturing and construction capability to deliver communications, power and modular infrastructure from concept through to commissioning.' );
 	$add( 'image', 'hero_image', 'Photograph' );
-	$add( 'text', 'hero_image_alt', 'Photograph description', 'Tracked trencher laying cable beside a reel and site containers.' );
+	$add( 'text', 'hero_image_alt', 'Photograph description', 'A tracked trencher laying cable on a red-dirt site, with a Triton container beside the trench.' );
 	$add( 'text', 'hero_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_jumps() as $jump ) {
 		$add( 'text', $jump['field'], $jump['label'], $jump['label'] );
@@ -1311,6 +1311,48 @@ function slc_replace_saved_copy( $post_id, $key, $previous, $next ) {
 	}
 
 	update_field( $key, $next, $post_id );
+}
+
+/**
+ * Replace a saved image when it is empty or still one of the previous theme files.
+ *
+ * @param int             $post_id  Post that stores the field.
+ * @param string          $key      Image field name.
+ * @param string|string[] $previous Previous theme paths. An empty string also fills a blank field.
+ * @param string          $next     New theme path under assets/.
+ * @param string          $title    Attachment title.
+ */
+function slc_replace_saved_image( $post_id, $key, $previous, $next, $title ) {
+	if ( ! $post_id || ! function_exists( 'update_field' ) || ! function_exists( 'slc_import_theme_asset' ) ) {
+		return;
+	}
+
+	$replacement = (int) slc_import_theme_asset( $next, $title );
+	if ( ! $replacement ) {
+		return;
+	}
+
+	$current = (int) get_post_meta( $post_id, $key, true );
+	if ( $current === $replacement ) {
+		return;
+	}
+
+	$matched = false;
+	foreach ( (array) $previous as $old ) {
+		if ( '' === $old && ! $current ) {
+			$matched = true;
+			break;
+		}
+		$before = '' !== $old ? (int) slc_import_theme_asset( $old, $title ) : 0;
+		if ( $before && $current === $before ) {
+			$matched = true;
+			break;
+		}
+	}
+
+	if ( $matched ) {
+		update_field( $key, $replacement, $post_id );
+	}
 }
 
 /**

@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_leadership_page', 25 );
 add_action( 'acf/init', 'slc_seed_leadership_images', 40 );
 add_action( 'acf/init', 'slc_apply_leadership_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_leadership_hero_frame', 48 );
 
 /**
  * The Leadership page, under About.
@@ -436,4 +437,25 @@ Her responsibilities also include transactional records and payroll, alongside w
 	}
 
 	update_option( 'slc_leadership_wip_frame', '1', false );
+}
+
+/**
+ * Put the WIP Leadership hero back on the two people walking the site.
+ *
+ * The earlier photo pass used the Incident Management crew. The frame shows
+ * the walking photograph. Swaps only while the field still points at that crew.
+ */
+function slc_apply_leadership_hero_frame() {
+	if ( '1' === get_option( 'slc_leadership_hero_frame' ) || ! function_exists( 'slc_replace_saved_image' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_leadership_page_post();
+	if ( ! $page instanceof WP_Post || ! is_readable( get_theme_file_path( 'assets/images/our-story/roots.jpg' ) ) ) {
+		return;
+	}
+
+	slc_replace_saved_image( $page->ID, 'leadership_hero_image', array( '', 'images/about/proximity-team.jpg' ), 'images/our-story/roots.jpg', 'Leadership hero, people walking a site' );
+	slc_replace_saved_copy( $page->ID, 'leadership_hero_alt', 'The Streamline crew in front of an Incident Management room.', 'Two people walking a rocky site toward a tower and a crane.' );
+	update_option( 'slc_leadership_hero_frame', '1', false );
 }

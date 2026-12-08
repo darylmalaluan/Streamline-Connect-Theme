@@ -94,36 +94,27 @@
 	}
 }
 
-/* Nine photographs. Desktop keeps the two-band mosaic. */
+/* Twelve photographs. Desktop keeps the four-row bento. */
 .about-mosaic {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-6);
-}
-
-.about-band {
 	display: grid;
 	gap: var(--space-6);
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	min-height: 552px;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
-.about-band__split,
-.about-stack {
-	display: grid;
-	gap: var(--space-6);
-	min-height: 0;
-	min-width: 0;
+@media (max-width: 1023px) {
+	.about-mosaic {
+		grid-template-columns: 1fr 1fr;
+	}
 }
 
-.about-band__split {
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+@media (max-width: 767px) {
+	.about-mosaic {
+		gap: var(--space-4);
+		grid-template-columns: 1fr;
+	}
 }
 
-.about-stack {
-	grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-}
-
+/* One bento photograph. */
 .about-shot {
 	margin: 0;
 	min-height: 0;
@@ -138,29 +129,69 @@
 	width: 100%;
 }
 
+/* Two columns of the bento. */
+.about-shot--span-2 {
+	grid-column: span 2;
+}
+
+/* Three columns of the bento. */
+.about-shot--span-3 {
+	grid-column: span 3;
+}
+
+/* Four columns of the bento. */
+.about-shot--span-4 {
+	grid-column: span 4;
+}
+
+/* Five columns of the bento. */
+.about-shot--span-5 {
+	grid-column: span 5;
+}
+
+/* Six columns of the bento. */
+.about-shot--span-6 {
+	grid-column: span 6;
+}
+
 @media (max-width: 1023px) {
-	.about-mosaic {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-	}
-
-	.about-band,
-	.about-band__split,
-	.about-stack {
-		display: contents;
-		min-height: 0;
-	}
-
-	.about-shot {
-		aspect-ratio: 3 / 2;
+	.about-shot--span-2,
+	.about-shot--span-3,
+	.about-shot--span-4,
+	.about-shot--span-5,
+	.about-shot--span-6 {
+		grid-column: auto;
 	}
 }
 
-@media (max-width: 767px) {
-	.about-mosaic {
-		grid-template-columns: 1fr;
-		gap: var(--space-4);
-	}
+/* Portrait 3:4 tile. */
+.about-shot--ratio-3-4 {
+	aspect-ratio: 3 / 4;
+}
+
+/* Landscape 4:3 tile. */
+.about-shot--ratio-4-3 {
+	aspect-ratio: 4 / 3;
+}
+
+/* Square tile. */
+.about-shot--ratio-1 {
+	aspect-ratio: 1 / 1;
+}
+
+/* Wide tile, about 1.95:1. */
+.about-shot--ratio-wide {
+	aspect-ratio: 1.95 / 1;
+}
+
+/* Tall 9:16 tile. */
+.about-shot--ratio-9-16 {
+	aspect-ratio: 9 / 16;
+}
+
+/* Wide 16:9 tile. */
+.about-shot--ratio-16-9 {
+	aspect-ratio: 16 / 9;
 }
 
 /* Explore heading sits above the cards. The navy section heading colour comes from theme.css. */

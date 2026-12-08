@@ -19,21 +19,32 @@ get_header();
 ?>
 <main id="main">
 	<!-- Hero: photograph, dark scrim, then the centred copy column. -->
-	<section class="hero" aria-label="<?php esc_attr_e( 'Introduction', 'streamlineconnect' ); ?>"><?php
-		echo slc_picture(
-			array(
-				'field'         => 'hero_image',
-				'file'          => 'images/home/hero.jpg',
-				'width'         => 2752,
-				'height'        => 1536,
-				'alt'           => slc_plain( 'hero_image_alt', __( 'Tracked trencher laying cable beside a reel and site containers.', 'streamlineconnect' ) ),
-				'class'         => 'hero-photo',
-				'attr_field'    => 'hero_image',
-				'loading'       => 'eager',
-				'fetchpriority' => 'high',
-			)
-		);
-		?><div class="hero-scrim" aria-hidden="true"></div>
+	<section class="hero" aria-label="<?php esc_attr_e( 'Introduction', 'streamlineconnect' ); ?>">
+		<div class="hero-slides" data-hero-slides>
+			<?php foreach ( slc_home_hero_slides() as $slide_index => $slide ) : ?>
+				<?php
+				echo slc_picture(
+					array(
+						'field'         => $slide['field'],
+						'file'          => $slide['file'],
+						'width'         => $slide['width'],
+						'height'        => $slide['height'],
+						'alt'           => $slide['alt'],
+						'class'         => 'hero-photo' . ( 0 === $slide_index ? ' is-current' : '' ),
+						'attr_field'    => 0 === $slide_index ? 'hero_image' : '',
+						'loading'       => 0 === $slide_index ? 'eager' : 'lazy',
+						'fetchpriority' => 0 === $slide_index ? 'high' : '',
+					)
+				);
+				?>
+			<?php endforeach; ?>
+		</div>
+		<div class="hero-scrim" aria-hidden="true"></div>
+		<div class="hero-bars" role="tablist" aria-label="<?php esc_attr_e( 'Hero photographs', 'streamlineconnect' ); ?>">
+			<?php foreach ( slc_home_hero_slides() as $slide_index => $slide ) : ?>
+				<button type="button" role="tab" aria-selected="<?php echo 0 === $slide_index ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: photograph number */ __( 'Photograph %d', 'streamlineconnect' ), $slide_index + 1 ) ); ?>"></button>
+			<?php endforeach; ?>
+		</div>
 		<div class="hero-body">
 			<!-- Copy column plays on load: marker, headline and supporting text, then the jump panel. -->
 			<div class="hero-mark" data-reveal data-reveal-on="load" style="--i:0" aria-hidden="true"><img class="stripes" src="<?php echo esc_url( slc_asset( 'icons/stripes.svg' ) ); ?>" alt=""></div>
@@ -175,7 +186,7 @@ get_header();
 				<p<?php echo slc_attr_html( 'clients_label' ); ?>><?php echo esc_html( slc_plain( 'clients_label', __( 'Selected clients', 'streamlineconnect' ) ) ); ?></p>
 				<ul class="logo-grid">
 					<?php foreach ( slc_clients() as $client ) : ?>
-						<li><?php echo slc_picture( array( 'field' => $client['field'], 'file' => $client['file'], 'width' => $client['width'], 'height' => $client['height'], 'alt' => $client['name'], 'attr_field' => $client['field'] ) ); ?></li>
+						<li><?php echo slc_picture( array( 'field' => $client['field'], 'file' => $client['file'], 'width' => $client['width'], 'height' => $client['height'], 'alt' => $client['name'], 'class' => isset( $client['class'] ) ? $client['class'] : '', 'attr_field' => $client['field'] ) ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>

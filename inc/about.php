@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_about_page', 25 );
 add_action( 'acf/init', 'slc_seed_about_images', 40 );
 add_action( 'acf/init', 'slc_apply_about_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_wip_photos', 47 );
 
 /**
  * Whether a page is the About page, not one of its children.
@@ -112,47 +113,109 @@ function slc_about_field_catalog() {
 }
 
 /**
- * Fallback photographs and descriptions for the nine-image band, in reading order.
+ * Fallback photographs for the twelve-photo bento, in reading order.
  *
- * @return array<int, array<string, string>>
+ * Span is the desktop column count. Ratio follows the photograph.
+ *
+ * @return array<int, array<string, int|string>>
  */
 function slc_about_people_defaults() {
 	return array(
 		array(
-			'file' => 'images/about/people-1.png',
-			'alt'  => __( 'Three people at the doorway of a white container.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-01.jpg',
+			'alt'    => __( 'Three crew members beside a truck and an excavator.', 'streamlineconnect' ),
+			'width'  => 1600,
+			'height' => 2133,
+			'span'   => '3',
+			'ratio'  => '3-4',
 		),
 		array(
-			'file' => 'images/about/people-2.png',
-			'alt'  => __( 'A worker looking up at overhead pipework.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-02.jpg',
+			'alt'    => __( 'The Streamline crew lined up in front of the workshop and Zero Emission Rooms.', 'streamlineconnect' ),
+			'width'  => 1600,
+			'height' => 1200,
+			'span'   => '6',
+			'ratio'  => '4-3',
 		),
 		array(
-			'file' => 'images/about/people-incident.jpg',
-			'alt'  => __( 'A crew in front of an Incident Management container.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-03.jpg',
+			'alt'    => __( 'A bearded Streamline technician looking up at a tower and a crane.', 'streamlineconnect' ),
+			'width'  => 1600,
+			'height' => 2133,
+			'span'   => '3',
+			'ratio'  => '3-4',
 		),
 		array(
-			'file' => 'images/about/people-tower.jpg',
-			'alt'  => __( 'A crew member looking up at a communications tower and crane.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-04.jpg',
+			'alt'    => __( 'The Streamline crew in front of an Incident Management room.', 'streamlineconnect' ),
+			'width'  => 1600,
+			'height' => 1200,
+			'span'   => '4',
+			'ratio'  => '4-3',
 		),
 		array(
-			'file' => 'images/about/people-plant.jpg',
-			'alt'  => __( 'Three crew members beside a truck and an excavator.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-05.jpg',
+			'alt'    => __( 'A technician working on a tower.', 'streamlineconnect' ),
+			'width'  => 1600,
+			'height' => 1600,
+			'span'   => '3',
+			'ratio'  => '1',
 		),
 		array(
-			'file' => 'images/about/people-6.png',
-			'alt'  => __( 'People and a tower structure on a site.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-06.jpg',
+			'alt'    => __( 'The Crew of the Month.', 'streamlineconnect' ),
+			'width'  => 1522,
+			'height' => 781,
+			'span'   => '5',
+			'ratio'  => 'wide',
 		),
 		array(
-			'file' => 'images/about/people-7.png',
-			'alt'  => __( 'Two people working at a mast with dishes.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-07.jpg',
+			'alt'    => __( 'A crew member on a steel structure.', 'streamlineconnect' ),
+			'width'  => 1536,
+			'height' => 2752,
+			'span'   => '2',
+			'ratio'  => '9-16',
 		),
 		array(
-			'file' => 'images/about/people-8.png',
-			'alt'  => __( 'A crew on a prepared site.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-08.jpg',
+			'alt'    => __( 'Three people at a container doorway.', 'streamlineconnect' ),
+			'width'  => 1200,
+			'height' => 896,
+			'span'   => '4',
+			'ratio'  => '4-3',
 		),
 		array(
-			'file' => 'images/about/people-9.png',
-			'alt'  => __( 'A crew beside an excavator on red earth.', 'streamlineconnect' ),
+			'file'   => 'images/about/bento-09.jpg',
+			'alt'    => __( 'Technicians working at a communications tower.', 'streamlineconnect' ),
+			'width'  => 1376,
+			'height' => 768,
+			'span'   => '6',
+			'ratio'  => '16-9',
+		),
+		array(
+			'file'   => 'images/about/bento-10.jpg',
+			'alt'    => __( 'An excavator on a work site.', 'streamlineconnect' ),
+			'width'  => 1600,
+			'height' => 893,
+			'span'   => '4',
+			'ratio'  => '4-3',
+		),
+		array(
+			'file'   => 'images/about/bento-11.jpg',
+			'alt'    => __( 'A technician working under pipework.', 'streamlineconnect' ),
+			'width'  => 1200,
+			'height' => 896,
+			'span'   => '4',
+			'ratio'  => '4-3',
+		),
+		array(
+			'file'   => 'images/about/bento-12.jpg',
+			'alt'    => __( 'A construction site.', 'streamlineconnect' ),
+			'width'  => 1200,
+			'height' => 896,
+			'span'   => '4',
+			'ratio'  => '4-3',
 		),
 	);
 }
@@ -222,9 +285,9 @@ function slc_about_jumps() {
 }
 
 /**
- * Nine photographs in reading order.
+ * Twelve photographs in reading order.
  *
- * @return array<int, array<string, string>>
+ * @return array<int, array<string, int|string>>
  */
 function slc_about_people() {
 	$rows = slc_about_people_defaults();
@@ -271,8 +334,8 @@ function slc_about_shot( $shot ) {
 		array(
 			'field'  => $shot['field'],
 			'file'   => $shot['file'],
-			'width'  => 900,
-			'height' => 600,
+			'width'  => (int) $shot['width'],
+			'height' => (int) $shot['height'],
 			'alt'    => $shot['alt'],
 		)
 	);
@@ -294,15 +357,18 @@ function slc_seed_about_images() {
 	$assets = array(
 		'about_hero_image'       => array( 'images/about/hero.jpg', 'About hero, construction site at dusk' ),
 		'about_proximity_image'  => array( 'images/about/proximity.png', 'About, crew in front of modular containers' ),
-		'about_people_1_image'   => array( 'images/about/people-1.png', 'About people 1' ),
-		'about_people_2_image'   => array( 'images/about/people-2.png', 'About people 2' ),
-		'about_people_3_image'   => array( 'images/about/people-incident.jpg', 'About, crew at the Incident Management container' ),
-		'about_people_4_image'   => array( 'images/about/people-tower.jpg', 'About, crew member at a communications tower' ),
-		'about_people_5_image'   => array( 'images/about/people-plant.jpg', 'About, crew beside a truck and excavator' ),
-		'about_people_6_image'   => array( 'images/about/people-6.png', 'About people 6' ),
-		'about_people_7_image'   => array( 'images/about/people-7.png', 'About people 7' ),
-		'about_people_8_image'   => array( 'images/about/people-8.png', 'About people 8' ),
-		'about_people_9_image'   => array( 'images/about/people-9.png', 'About people 9' ),
+		'about_people_1_image'   => array( 'images/about/bento-01.jpg', 'About, crew beside a truck and an excavator' ),
+		'about_people_2_image'   => array( 'images/about/bento-02.jpg', 'About, crew at the workshop' ),
+		'about_people_3_image'   => array( 'images/about/bento-03.jpg', 'About, technician in a hard hat' ),
+		'about_people_4_image'   => array( 'images/about/bento-04.jpg', 'About, crew at the Incident Management room' ),
+		'about_people_5_image'   => array( 'images/about/bento-05.jpg', 'About, technician on a tower' ),
+		'about_people_6_image'   => array( 'images/about/bento-06.jpg', 'About, Crew of the Month' ),
+		'about_people_7_image'   => array( 'images/about/bento-07.jpg', 'About, crew member on a steel structure' ),
+		'about_people_8_image'   => array( 'images/about/bento-08.jpg', 'About, three people at a container doorway' ),
+		'about_people_9_image'   => array( 'images/about/bento-09.jpg', 'About, technicians at a communications tower' ),
+		'about_people_10_image'  => array( 'images/about/bento-10.jpg', 'About, excavator on a work site' ),
+		'about_people_11_image'  => array( 'images/about/bento-11.jpg', 'About, technician under pipework' ),
+		'about_people_12_image'  => array( 'images/about/bento-12.jpg', 'About, construction site' ),
 		'about_explore_1_image'  => array( 'images/about/explore-1.jpg', 'About, how Streamline has grown' ),
 		'about_explore_2_image'  => array( 'images/about/explore-2.jpg', 'About, leadership' ),
 		'about_explore_3_image'  => array( 'images/about/explore-3.png', 'About, how we deliver' ),
@@ -404,4 +470,70 @@ function slc_apply_about_wip_frame() {
 	}
 
 	update_option( 'slc_about_wip_frame', '1', false );
+}
+
+/**
+ * Bring the Home hero, About bento, and story heroes in line with the WIP notes.
+ *
+ * A saved photograph changes only when that field is empty or still points at
+ * the previous theme file. Runs once. Data Rooms and Comms Rooms are untouched.
+ */
+function slc_apply_wip_photos() {
+	if ( '1' === get_option( 'slc_wip_photo_pass' ) || ! function_exists( 'slc_replace_saved_image' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$files = array(
+		'images/home/hero-frame.jpg',
+		'images/about/proximity-team.jpg',
+	);
+	foreach ( slc_about_people_defaults() as $person ) {
+		$files[] = $person['file'];
+	}
+	foreach ( $files as $file ) {
+		if ( ! is_readable( get_theme_file_path( 'assets/' . $file ) ) ) {
+			return;
+		}
+	}
+
+	$home       = function_exists( 'slc_home_page_id' ) ? slc_home_page_id() : 0;
+	$about      = get_page_by_path( 'about' );
+	$story      = function_exists( 'slc_story_page_post' ) ? slc_story_page_post() : null;
+	$leadership = function_exists( 'slc_leadership_page_post' ) ? slc_leadership_page_post() : null;
+	if ( ! $home || ! $about instanceof WP_Post || wp_get_post_parent_id( $about->ID ) || ! $story instanceof WP_Post || ! $leadership instanceof WP_Post ) {
+		return;
+	}
+
+	$hero_alt = 'A tracked trencher laying cable on a red-dirt site, with a Triton container beside the trench.';
+	slc_replace_saved_image( $home, 'hero_image', array( '', 'images/home/hero.jpg' ), 'images/home/hero-frame.jpg', 'Home hero, tracked trencher laying cable' );
+	slc_replace_saved_copy( $home, 'hero_image_alt', 'Tracked trencher laying cable beside a reel and site containers.', $hero_alt );
+
+	$people = array(
+		1  => array( array( '', 'images/about/people-1.png' ), 'images/about/bento-01.jpg', 'About, crew beside a truck and an excavator', array( 'Three people at the doorway of a white container.' ), 'Three crew members beside a truck and an excavator.' ),
+		2  => array( array( '', 'images/about/people-2.png' ), 'images/about/bento-02.jpg', 'About, crew at the workshop', array( 'A worker looking up at overhead pipework.' ), 'The Streamline crew lined up in front of the workshop and Zero Emission Rooms.' ),
+		3  => array( array( '', 'images/about/people-3.png', 'images/about/people-incident.jpg' ), 'images/about/bento-03.jpg', 'About, technician looking up at a tower', array( 'A worker inside an equipment cabinet.', 'A crew in front of an Incident Management container.' ), 'A bearded Streamline technician looking up at a tower and a crane.' ),
+		4  => array( array( '', 'images/about/people-4.png', 'images/about/people-tower.jpg' ), 'images/about/bento-04.jpg', 'About, crew at the Incident Management room', array( 'A worker on a steel structure.', 'A crew member looking up at a communications tower and crane.' ), 'The Streamline crew in front of an Incident Management room.' ),
+		5  => array( array( '', 'images/about/people-5.png', 'images/about/people-plant.jpg' ), 'images/about/bento-05.jpg', 'About, technician on a tower', array( 'Welding, with sparks.', 'Three crew members beside a truck and an excavator.' ), 'A technician working on a tower.' ),
+		6  => array( array( '', 'images/about/people-6.png' ), 'images/about/bento-06.jpg', 'About, Crew of the Month', array( 'People and a tower structure on a site.' ), 'The Crew of the Month.' ),
+		7  => array( array( '', 'images/about/people-7.png' ), 'images/about/bento-07.jpg', 'About, crew member on a steel structure', array( 'Two people working at a mast with dishes.' ), 'A crew member on a steel structure.' ),
+		8  => array( array( '', 'images/about/people-8.png' ), 'images/about/bento-08.jpg', 'About, three people at a container doorway', array( 'A crew on a prepared site.' ), 'Three people at a container doorway.' ),
+		9  => array( array( '', 'images/about/people-9.png' ), 'images/about/bento-09.jpg', 'About, technicians at a communications tower', array( 'A crew beside an excavator on red earth.' ), 'Technicians working at a communications tower.' ),
+		10 => array( array( '' ), 'images/about/bento-10.jpg', 'About, excavator on a work site', array(), 'An excavator on a work site.' ),
+		11 => array( array( '' ), 'images/about/bento-11.jpg', 'About, technician under pipework', array(), 'A technician working under pipework.' ),
+		12 => array( array( '' ), 'images/about/bento-12.jpg', 'About, construction site', array(), 'A construction site.' ),
+	);
+	foreach ( $people as $number => $asset ) {
+		slc_replace_saved_image( $about->ID, "about_people_{$number}_image", $asset[0], $asset[1], $asset[2] );
+		if ( $asset[3] ) {
+			slc_replace_saved_copy( $about->ID, "about_people_{$number}_alt", $asset[3], $asset[4] );
+		}
+	}
+
+	$team_alt = 'The Streamline crew in front of an Incident Management room.';
+	slc_replace_saved_image( $story->ID, 'story_hero_image', array( '', 'images/our-story/hero.png' ), 'images/about/proximity-team.jpg', 'Our Story hero, crew at the Incident Management room' );
+	slc_replace_saved_copy( $story->ID, 'story_hero_alt', 'Streamline crew lined up in front of modular rooms.', $team_alt );
+	slc_replace_saved_image( $leadership->ID, 'leadership_hero_image', array( '', 'images/about/proximity-team.jpg' ), 'images/our-story/roots.jpg', 'Leadership hero, people walking a site' );
+	slc_replace_saved_copy( $leadership->ID, 'leadership_hero_alt', 'The Streamline crew in front of an Incident Management room.', 'Two people walking a rocky site toward a tower and a crane.' );
+
+	update_option( 'slc_wip_photo_pass', '1', false );
 }

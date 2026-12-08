@@ -19,10 +19,10 @@ $slc_links = slc_story_links();
 		echo slc_picture(
 			array(
 				'field'         => 'story_hero_image',
-				'file'          => 'images/our-story/hero.png',
-				'width'         => 1920,
-				'height'        => 800,
-				'alt'           => slc_plain( 'story_hero_alt', __( 'Streamline crew lined up in front of modular rooms.', 'streamlineconnect' ) ),
+				'file'          => 'images/about/proximity-team.jpg',
+				'width'         => 1600,
+				'height'        => 1200,
+				'alt'           => slc_plain( 'story_hero_alt', __( 'The Streamline crew in front of an Incident Management room.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',

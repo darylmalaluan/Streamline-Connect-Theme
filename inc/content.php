@@ -896,8 +896,9 @@ function slc_clients() {
 		array(
 			'name'   => 'Roy Hill',
 			'file'   => 'images/clients/roy-hill.png',
-			'width'  => 46,
-			'height' => 48,
+			'width'  => 64,
+			'height' => 68,
+			'class'  => 'logo-roy-hill',
 		),
 		array(
 			'name'   => 'Ok Tedi Mining',
@@ -1097,6 +1098,40 @@ function slc_footer_columns() {
 	);
 }
 
+/**
+ * Home hero photographs. The first is the WIP frame. The other two are placeholders
+ * until the frame names the rest of the 3–5 photograph set.
+ *
+ * @return array<int, array<string, int|string>>
+ */
+function slc_home_hero_slides() {
+	$placeholder = __( 'Placeholder photograph. The WIP frame does not name the other hero photographs yet.', 'streamlineconnect' );
+
+	return array(
+		array(
+			'field'  => 'hero_image',
+			'file'   => 'images/home/hero-frame.jpg',
+			'width'  => 2000,
+			'height' => 1116,
+			'alt'    => slc_plain( 'hero_image_alt', __( 'A tracked trencher laying cable on a red-dirt site, with a Triton container beside the trench.', 'streamlineconnect' ) ),
+		),
+		array(
+			'field'  => '',
+			'file'   => 'images/home/hero-placeholder-2.jpg',
+			'width'  => 1600,
+			'height' => 1067,
+			'alt'    => $placeholder,
+		),
+		array(
+			'field'  => '',
+			'file'   => 'images/home/hero-placeholder-3.jpg',
+			'width'  => 1080,
+			'height' => 1600,
+			'alt'    => $placeholder,
+		),
+	);
+}
+
 add_action( 'acf/init', 'slc_seed_home_images', 40 );
 add_action( 'acf/init', 'slc_migrate_home_overlays', 41 );
 add_action( 'acf/init', 'slc_apply_home_wip_frame', 42 );
@@ -1115,7 +1150,7 @@ function slc_seed_home_images() {
 	}
 
 	$assets = array(
-		'hero_image'         => array( 'images/home/hero.jpg', 'Home hero, tracked trencher laying cable' ),
+		'hero_image'         => array( 'images/home/hero-frame.jpg', 'Home hero, tracked trencher laying cable' ),
 		'capability_1_image' => array( 'images/capabilities/communications.png', 'Home, communications tower' ),
 		'capability_2_image' => array( 'images/capabilities/modular.png', 'Home, modular equipment room' ),
 		'capability_3_image' => array( 'images/capabilities/power.png', 'Home, solar array and tower' ),
