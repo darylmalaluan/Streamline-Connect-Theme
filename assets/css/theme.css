@@ -1372,6 +1372,17 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	}
 }
 
+/* Sector row while its page is unpublished. */
+.sector--static {
+	grid-template-columns: minmax(160px, 384px) minmax(0, 1fr);
+}
+
+@media (max-width: 767px) {
+	.sector--static {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* Sector name. */
 .sector-name {
 	color: var(--orange-500);

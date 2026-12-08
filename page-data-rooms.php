@@ -30,7 +30,11 @@ get_header();
 			<nav class="dataroom-crumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'streamlineconnect' ); ?>">
 				<a href="<?php echo esc_url( slc_url( '/' ) ); ?>"><?php echo esc_html( slc_plain( 'dataroom_breadcrumb_home', __( 'Home', 'streamlineconnect' ) ) ); ?></a>
 				<span aria-hidden="true">/</span>
-				<a href="<?php echo esc_url( slc_url( '/products/' ) ); ?>"><?php echo esc_html( slc_plain( 'dataroom_breadcrumb_parent', __( 'Products', 'streamlineconnect' ) ) ); ?></a>
+				<?php if ( slc_link_is_live( slc_url( '/products/' ) ) ) : ?>
+					<a href="<?php echo esc_url( slc_url( '/products/' ) ); ?>"><?php echo esc_html( slc_plain( 'dataroom_breadcrumb_parent', __( 'Products', 'streamlineconnect' ) ) ); ?></a>
+				<?php else : ?>
+					<span><?php echo esc_html( slc_plain( 'dataroom_breadcrumb_parent', __( 'Products', 'streamlineconnect' ) ) ); ?></span>
+				<?php endif; ?>
 				<span aria-hidden="true">/</span>
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'dataroom_breadcrumb_current', __( 'Data Rooms', 'streamlineconnect' ) ) ); ?></span>
 			</nav>

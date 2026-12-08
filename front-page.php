@@ -79,7 +79,7 @@ get_header();
 			<h2<?php echo slc_attr_html( 'sectors_heading', 'section-heading', 'where_we_deliver' ); ?> data-reveal style="--i:0" tabindex="-1"><?php echo slc_inline( 'sectors_heading', __( 'Where we deliver', 'streamlineconnect' ) ); ?></h2>
 			<ul class="sector-list">
 				<?php foreach ( slc_sectors() as $sector_index => $sector ) : ?>
-					<li data-reveal style="--i:<?php echo esc_attr( (string) ( $sector_index + 1 ) ); ?>"><a class="sector" href="<?php echo esc_url( $sector['url'] ); ?>"><span<?php echo slc_attr_html( $sector['title_field'], 'sector-name' ); ?>><?php echo esc_html( $sector['title'] ); ?></span><span<?php echo slc_attr_html( $sector['text_field'], 'sector-text' ); ?>><?php echo esc_html( $sector['text'] ); ?></span><?php slc_icon( 'arrow-sector.svg' ); ?></a></li>
+					<li data-reveal style="--i:<?php echo esc_attr( (string) ( $sector_index + 1 ) ); ?>"><?php if ( slc_link_is_live( $sector['url'] ) ) : ?><a class="sector" href="<?php echo esc_url( $sector['url'] ); ?>"><span<?php echo slc_attr_html( $sector['title_field'], 'sector-name' ); ?>><?php echo esc_html( $sector['title'] ); ?></span><span<?php echo slc_attr_html( $sector['text_field'], 'sector-text' ); ?>><?php echo esc_html( $sector['text'] ); ?></span><?php slc_icon( 'arrow-sector.svg' ); ?></a><?php else : ?><div class="sector sector--static"><span<?php echo slc_attr_html( $sector['title_field'], 'sector-name' ); ?>><?php echo esc_html( $sector['title'] ); ?></span><span<?php echo slc_attr_html( $sector['text_field'], 'sector-text' ); ?>><?php echo esc_html( $sector['text'] ); ?></span></div><?php endif; ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -204,6 +204,7 @@ get_header();
 				<?php echo slc_picture( array( 'field' => 'built_image', 'file' => 'images/home/built-here.png', 'width' => 3496, 'height' => 2752, 'alt' => slc_plain( 'built_image_alt', __( 'Fabrication bay at the Embleton factory, with a welder at work.', 'streamlineconnect' ) ), 'attr_field' => 'built_image' ) ); ?>
 				<ul class="product-links">
 					<?php foreach ( slc_products() as $product ) : ?>
+						<?php if ( ! slc_link_is_live( $product['url'] ) ) { continue; } ?>
 						<li><a href="<?php echo esc_url( $product['url'] ); ?>"><span><strong<?php echo slc_attr_html( $product['title_field'] ); ?>><?php echo esc_html( $product['title'] ); ?></strong><span<?php echo slc_attr_html( $product['text_field'] ); ?>><?php echo esc_html( $product['text'] ); ?></span></span><?php slc_icon( 'arrow-light.svg' ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>

@@ -74,11 +74,13 @@ get_header();
 							<p class="power-kicker"><?php echo esc_html( $service['kicker'] ); ?></p>
 							<h2><?php echo wp_kses( $service['title'], array( 'br' => array(), 'em' => array(), 'strong' => array() ) ); ?></h2>
 							<div class="power-card-text"><?php echo wp_kses_post( $service['text'] ); ?></div>
-							<div class="power-card-links">
-								<?php foreach ( $service['links'] as $link ) : ?>
-									<a class="text-link" href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
-								<?php endforeach; ?>
-							</div>
+							<?php if ( ! empty( $service['links'] ) ) : ?>
+								<div class="power-card-links">
+									<?php foreach ( $service['links'] as $link ) : ?>
+										<a class="text-link" href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
 						</div>
 					</li>
 				<?php endforeach; ?>

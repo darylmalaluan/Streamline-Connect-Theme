@@ -241,6 +241,43 @@ function slc_href( $key, $fallback ) {
 }
 
 /**
+ * Whether a theme link opens a published page.
+ *
+ * A hash on the current page stays. A page that exists and is not published is left out.
+ *
+ * @param string $url Destination.
+ * @return bool
+ */
+function slc_link_is_live( $url ) {
+	$url = (string) $url;
+	if ( '' === $url || '#' === substr( $url, 0, 1 ) || 0 === strpos( $url, 'mailto:' ) || 0 === strpos( $url, 'tel:' ) ) {
+		return true;
+	}
+
+	$path = wp_parse_url( $url, PHP_URL_PATH );
+	if ( ! is_string( $path ) || '' === $path || '/' === $path ) {
+		return true;
+	}
+
+	$home = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( is_string( $home ) && '' !== $home && '/' !== $home && 0 === strpos( $path, untrailingslashit( $home ) ) ) {
+		$path = substr( $path, strlen( untrailingslashit( $home ) ) );
+	}
+
+	$path = trim( $path, '/' );
+	if ( '' === $path ) {
+		return true;
+	}
+
+	$page = get_page_by_path( $path );
+	if ( ! $page instanceof WP_Post ) {
+		return true;
+	}
+
+	return 'publish' === $page->post_status;
+}
+
+/**
  * @param mixed $value Raw class value.
  * @return string
  */

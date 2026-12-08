@@ -151,8 +151,12 @@ function slc_power_services() {
 			$link_number    = $link_index + 1;
 			$link['label']  = slc_plain( "power_service_{$n}_link_{$link_number}", $link['label'] );
 			$link['url']    = slc_href( "power_service_{$n}_link_{$link_number}_url", slc_url( $link['url'] ) );
+			if ( ! slc_link_is_live( $link['url'] ) ) {
+				unset( $row['links'][ $link_index ] );
+			}
 		}
 		unset( $link );
+		$row['links'] = array_values( $row['links'] );
 	}
 	unset( $row );
 

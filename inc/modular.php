@@ -292,9 +292,13 @@ function slc_modular_rows() {
 				continue;
 			}
 			$fallback = 0 === strpos( $link['url'], '#' ) ? $link['url'] : slc_url( $link['url'] );
+			$url = slc_href( "modular_panel_{$n}_url_{$link_number}", $fallback );
+			if ( ! slc_link_is_live( $url ) ) {
+				continue;
+			}
 			$links[]  = array(
 				'label' => $label,
-				'url'   => slc_href( "modular_panel_{$n}_url_{$link_number}", $fallback ),
+				'url'   => $url,
 			);
 		}
 		$row['links'] = $links;

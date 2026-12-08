@@ -474,30 +474,58 @@ function slc_render_mega_menu( $menu ) {
 		<div class="mega-intro">
 			<p<?php echo slc_attr_html( $prefix . '_title', 'mega-title' ); ?>><?php echo slc_inline( $prefix . '_title', $menu['title'] ); ?></p>
 			<div<?php echo slc_attr_html( $prefix . '_intro' ); ?>><?php echo slc_rich( $prefix . '_intro', $menu['intro'] ); ?></div>
-			<a<?php echo slc_attr_html( $prefix . '_all_label', 'mega-all' ); ?> href="<?php echo esc_url( $menu['all_url'] ); ?>"><?php echo esc_html( slc_plain( $prefix . '_all_label', $menu['all_label'] ) ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+			<?php if ( slc_link_is_live( $menu['all_url'] ) ) : ?>
+				<a<?php echo slc_attr_html( $prefix . '_all_label', 'mega-all' ); ?> href="<?php echo esc_url( $menu['all_url'] ); ?>"><?php echo esc_html( slc_plain( $prefix . '_all_label', $menu['all_label'] ) ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
+			<?php endif; ?>
 			<?php if ( ! empty( $menu['sections'] ) ) : ?>
 				<ul class="mega-list">
 					<?php foreach ( $menu['sections'] as $section_index => $section ) : ?>
-						<?php $section_field = $prefix . '_section_' . ( $section_index + 1 ); ?>
-						<li><a<?php echo slc_attr_html( $section_field ); ?> href="<?php echo esc_url( slc_href( $section_field . '_url', $section['url'] ) ); ?>"><span aria-hidden="true">›</span><?php echo esc_html( slc_plain( $section_field, $section['label'] ) ); ?></a></li>
+						<?php
+						$section_field = $prefix . '_section_' . ( $section_index + 1 );
+						$section_url   = slc_href( $section_field . '_url', $section['url'] );
+						if ( ! slc_link_is_live( $section_url ) ) {
+							continue;
+						}
+						?>
+						<li><a<?php echo slc_attr_html( $section_field ); ?> href="<?php echo esc_url( $section_url ); ?>"><span aria-hidden="true">›</span><?php echo esc_html( slc_plain( $section_field, $section['label'] ) ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
 		</div>
 		<?php foreach ( $menu['columns'] as $column_index => $column ) : ?>
-			<?php $column_key = isset( $column['key'] ) ? $column['key'] : (string) ( $column_index + 1 ); ?>
+			<?php
+			$column_key = isset( $column['key'] ) ? $column['key'] : (string) ( $column_index + 1 );
+			$column_url = slc_href( $prefix . '_' . $column_key . '_url', $column['url'] );
+			if ( ! slc_link_is_live( $column_url ) ) {
+				continue;
+			}
+			$column_links = array();
+			foreach ( $column['links'] as $link_index => $link ) {
+				$link_field = $prefix . '_' . $column_key . '_link_' . ( $link_index + 1 );
+				$link_url   = slc_href( $link_field . '_url', $link['url'] );
+				if ( ! slc_link_is_live( $link_url ) ) {
+					continue;
+				}
+				$column_links[] = array(
+					'field' => $link_field,
+					'url'   => $link_url,
+					'label' => $link['label'],
+				);
+			}
+			?>
 			<div class="mega-col">
-				<a<?php echo slc_attr_html( $prefix . '_' . $column_key . '_title', 'mega-heading' ); ?> href="<?php echo esc_url( slc_href( $prefix . '_' . $column_key . '_url', $column['url'] ) ); ?>"><?php echo esc_html( slc_plain( $prefix . '_' . $column_key . '_title', $column['title'] ) ); ?></a>
+				<a<?php echo slc_attr_html( $prefix . '_' . $column_key . '_title', 'mega-heading' ); ?> href="<?php echo esc_url( $column_url ); ?>"><?php echo esc_html( slc_plain( $prefix . '_' . $column_key . '_title', $column['title'] ) ); ?></a>
 				<div<?php echo slc_attr_html( $prefix . '_' . $column_key . '_summary' ); ?>><?php echo slc_rich( $prefix . '_' . $column_key . '_summary', $column['summary'] ); ?></div>
-				<ul class="mega-list">
-					<?php foreach ( $column['links'] as $link_index => $link ) : ?>
-						<?php $link_field = $prefix . '_' . $column_key . '_link_' . ( $link_index + 1 ); ?>
-						<li><a<?php echo slc_attr_html( $link_field ); ?> href="<?php echo esc_url( slc_href( $link_field . '_url', $link['url'] ) ); ?>"><span aria-hidden="true">›</span><?php echo esc_html( slc_plain( $link_field, $link['label'] ) ); ?></a></li>
-					<?php endforeach; ?>
-				</ul>
+				<?php if ( $column_links ) : ?>
+					<ul class="mega-list">
+						<?php foreach ( $column_links as $link ) : ?>
+							<li><a<?php echo slc_attr_html( $link['field'] ); ?> href="<?php echo esc_url( $link['url'] ); ?>"><span aria-hidden="true">›</span><?php echo esc_html( slc_plain( $link['field'], $link['label'] ) ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
-		<?php if ( ! empty( $menu['feature'] ) ) : ?>
+		<?php if ( ! empty( $menu['feature'] ) && slc_link_is_live( slc_href( $menu['prefix'] . '_feature_url', $menu['feature']['url'] ) ) ) : ?>
 			<?php
 			$feature        = $menu['feature'];
 			$feature_prefix = $prefix . '_feature';
@@ -1047,7 +1075,7 @@ function slc_products() {
  * Footer columns. HOME-FIGMA-UPDATE: Company list follows the WIP footer; Projects is in the header.
  */
 function slc_footer_columns() {
-	return array(
+	$source = array(
 		array(
 			'heading' => __( 'Capabilities', 'streamlineconnect' ),
 			'links'   => array(
@@ -1096,6 +1124,22 @@ function slc_footer_columns() {
 			),
 		),
 	);
+
+	$columns = array();
+	foreach ( $source as $column ) {
+		$links = array();
+		foreach ( $column['links'] as $link ) {
+			if ( slc_link_is_live( $link['url'] ) ) {
+				$links[] = $link;
+			}
+		}
+		if ( $links ) {
+			$column['links'] = $links;
+			$columns[]       = $column;
+		}
+	}
+
+	return $columns;
 }
 
 /**
