@@ -584,3 +584,98 @@ function slc_home_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'slc_home_body_class' );
+
+/**
+ * Put the prepared titles and descriptions into Yoast on the pages that match.
+ *
+ * How We Deliver has no page. Locations is still a stub, so it is left alone.
+ * A field is filled only while its Yoast title is empty. Runs once Yoast is active.
+ */
+function slc_apply_yoast_meta() {
+	if ( '1' === get_option( 'slc_yoast_meta' ) || ! class_exists( 'WPSEO_Meta' ) ) {
+		return;
+	}
+
+	$pages = array(
+		'home'                                      => array(
+			'Critical Infrastructure Delivery | Streamline Connect',
+			'Communications networks, power systems and modular facilities, with civil construction and technical capability from Streamline Connect.',
+		),
+		'capabilities'                              => array(
+			'Infrastructure Capabilities | Streamline Connect',
+			'Explore Streamline Connect’s communications infrastructure, modular infrastructure and power and energy capabilities for remote and operational environments.',
+		),
+		'capabilities/communications-infrastructure' => array(
+			'Communications Infrastructure | Streamline Connect',
+			'Fibre, wireless and critical communications infrastructure, with specialist civil construction, network installation and commissioning.',
+		),
+		'capabilities/power-and-energy'             => array(
+			'Power & Energy Infrastructure | Streamline Connect',
+			'Electrical infrastructure, solar and hybrid energy, remote power and monitoring for communications networks, facilities and operational sites.',
+		),
+		'capabilities/modular-infrastructure'       => array(
+			'Modular Infrastructure | Streamline Connect',
+			'Explore Zero Emission Rooms, Communication Equipment Rooms, Modular Data Centres, custom modular buildings and electrical switchrooms from Streamline Connect.',
+		),
+		'products/facilities'                       => array(
+			'Modular Site Facilities | Streamline Connect',
+			'Modular site offices, crib rooms, ablution facilities and Zero Emission Rooms, with off-grid and grid-connected options manufactured in Western Australia.',
+		),
+		'about'                                     => array(
+			'About Streamline Connect | Critical Infrastructure',
+			'Learn about Streamline Connect, our people, origins and approach to delivering communications, power and modular infrastructure.',
+		),
+		'about/our-story'                           => array(
+			'Our Story | Streamline Connect',
+			'Read how Streamline Connect developed from its telecommunications heritage into an integrated communications, power and modular infrastructure business.',
+		),
+		'about/leadership'                          => array(
+			'Leadership & Team | Streamline Connect',
+			'Meet the leadership team at Streamline Connect and the experienced people responsible for our projects, clients and infrastructure delivery.',
+		),
+		'projects'                                  => array(
+			'Infrastructure Projects | Streamline Connect',
+			'Explore Streamline Connect projects across communications, power and modular infrastructure. See how our teams deliver for clients across Australia.',
+		),
+		'contact'                                   => array(
+			'Contact Streamline Connect | Project Enquiries',
+			'Contact Streamline Connect to discuss communications, power and modular infrastructure requirements, project locations and delivery timeframes.',
+		),
+		'privacy-policy'                            => array(
+			'Privacy Policy | Streamline Connect',
+			'Read Streamline Connect’s Privacy Policy to learn how we collect, use, store and protect personal information, including website enquiries and analytics.',
+		),
+		'terms'                                     => array(
+			'Legal Terms & Company Policies | Streamline Connect',
+			'Access Streamline Connect’s Purchase Order Terms and Conditions, Health and Safety Policy, Environmental Policy and Quality Policy as downloadable PDFs.',
+		),
+	);
+
+	$ready = true;
+	foreach ( $pages as $path => $copy ) {
+		$page = get_page_by_path( $path );
+		if ( ! $page instanceof WP_Post || 'publish' !== $page->post_status ) {
+			$ready = false;
+			continue;
+		}
+
+		if ( '' === (string) get_post_meta( $page->ID, '_yoast_wpseo_title', true ) ) {
+			WPSEO_Meta::set_value( 'title', $copy[0], $page->ID );
+			WPSEO_Meta::set_value( 'metadesc', $copy[1], $page->ID );
+		}
+
+		if ( ! function_exists( 'YoastSEO' ) ) {
+			continue;
+		}
+
+		$builder    = YoastSEO()->classes->get( \Yoast\WP\SEO\Builders\Indexable_Builder::class );
+		$repository = YoastSEO()->classes->get( \Yoast\WP\SEO\Repositories\Indexable_Repository::class );
+		$indexable  = $repository->find_by_id_and_type( $page->ID, 'post', false );
+		$builder->build_for_id_and_type( $page->ID, 'post', $indexable );
+	}
+
+	if ( $ready ) {
+		update_option( 'slc_yoast_meta', '1', false );
+	}
+}
+add_action( 'init', 'slc_apply_yoast_meta', 40 );
