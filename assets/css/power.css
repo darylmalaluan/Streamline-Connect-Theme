@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.power-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .power-crumb {
 	align-items: center;
 	color: var(--white);

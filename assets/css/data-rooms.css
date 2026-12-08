@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.dataroom-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .dataroom-hero .hero-scrim {
 	background: linear-gradient(to bottom, rgb(17 16 54 / 45%), rgb(17 16 54 / 62%) 55%, rgb(17 16 54 / 82%));
 }

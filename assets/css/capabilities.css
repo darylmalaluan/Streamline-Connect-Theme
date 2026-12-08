@@ -13,6 +13,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.cap-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .cap-crumb {
 	align-items: center;
 	color: var(--white);
@@ -116,15 +122,28 @@
 
 @media (max-width: 1023px) {
 	.cap-cards {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.cap-card {
 		min-height: 560px;
+		min-width: 0;
 	}
 
 	.cap-card-text,
 	.cap-card-text p {
 		font-size: var(--text-md);
+	}
+}
+
+@media (max-width: 767px) {
+	.cap-card {
+		min-height: 440px;
+		padding: var(--space-6);
+	}
+
+	.cap-card h2 {
+		font-size: var(--text-3xl);
+		overflow-wrap: break-word;
 	}
 }

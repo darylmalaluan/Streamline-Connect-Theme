@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.projects-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .projects-crumb {
 	align-items: center;
 	color: var(--white);

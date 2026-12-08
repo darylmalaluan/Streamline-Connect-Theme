@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.modular-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .modular-hero .hero-photo {
 	object-position: center center;
 }

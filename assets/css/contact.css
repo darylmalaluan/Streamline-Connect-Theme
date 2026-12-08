@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.contact-hero.hero {
+		min-height: 520px;
+	}
+}
+
 /* Same shape as Send enquiry. Orange at rest, navy on hover. */
 .contact-hero--thanks .btn {
 	background: var(--orange-500);
@@ -83,7 +89,12 @@
 
 @media (max-width: 1023px) {
 	.contact-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.contact-intro,
+	.contact-form {
+		min-width: 0;
 	}
 }
 
@@ -103,6 +114,7 @@
 	display: block;
 	height: auto;
 	max-width: 739px;
+	min-width: 0;
 	object-fit: cover;
 	object-position: center;
 	width: 100%;

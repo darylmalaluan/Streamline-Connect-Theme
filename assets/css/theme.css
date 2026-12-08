@@ -1517,16 +1517,29 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 
 @media (max-width: 1023px) {
 	.deliver-cards {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.deliver-card {
 		min-height: 560px;
+		min-width: 0;
 	}
 
 	.deliver-card-text,
 	.deliver-card-text p {
 		font-size: var(--text-md);
+	}
+}
+
+@media (max-width: 767px) {
+	.deliver-card {
+		min-height: 440px;
+		padding: var(--space-6);
+	}
+
+	.deliver-card h3 {
+		font-size: var(--text-3xl);
+		overflow-wrap: break-word;
 	}
 }
 
@@ -1722,6 +1735,7 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	.stats > div {
 		border-left: 0;
 		border-top: var(--border-width) solid var(--line-inverse);
+		padding: var(--space-8);
 	}
 }
 
@@ -1741,6 +1755,12 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	font-size: var(--text-sm);
 	line-height: var(--leading-body);
 	min-height: 66px;
+}
+
+@media (max-width: 767px) {
+	.stats dt {
+		min-height: 0;
+	}
 }
 
 /* Stat figure, prefix, and suffix. */

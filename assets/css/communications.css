@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.comms-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .comms-hero .hero-scrim {
 	background: linear-gradient(to bottom, rgb(17 16 54 / 35%), rgb(17 16 54 / 55%) 55%, rgb(17 16 54 / 82%));
 }

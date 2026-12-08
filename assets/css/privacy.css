@@ -5,6 +5,12 @@
 	padding: var(--space-20) 0;
 }
 
+@media (max-width: 767px) {
+	.privacy-title {
+		padding: var(--space-12) 0;
+	}
+}
+
 .privacy-title-layout {
 	align-items: start;
 	display: grid;
@@ -14,7 +20,7 @@
 
 @media (max-width: 1023px) {
 	.privacy-title-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -46,6 +52,12 @@
 	margin: 0;
 }
 
+@media (max-width: 767px) {
+	.privacy-title h1 {
+		font-size: var(--text-display-sm);
+	}
+}
+
 .privacy-intro {
 	padding-top: 54px;
 }
@@ -66,6 +78,12 @@
 
 .privacy-body {
 	padding: var(--space-20) 0 var(--space-32);
+}
+
+@media (max-width: 767px) {
+	.privacy-body {
+		padding: var(--space-10) 0 var(--space-16);
+	}
 }
 
 .privacy-layout {

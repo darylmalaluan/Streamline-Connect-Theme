@@ -5,6 +5,12 @@
 	padding: var(--space-20) 0;
 }
 
+@media (max-width: 767px) {
+	.terms-title {
+		padding: var(--space-12) 0;
+	}
+}
+
 .terms-title-layout {
 	align-items: start;
 	display: grid;
@@ -14,7 +20,7 @@
 
 @media (max-width: 1023px) {
 	.terms-title-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -46,6 +52,12 @@
 	margin: 0;
 }
 
+@media (max-width: 767px) {
+	.terms-title h1 {
+		font-size: var(--text-display-sm);
+	}
+}
+
 .terms-intro {
 	padding-top: 54px;
 }
@@ -70,6 +82,12 @@
 
 .terms-body {
 	padding: var(--space-20) 0 var(--space-32);
+}
+
+@media (max-width: 767px) {
+	.terms-body {
+		padding: var(--space-10) 0 var(--space-16);
+	}
 }
 
 .terms-layout {

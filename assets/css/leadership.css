@@ -12,6 +12,12 @@
 	}
 }
 
+@media (max-width: 767px) {
+	.leadership-hero.hero {
+		min-height: 520px;
+	}
+}
+
 .leadership-hero .hero-scrim {
 	background: linear-gradient(to bottom, rgb(18 15 54 / 35%), rgb(18 15 54 / 50%) 55%, rgb(18 15 54 / 92%));
 }
