@@ -263,6 +263,11 @@ html {
 	}
 }
 
+/* Home hero slides crossfade on their own. The one-shot fade would pin every photograph at full opacity. */
+.js .hero-slides .hero-photo {
+	animation: none;
+}
+
 @keyframes hero-fade {
 	from {
 		opacity: 0;
