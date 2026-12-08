@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_capabilities_page', 25 );
 add_action( 'acf/init', 'slc_seed_capabilities_images', 40 );
 add_action( 'acf/init', 'slc_apply_capabilities_wip_frame', 43 );
+add_action( 'acf/init', 'slc_seed_capabilities_equipped_image', 44 );
 
 /**
  * Whether a page is the Capabilities page, not one of its children.
@@ -87,6 +88,12 @@ function slc_capabilities_field_catalog() {
 		$add( 'text', "capabilities_card_{$n}_url", $card['title'] . ' link', $card['url'], 'basic', 'Path or full URL.' );
 	}
 
+	$add( 'tab', '', 'Equipped to deliver' );
+	$add( 'wysiwyg', 'capabilities_equipped_heading', 'Heading', 'Equipped to deliver,<br>wherever the work<br>takes us', 'inline' );
+	$add( 'wysiwyg', 'capabilities_equipped_body', 'Body', 'Streamline has the people, specialist plant and experience to mobilise and deliver infrastructure across metropolitan, regional and remote Australia. From major operating sites to some of the country’s most isolated locations, we understand the planning, logistics and practical challenges involved in getting people, equipment and materials where they’re needed.' );
+	$add( 'image', 'capabilities_equipped_image', 'Photograph', '', 'basic', 'Road train of containers and cable reels.' );
+	$add( 'text', 'capabilities_equipped_alt', 'Photograph description', 'A Streamline road train carrying containers and cable reels on a red dirt road, with two workers standing nearby.' );
+
 	$add( 'tab', '', 'Closing enquiry' );
 	$add( 'wysiwyg', 'capabilities_enquiry_heading', 'Heading', 'Tell us about your project', 'inline' );
 	$add( 'wysiwyg', 'capabilities_enquiry_body', 'Body', 'Tell us what you’re planning, and we’ll discuss which parts Streamline can deliver and how they fit the rest of the project.' );
@@ -139,7 +146,7 @@ function slc_capabilities_card_defaults() {
 }
 
 /**
- * Hero jump links, in card order.
+ * Hero links, in card order. Each one opens that capability page.
  *
  * @return array<int, array<string, string>>
  */
@@ -149,7 +156,7 @@ function slc_capabilities_jumps() {
 		$n      = $index + 1;
 		$rows[] = array(
 			'label' => slc_plain( "capabilities_jump_{$n}", $card['jump'] ),
-			'url'   => '#' . $card['anchor'],
+			'url'   => slc_href( "capabilities_card_{$n}_url", slc_url( $card['url'] ) ),
 		);
 	}
 
@@ -258,5 +265,31 @@ function slc_apply_capabilities_wip_frame() {
 
 	if ( $ready ) {
 		update_option( 'slc_capabilities_wip_frame', '1', false );
+	}
+}
+
+/**
+ * Put the Equipped to deliver photograph into its field when that field is empty.
+ * Runs once. Leaves the earlier Capabilities photographs where they are.
+ */
+function slc_seed_capabilities_equipped_image() {
+	if ( '1' === get_option( 'slc_capabilities_equipped_image' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$page = get_page_by_path( 'capabilities' );
+	if ( ! $page instanceof WP_Post || 0 !== (int) $page->post_parent ) {
+		return;
+	}
+
+	$current = get_field( 'capabilities_equipped_image', $page->ID );
+	if ( function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( slc_attachment_id( $current ) ) ) {
+		update_option( 'slc_capabilities_equipped_image', '1', false );
+		return;
+	}
+
+	$id = slc_import_theme_asset( 'images/capabilities/equipped.jpg', 'Capabilities, road train of containers and cable reels' );
+	if ( $id && update_field( 'capabilities_equipped_image', $id, $page->ID ) ) {
+		update_option( 'slc_capabilities_equipped_image', '1', false );
 	}
 }

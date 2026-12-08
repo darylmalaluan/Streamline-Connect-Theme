@@ -79,6 +79,28 @@ $slc_cards = slc_capabilities_cards();
 			</ul>
 		</div>
 	</section>
+	<!-- Equipped to deliver: heading and body, then the road-train photograph. -->
+	<section class="section section--navy equipped" aria-labelledby="<?php echo esc_attr( slc_content_id( 'capabilities_equipped_heading', 'equipped_to_deliver' ) ); ?>">
+		<div class="wrap equipped-layout">
+			<div class="equipped-copy">
+				<h2<?php echo slc_attr_html( 'capabilities_equipped_heading', 'section-heading', 'equipped_to_deliver' ); ?> tabindex="-1"><?php echo slc_inline( 'capabilities_equipped_heading', __( 'Equipped to deliver,<br>wherever the work<br>takes us', 'streamlineconnect' ) ); ?></h2>
+				<div<?php echo slc_attr_html( 'capabilities_equipped_body' ); ?>><?php echo slc_rich( 'capabilities_equipped_body', __( 'Streamline has the people, specialist plant and experience to mobilise and deliver infrastructure across metropolitan, regional and remote Australia. From major operating sites to some of the country’s most isolated locations, we understand the planning, logistics and practical challenges involved in getting people, equipment and materials where they’re needed.', 'streamlineconnect' ) ); ?></div>
+			</div>
+			<?php
+			echo slc_picture(
+				array(
+					'field'      => 'capabilities_equipped_image',
+					'file'       => 'images/capabilities/equipped.jpg',
+					'width'      => 1361,
+					'height'     => 644,
+					'alt'        => slc_plain( 'capabilities_equipped_alt', __( 'A Streamline road train carrying containers and cable reels on a red dirt road, with two workers standing nearby.', 'streamlineconnect' ) ),
+					'class'      => 'equipped-photo',
+					'attr_field' => 'capabilities_equipped_image',
+				)
+			);
+			?>
+		</div>
+	</section>
 </main>
 <?php
 get_footer();
