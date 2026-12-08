@@ -33,23 +33,66 @@
 		});
 	});
 
+	function fadeMs() {
+		var value = window.getComputedStyle(dialog).transitionDuration || "";
+		var longest = 0;
+		value.split(",").forEach(function (part) {
+			var number = parseFloat(part);
+			if (!number) {
+				return;
+			}
+			longest = Math.max(longest, part.indexOf("ms") === -1 ? number * 1000 : number);
+		});
+		return longest;
+	}
+
+	function releasePhoto() {
+		document.documentElement.classList.remove("about-lightbox-open");
+		photo.removeAttribute("src");
+	}
+
+	function closePhoto() {
+		if (dialog.open) {
+			dialog.close();
+		}
+	}
+
 	dialog.addEventListener("click", function (event) {
 		if (event.target === dialog) {
-			dialog.close();
+			closePhoto();
 		}
 	});
 
 	if (close) {
 		close.addEventListener("click", function () {
-			dialog.close();
+			closePhoto();
 		});
 	}
 
 	dialog.addEventListener("close", function () {
-		document.documentElement.classList.remove("about-lightbox-open");
-		photo.removeAttribute("src");
+		var wait = fadeMs();
 		if (last) {
 			last.focus({ preventScroll: true });
 		}
+		if (!wait) {
+			releasePhoto();
+			return;
+		}
+		var done = false;
+		function finish() {
+			if (done) {
+				return;
+			}
+			done = true;
+			dialog.removeEventListener("transitionend", onEnd);
+			releasePhoto();
+		}
+		function onEnd(event) {
+			if (event.target === dialog && event.propertyName === "opacity") {
+				finish();
+			}
+		}
+		dialog.addEventListener("transitionend", onEnd);
+		window.setTimeout(finish, wait + 50);
 	});
 })();

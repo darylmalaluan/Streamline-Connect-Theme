@@ -247,7 +247,7 @@ html.about-lightbox-open {
 	overflow: hidden;
 }
 
-/* Full photograph over the same navy scrim as the open mega menu. */
+/* Full photograph over the same navy scrim as the open mega menu. The close fades across a full second. */
 .about-lightbox {
 	align-items: center;
 	background: transparent;
@@ -257,39 +257,56 @@ html.about-lightbox-open {
 	margin: 0;
 	max-height: none;
 	max-width: none;
+	opacity: 0;
 	overflow: hidden;
 	padding: var(--space-12);
+	transition: display 1s allow-discrete, opacity 1s cubic-bezier(0.45, 0, 0.55, 1), overlay 1s allow-discrete;
 	width: 100%;
 }
 
 .about-lightbox[open] {
 	display: flex;
+	opacity: 1;
+	transition: display var(--duration) allow-discrete, opacity var(--duration) var(--ease), overlay var(--duration) allow-discrete;
 }
 
-.about-lightbox::backdrop {
-	background: var(--overlay);
-}
-
-/* Fade the scrim and photograph in together. */
-@keyframes about-lightbox-in {
-	from {
+@starting-style {
+	.about-lightbox[open] {
 		opacity: 0;
 	}
-
-	to {
-		opacity: 1;
-	}
 }
 
-.about-lightbox[open],
+/* Navy scrim behind the opened photograph. */
+.about-lightbox::backdrop {
+	background: var(--overlay);
+	opacity: 0;
+	transition: display 1s allow-discrete, opacity 1s cubic-bezier(0.45, 0, 0.55, 1), overlay 1s allow-discrete;
+}
+
 .about-lightbox[open]::backdrop {
-	animation: about-lightbox-in var(--duration) var(--ease);
+	opacity: 1;
+	transition: display var(--duration) allow-discrete, opacity var(--duration) var(--ease), overlay var(--duration) allow-discrete;
+}
+
+@starting-style {
+	.about-lightbox[open]::backdrop {
+		opacity: 0;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.about-lightbox,
 	.about-lightbox[open],
+	.about-lightbox::backdrop,
 	.about-lightbox[open]::backdrop {
-		animation: none;
+		transition: none;
+	}
+
+	@starting-style {
+		.about-lightbox[open],
+		.about-lightbox[open]::backdrop {
+			opacity: 1;
+		}
 	}
 }
 
