@@ -528,7 +528,7 @@ function slc_field_catalog() {
 	$add( 'wysiwyg', 'hero_heading', 'Heading', 'Critical Infrastructure.<br>Designed and Delivered.', 'inline' );
 	$add( 'wysiwyg', 'hero_body', 'Body', 'Streamline Connect combines design, manufacturing and construction capability to deliver communications, power and modular infrastructure from concept through to commissioning.' );
 	$add( 'image', 'hero_image', 'Photograph' );
-	$add( 'text', 'hero_image_alt', 'Photograph description', 'A tracked trencher laying cable on a red-dirt site, with a Triton container beside the trench.' );
+	$add( 'text', 'hero_image_alt', 'Photograph description', 'Two technicians on a lift working at the top of a communications tower.' );
 	$add( 'text', 'hero_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_jumps() as $jump ) {
 		$add( 'text', $jump['field'], $jump['label'], $jump['label'] );

@@ -1143,35 +1143,46 @@ function slc_footer_columns() {
 }
 
 /**
- * Home hero photographs. The first is the WIP frame. The other two are placeholders
- * until the frame names the rest of the 3–5 photograph set.
+ * Home hero photographs, in the WIP carousel order.
  *
  * @return array<int, array<string, int|string>>
  */
 function slc_home_hero_slides() {
-	$placeholder = __( 'Placeholder photograph. The WIP frame does not name the other hero photographs yet.', 'streamlineconnect' );
-
 	return array(
 		array(
 			'field'  => 'hero_image',
-			'file'   => 'images/home/hero-frame.jpg',
-			'width'  => 2000,
-			'height' => 1116,
-			'alt'    => slc_plain( 'hero_image_alt', __( 'A tracked trencher laying cable on a red-dirt site, with a Triton container beside the trench.', 'streamlineconnect' ) ),
-		),
-		array(
-			'field'  => '',
-			'file'   => 'images/home/hero-placeholder-2.jpg',
-			'width'  => 1600,
-			'height' => 1067,
-			'alt'    => $placeholder,
-		),
-		array(
-			'field'  => '',
-			'file'   => 'images/home/hero-placeholder-3.jpg',
-			'width'  => 1080,
+			'file'   => 'images/home/hero-01.jpg',
+			'width'  => 2400,
 			'height' => 1600,
-			'alt'    => $placeholder,
+			'alt'    => slc_plain( 'hero_image_alt', __( 'Two technicians on a lift working at the top of a communications tower.', 'streamlineconnect' ) ),
+		),
+		array(
+			'field'  => '',
+			'file'   => 'images/home/hero-02.jpg',
+			'width'  => 2000,
+			'height' => 1500,
+			'alt'    => __( 'Zero Emission Rooms outside the Streamline shed, with an Ora Banda Mining module beside them.', 'streamlineconnect' ),
+		),
+		array(
+			'field'  => '',
+			'file'   => 'images/home/hero-03.jpg',
+			'width'  => 2400,
+			'height' => 1800,
+			'alt'    => __( 'A Streamline MAN truck carrying a modular room on a red-dirt site.', 'streamlineconnect' ),
+		),
+		array(
+			'field'  => '',
+			'file'   => 'images/home/hero-04.jpg',
+			'width'  => 1814,
+			'height' => 858,
+			'alt'    => __( 'A Streamline ute parked beside a cabinet being installed on a suburban street.', 'streamlineconnect' ),
+		),
+		array(
+			'field'  => '',
+			'file'   => 'images/home/hero-05.jpg',
+			'width'  => 2400,
+			'height' => 1800,
+			'alt'    => __( 'Cable trays, air conditioning and switchboards inside an equipment room.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -1179,6 +1190,44 @@ function slc_home_hero_slides() {
 add_action( 'acf/init', 'slc_seed_home_images', 40 );
 add_action( 'acf/init', 'slc_migrate_home_overlays', 41 );
 add_action( 'acf/init', 'slc_apply_home_wip_frame', 42 );
+add_action( 'acf/init', 'slc_apply_home_hero_carousel', 48 );
+
+/**
+ * Point the saved Home hero at the first carousel photograph.
+ *
+ * Runs once. A custom photograph or description is left as saved.
+ */
+function slc_apply_home_hero_carousel() {
+	if ( '1' === get_option( 'slc_home_hero_carousel' ) || ! function_exists( 'slc_import_theme_asset' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$home = function_exists( 'slc_home_page_id' ) ? slc_home_page_id() : 0;
+	if ( ! $home || ! is_readable( get_theme_file_path( 'assets/images/home/hero-01.jpg' ) ) ) {
+		return;
+	}
+
+	$current  = (int) get_post_meta( $home, 'hero_image', true );
+	$asset    = $current ? (string) get_post_meta( $current, '_slc_theme_asset', true ) : '';
+	$previous = array( 'images/home/hero.jpg', 'images/home/hero-frame.jpg' );
+	if ( ! $current || in_array( $asset, $previous, true ) ) {
+		$replacement = (int) slc_import_theme_asset( 'images/home/hero-01.jpg', 'Home hero, technicians on a communications tower' );
+		if ( ! $replacement || ! update_field( 'hero_image', $replacement, $home ) ) {
+			return;
+		}
+	}
+	slc_replace_saved_copy(
+		$home,
+		'hero_image_alt',
+		array(
+			'',
+			'Tracked trencher laying cable beside a reel and site containers.',
+			'A tracked trencher laying cable on a red-dirt site, with a Triton container beside the trench.',
+		),
+		'Two technicians on a lift working at the top of a communications tower.'
+	);
+	update_option( 'slc_home_hero_carousel', '1', false );
+}
 
 /**
  * Assign the Home frame photographs to the homepage image fields.

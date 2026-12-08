@@ -1145,6 +1145,23 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	opacity: 1;
 }
 
+/* Tower photograph. The frame keeps the sky above the platform. */
+.hero-slides .hero-photo--1 {
+	object-position: center top;
+}
+
+/* Shed, truck, and equipment room. The frame is centred on the photograph. */
+.hero-slides .hero-photo--2,
+.hero-slides .hero-photo--3,
+.hero-slides .hero-photo--5 {
+	object-position: center center;
+}
+
+/* Street photograph. The frame keeps the ute at the left. */
+.hero-slides .hero-photo--4 {
+	object-position: left center;
+}
+
 /* Hero photograph controls. Minimal bars at the bottom left. */
 .hero-bars {
 	bottom: var(--space-6);
