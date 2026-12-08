@@ -34,7 +34,7 @@ get_header();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'contact_breadcrumb_current', __( 'Contact', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'contact_heading', __( 'Contact', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'contact_standfirst', __( 'Whether you have a project to discuss, want to work for us, are contacting us as a supplier or have a general enquiry, get in touch with the Streamline team.', 'streamlineconnect' ) ); ?></div>
 				</div>
@@ -44,8 +44,8 @@ get_header();
 	<section class="section contact-enquiry" aria-labelledby="contact_intro_heading">
 		<div class="wrap contact-layout">
 			<div class="contact-intro">
-				<h2 class="section-heading" id="contact_intro_heading"><?php echo slc_inline( 'contact_intro_heading', __( 'Get in touch', 'streamlineconnect' ) ); ?></h2>
-				<?php
+				<h2 class="section-heading" id="contact_intro_heading" data-reveal><?php echo slc_inline( 'contact_intro_heading', __( 'Get in touch', 'streamlineconnect' ) ); ?></h2>
+				<div data-reveal="fade" style="--i:1"><?php
 				echo slc_picture(
 					array(
 						'field'  => 'contact_intro_image',
@@ -56,9 +56,9 @@ get_header();
 						'class'  => 'contact-photo',
 					)
 				);
-				?>
+				?></div>
 			</div>
-			<div class="contact-form" data-thank-you="<?php echo esc_url( slc_url( '/thank-you/' ) ); ?>">
+			<div class="contact-form" data-reveal style="--i:1" data-thank-you="<?php echo esc_url( slc_url( '/thank-you/' ) ); ?>">
 				<?php echo slc_contact_form_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</div>

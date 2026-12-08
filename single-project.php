@@ -39,7 +39,7 @@ while ( have_posts() ) :
 				<span aria-hidden="true">/</span>
 				<span aria-current="page"><?php the_title(); ?></span>
 			</nav>
-			<div class="project-detail-hero-copy">
+			<div class="project-detail-hero-copy" data-reveal data-reveal-on="load">
 				<h1><?php the_title(); ?></h1>
 				<dl class="project-facts">
 					<div>
@@ -69,7 +69,7 @@ while ( have_posts() ) :
 
 	<section class="project-feature">
 		<div class="wrap">
-			<div class="project-feature-media">
+			<div class="project-feature-media" data-reveal="fade">
 				<?php if ( $slc_feature ) : ?>
 					<?php
 					echo wp_get_attachment_image(
@@ -88,7 +88,7 @@ while ( have_posts() ) :
 
 	<section class="section project-overview">
 		<div class="wrap">
-			<div class="project-overview-copy">
+			<div class="project-overview-copy" data-reveal>
 				<?php echo slc_rich( 'case_background', __( 'Briefly explain who the client is, the operating context and what the client needed to achieve.', 'streamlineconnect' ) ); ?>
 				<?php if ( $slc_pdf ) : ?>
 					<a class="text-link" href="<?php echo esc_url( $slc_pdf['url'] ); ?>" download="<?php echo esc_attr( $slc_pdf['name'] ); ?>"><?php echo esc_html( slc_plain( 'case_pdf_label', __( 'Lorem ipsum dolor sit amet.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-link.svg' ); ?></a>
@@ -99,7 +99,7 @@ while ( have_posts() ) :
 
 	<section class="project-gallery" aria-label="<?php esc_attr_e( 'Project images', 'streamlineconnect' ); ?>">
 		<div class="wrap">
-			<ul class="project-gallery-grid">
+			<ul class="project-gallery-grid" data-reveal="fade">
 				<?php foreach ( slc_case_images() as $image ) : ?>
 					<?php $slc_gallery = slc_attachment_id( slc_raw( $image['field'] ) ); ?>
 					<li>
@@ -115,8 +115,8 @@ while ( have_posts() ) :
 	<?php if ( $slc_others ) : ?>
 		<section class="section" aria-labelledby="other_projects">
 			<div class="wrap">
-				<h2 class="section-heading" id="other_projects" tabindex="-1"><?php esc_html_e( 'Other projects', 'streamlineconnect' ); ?></h2>
-				<div class="project-grid">
+				<h2 class="section-heading" id="other_projects" data-reveal tabindex="-1"><?php esc_html_e( 'Other projects', 'streamlineconnect' ); ?></h2>
+				<div class="project-grid" data-reveal="fade" style="--i:1">
 					<?php foreach ( $slc_others as $card ) : ?>
 						<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>">
 							<div class="project-card-media">

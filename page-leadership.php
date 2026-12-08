@@ -38,7 +38,7 @@ $slc_links  = slc_leadership_links();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'leadership_breadcrumb_current', __( 'Leadership', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'leadership_heading', __( 'Leadership', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'leadership_standfirst', __( 'Streamline remains founder-led, supported by an experienced leadership team drawn from across construction, communications, power, manufacturing and project delivery. Their combined experience reflects the breadth of the business we have become.', 'streamlineconnect' ) ); ?></div>
 				</div>
@@ -49,13 +49,13 @@ $slc_links  = slc_leadership_links();
 	<?php foreach ( $slc_groups as $group ) : ?>
 		<section class="section leadership-group <?php echo esc_attr( $group['tone'] ); ?>" aria-labelledby="<?php echo esc_attr( $group['id'] ); ?>">
 			<div class="wrap leadership-group-row">
-				<div class="leadership-group-intro">
+				<div class="leadership-group-intro" data-reveal>
 					<h2 id="<?php echo esc_attr( $group['id'] ); ?>" tabindex="-1"><?php echo wp_kses( $group['heading'], array( 'br' => array() ) ); ?></h2>
 					<?php if ( '' !== $group['intro'] ) : ?>
 						<div class="leadership-group-text"><?php echo wp_kses_post( $group['intro'] ); ?></div>
 					<?php endif; ?>
 				</div>
-				<ul class="leadership-cards">
+				<ul class="leadership-cards" data-reveal="fade" style="--i:1">
 					<?php foreach ( $group['people'] as $person ) : ?>
 						<li class="leader-card">
 							<?php
@@ -99,8 +99,8 @@ $slc_links  = slc_leadership_links();
 
 	<section class="section section--navy" aria-labelledby="explore_streamline">
 		<div class="wrap">
-			<h2 class="section-heading leadership-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'leadership_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ul class="leadership-explore">
+			<h2 class="section-heading leadership-explore-heading" id="explore_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'leadership_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ul class="leadership-explore" data-reveal="fade" style="--i:1">
 				<?php foreach ( $slc_links as $link ) : ?>
 					<li>
 						<a class="leadership-explore-card" href="<?php echo esc_url( $link['url'] ); ?>">

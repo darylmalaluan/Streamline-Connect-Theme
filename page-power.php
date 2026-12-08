@@ -35,11 +35,11 @@ get_header();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'power_breadcrumb_current', __( 'Power & Energy', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'power_heading', __( 'Power infrastructure<br>for critical operations', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'power_standfirst', __( 'Streamline delivers electrical, renewable, hybrid and stand-alone power systems for communications infrastructure, modular facilities and operational sites. Our teams bring together electrical, civil and manufacturing capability to deliver practical systems designed around site conditions, reliability requirements and long-term operation.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php echo esc_attr( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php echo esc_attr( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?>">
 					<p><?php echo esc_html( slc_plain( 'power_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_power_jumps() as $jump ) : ?>
@@ -54,8 +54,8 @@ get_header();
 
 	<section class="section power-services" id="power_solutions" aria-labelledby="power_services_intro">
 		<div class="wrap">
-			<div class="power-intro" id="power_services_intro"><?php echo slc_rich( 'power_services_intro', __( 'From grid-connected electrical infrastructure to remote solar, battery and hybrid systems, Streamline delivers power solutions matched to the operating requirements of the site.', 'streamlineconnect' ) ); ?></div>
-			<ul class="power-grid">
+			<div class="power-intro" id="power_services_intro" data-reveal><?php echo slc_rich( 'power_services_intro', __( 'From grid-connected electrical infrastructure to remote solar, battery and hybrid systems, Streamline delivers power solutions matched to the operating requirements of the site.', 'streamlineconnect' ) ); ?></div>
+			<ul class="power-grid" data-reveal="fade" style="--i:1">
 				<?php foreach ( slc_power_services() as $service ) : ?>
 					<li class="power-card" id="<?php echo esc_attr( $service['anchor'] ); ?>" tabindex="-1">
 						<?php
@@ -90,22 +90,22 @@ get_header();
 
 	<section class="section section--grey power-projects" aria-labelledby="related_projects">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="related_projects" tabindex="-1"><?php echo slc_inline( 'power_projects_heading', __( 'Related projects', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'power_projects_intro', __( 'Explore Streamline’s electrical, renewable energy and remote power projects. See how our teams install power systems around the equipment, site services and operating conditions they need to support.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects(); ?>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'power_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'power_projects_bar', __( 'View our projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<?php slc_the_featured_projects( true ); ?>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'power_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'power_projects_bar', __( 'View our projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="how_we_deliver" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ol class="stage-grid">
+			<ol class="stage-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_stages() as $stage ) : ?>
 					<li class="stage" tabindex="0">
 						<div class="stage-top">
@@ -118,13 +118,13 @@ get_header();
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section section--navy why" aria-labelledby="why_streamline">
 		<div class="wrap">
-			<h2 class="section-heading" id="why_streamline" tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ol class="reason-grid">
+			<h2 class="section-heading" id="why_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ol class="reason-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
 						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>

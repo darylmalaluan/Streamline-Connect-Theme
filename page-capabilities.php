@@ -36,11 +36,11 @@ $slc_cards = slc_capabilities_cards();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'capabilities_breadcrumb_current', __( 'Capabilities', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'capabilities_page_heading', __( 'Capabilities', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'capabilities_standfirst', __( 'Streamline brings together communications, power and modular infrastructure capability within one team. From design and construction through to manufacturing and commissioning, we provide a single point of accountability throughout delivery.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php esc_attr_e( 'Jump to a capability', 'streamlineconnect' ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php esc_attr_e( 'Jump to a capability', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'capabilities_jump_label', __( 'Jump to a capability', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_capabilities_jumps() as $jump ) : ?>
@@ -55,8 +55,8 @@ $slc_cards = slc_capabilities_cards();
 	<section class="section cap-section" aria-label="<?php esc_attr_e( 'Capabilities', 'streamlineconnect' ); ?>">
 		<div class="wrap">
 			<ul class="cap-cards">
-				<?php foreach ( $slc_cards as $card ) : ?>
-					<li>
+				<?php foreach ( $slc_cards as $card_index => $card ) : ?>
+					<li data-reveal="fade" style="--i:<?php echo esc_attr( (string) $card_index ); ?>">
 						<a class="cap-card" href="<?php echo esc_url( $card['url'] ); ?>">
 							<?php
 							echo slc_picture(
@@ -82,11 +82,11 @@ $slc_cards = slc_capabilities_cards();
 	<!-- Equipped to deliver: heading and body, then the road-train photograph. -->
 	<section class="section section--navy equipped" aria-labelledby="<?php echo esc_attr( slc_content_id( 'capabilities_equipped_heading', 'equipped_to_deliver' ) ); ?>">
 		<div class="wrap equipped-layout">
-			<div class="equipped-copy">
+			<div class="equipped-copy" data-reveal>
 				<h2<?php echo slc_attr_html( 'capabilities_equipped_heading', 'section-heading', 'equipped_to_deliver' ); ?> tabindex="-1"><?php echo slc_inline( 'capabilities_equipped_heading', __( 'Equipped to deliver,<br>wherever the work<br>takes us', 'streamlineconnect' ) ); ?></h2>
 				<div<?php echo slc_attr_html( 'capabilities_equipped_body' ); ?>><?php echo slc_rich( 'capabilities_equipped_body', __( 'Streamline has the people, specialist plant and experience to mobilise and deliver infrastructure across metropolitan, regional and remote Australia. From major operating sites to some of the country’s most isolated locations, we understand the planning, logistics and practical challenges involved in getting people, equipment and materials where they’re needed.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<?php
+			<div class="equipped-photo-frame" data-reveal="fade" style="--i:1"><?php
 			echo slc_picture(
 				array(
 					'field'      => 'capabilities_equipped_image',
@@ -98,7 +98,7 @@ $slc_cards = slc_capabilities_cards();
 					'attr_field' => 'capabilities_equipped_image',
 				)
 			);
-			?>
+			?></div>
 		</div>
 	</section>
 </main>

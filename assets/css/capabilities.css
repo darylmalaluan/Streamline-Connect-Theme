@@ -84,6 +84,11 @@
 	margin: 0;
 }
 
+/* Road train frame. The photograph fades in place inside it. */
+.equipped-photo-frame {
+	min-width: 0;
+}
+
 /* Road train beside the copy. */
 .equipped-photo {
 	aspect-ratio: 1361 / 644;

@@ -39,7 +39,7 @@ $slc_links = slc_story_links();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'story_breadcrumb_current', __( 'Our Story', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'story_heading', __( 'Our Story', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'story_standfirst', __( 'Streamline Connect was established in 2018 with a clear ambition: to build a broader infrastructure business capable of delivering the communications networks and critical infrastructure required by modern industry.', 'streamlineconnect' ) ); ?></div>
 				</div>
@@ -49,7 +49,7 @@ $slc_links = slc_story_links();
 	<section class="section story-rows" aria-label="<?php esc_attr_e( 'Our story', 'streamlineconnect' ); ?>">
 		<div class="wrap">
 			<?php foreach ( $slc_cards as $index => $card ) : ?>
-				<article class="story-row<?php echo ( 1 === $index % 2 ) ? ' story-row--reverse' : ''; ?>">
+				<article class="story-row<?php echo ( 1 === $index % 2 ) ? ' story-row--reverse' : ''; ?>" data-reveal="fade">
 					<?php
 					echo slc_picture(
 						array(
@@ -76,8 +76,8 @@ $slc_links = slc_story_links();
 	</section>
 	<section class="section section--navy" aria-labelledby="explore_streamline">
 		<div class="wrap">
-			<h2 class="section-heading story-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'story_links_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ul class="story-explore">
+			<h2 class="section-heading story-explore-heading" id="explore_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'story_links_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ul class="story-explore" data-reveal="fade" style="--i:1">
 				<?php foreach ( $slc_links as $link ) : ?>
 					<li>
 						<a class="story-explore-card" href="<?php echo esc_url( $link['url'] ); ?>">

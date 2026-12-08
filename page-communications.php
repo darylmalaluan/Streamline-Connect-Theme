@@ -35,11 +35,11 @@ get_header();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'comms_breadcrumb_current', __( 'Communications', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'comms_heading', __( 'One team for the<br>site and the network', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'comms_standfirst', __( 'Streamline designs and constructs the infrastructure that keeps critical communications networks connected and powered. From fibre and wireless infrastructure through to network equipment, electrical systems and commissioning, our teams bring together the site and network capability needed to put communications into service.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'comms_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_communications_jumps() as $jump ) : ?>
@@ -53,11 +53,11 @@ get_header();
 
 	<section class="section comms-services" id="solutions" aria-labelledby="comms_services_heading">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="comms_services_heading"><?php echo slc_inline( 'comms_services_heading', __( 'Communications<br>infrastructure solutions', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'comms_services_intro', __( 'Across mine sites, rail corridors, utility networks and industrial facilities, dependable communications support operational continuity, worker safety and remote operations. Your groundworks are planned with the technicians who will install and commission the network, so cable routes, foundations and site connections are prepared for the equipment arriving on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<div class="modular-accordion" data-modular-accordion>
+			<div class="modular-accordion" data-modular-accordion data-reveal="fade" style="--i:1">
 				<?php foreach ( slc_communications_services() as $index => $row ) : ?>
 					<?php $slc_open = 0 === $index; ?>
 					<article class="modular-panel<?php echo $slc_open ? ' is-open' : ''; ?>" id="<?php echo esc_attr( $row['anchor'] ); ?>" data-modular-panel>
@@ -94,10 +94,10 @@ get_header();
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'comms_services_bar', __( 'Discuss your project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'comms_services_bar', __( 'Discuss your project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
-	<section class="comms-remote" aria-labelledby="comms_remote_heading">
+	<section class="comms-remote" data-reveal="fade" aria-labelledby="comms_remote_heading">
 		<?php
 		echo slc_picture(
 			array(
@@ -124,11 +124,11 @@ Our extensive remote experience means we understand the additional challenges th
 
 	<section class="section delivery" aria-labelledby="<?php echo esc_attr( slc_content_id( 'delivery_heading', 'how_we_deliver' ) ); ?>">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="how_we_deliver" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ol class="stage-grid">
+			<ol class="stage-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_stages() as $stage ) : ?>
 					<li class="stage" tabindex="0">
 						<div class="stage-top">
@@ -141,13 +141,13 @@ Our extensive remote experience means we understand the additional challenges th
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section section--navy why" aria-labelledby="why_streamline">
 		<div class="wrap">
-			<h2 class="section-heading" id="why_streamline" tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ol class="reason-grid">
+			<h2 class="section-heading" id="why_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ol class="reason-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
 						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>

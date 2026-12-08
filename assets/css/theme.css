@@ -210,12 +210,31 @@ html {
 
 .js [data-reveal].is-revealed {
 	animation: reveal-up var(--duration) var(--ease) both;
-	animation-delay: calc(var(--i, 0) * var(--stagger));
+	animation-delay: calc(min(var(--i, 0), 3) * var(--stagger));
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.js [data-reveal].is-revealed {
 		animation: none;
+	}
+}
+
+/* Photographs fade in place. A rising picture is the motion that feels unsteady. */
+.js [data-reveal="fade"]:not(.is-revealed) {
+	transform: none;
+}
+
+.js [data-reveal="fade"].is-revealed {
+	animation-name: reveal-fade;
+}
+
+@keyframes reveal-fade {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
 	}
 }
 

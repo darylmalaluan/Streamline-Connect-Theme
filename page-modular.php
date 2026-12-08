@@ -35,11 +35,11 @@ get_header();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'modular_breadcrumb_current', __( 'Modular Infrastructure', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'modular_heading', __( 'Modular Infrastructure', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'modular_standfirst', __( 'Streamline designs, manufactures and delivers modular infrastructure in Western Australia. By bringing design, manufacturing, integration, testing and site delivery together, we provide greater control from concept through to commissioning.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'modular_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_modular_jumps() as $jump ) : ?>
@@ -53,11 +53,11 @@ get_header();
 
 	<section class="modular-accordion-section" id="modular_solutions" aria-labelledby="modular_solutions_heading">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="modular_solutions_heading" tabindex="-1"><?php echo slc_inline( 'modular_solutions_heading', __( 'Modular Solutions', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'modular_solutions_intro', __( 'From critical equipment rooms and data centres to remote facilities and electrical infrastructure, our modular solutions are designed, manufactured and tested in Western Australia.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<div class="modular-accordion" data-modular-accordion>
+			<div class="modular-accordion" data-modular-accordion data-reveal="fade" style="--i:1">
 				<?php foreach ( slc_modular_rows() as $index => $row ) : ?>
 					<?php $slc_open = 0 === $index; ?>
 					<article class="modular-panel<?php echo $slc_open ? ' is-open' : ''; ?>" id="<?php echo esc_attr( $row['anchor'] ); ?>" data-modular-panel>
@@ -99,7 +99,7 @@ get_header();
 	<section class="section section--grey modular-zer" id="zero_emission_rooms" aria-labelledby="modular_zer_heading">
 		<div class="wrap">
 			<p class="modular-zer-label"><?php echo esc_html( slc_plain( 'modular_zer_label', __( 'Zero Emission Rooms', 'streamlineconnect' ) ) ); ?></p>
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="modular_zer_heading" tabindex="-1"><?php echo slc_inline( 'modular_zer_heading', __( 'Off-grid facilities without dependence on<br>diesel generation.', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'modular_zer_text', __( 'Developed by Streamline for our own remote operations, Zero Emission Rooms combine modular facilities with solar generation, battery storage and intelligent power management to operate without permanent mains power or a separate diesel generator.
 
@@ -109,7 +109,7 @@ Available across a range of facility configurations, ZER provides a practical of
 		</div>
 	</section>
 
-	<section class="modular-embleton" id="manufacturing" aria-labelledby="modular_embleton_heading">
+	<section class="modular-embleton" id="manufacturing" data-reveal="fade" aria-labelledby="modular_embleton_heading">
 		<?php
 		echo slc_picture(
 			array(
@@ -136,22 +136,22 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 
 	<section class="section section--grey modular-project" aria-labelledby="modular_projects">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="modular_projects" tabindex="-1"><?php echo slc_inline( 'modular_projects_heading', __( 'Modular projects', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore the modular infrastructure Streamline has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects(); ?>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'Explore our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<?php slc_the_featured_projects( true ); ?>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'Explore our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="how_we_deliver" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ol class="stage-grid">
+			<ol class="stage-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_stages() as $stage ) : ?>
 					<li class="stage" tabindex="0">
 						<div class="stage-top">
@@ -164,13 +164,13 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section section--navy why" aria-labelledby="why_streamline">
 		<div class="wrap">
-			<h2 class="section-heading" id="why_streamline" tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ol class="reason-grid">
+			<h2 class="section-heading" id="why_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ol class="reason-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
 						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>

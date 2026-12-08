@@ -39,13 +39,13 @@ get_header();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'dataroom_breadcrumb_current', __( 'Data Rooms', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'dataroom_heading', __( 'Data Rooms with field experience behind the specification', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'dataroom_standfirst', __( 'Streamline spent years installing, upgrading and decommissioning communications facilities before clients asked us to manufacture them. We knew the equipment, connections and site services awaiting those rooms because our teams had dealt with them firsthand.
 
 That experience informs the Communication Equipment Rooms (CERs) and Modular Data Centres (MDCs) we design and manufacture at Embleton, Western Australia. On combined projects, our civil, electrical and communications teams also undertake the supporting infrastructure, planning the factory fit-out and site connections together.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'dataroom_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_data_rooms_jumps() as $jump ) : ?>
@@ -60,7 +60,7 @@ That experience informs the Communication Equipment Rooms (CERs) and Modular Dat
 
 	<section class="section dataroom-products" aria-label="<?php esc_attr_e( 'Data Rooms', 'streamlineconnect' ); ?>">
 		<div class="wrap">
-			<ul class="dataroom-rows">
+			<ul class="dataroom-rows" data-reveal="fade">
 				<?php foreach ( slc_data_rooms_products() as $product ) : ?>
 					<li class="dataroom-row" id="<?php echo esc_attr( $product['anchor'] ); ?>" tabindex="-1">
 						<?php
@@ -88,7 +88,7 @@ That experience informs the Communication Equipment Rooms (CERs) and Modular Dat
 		</div>
 	</section>
 
-	<section class="dataroom-built" aria-labelledby="dataroom_built_heading">
+	<section class="dataroom-built" data-reveal="fade" aria-labelledby="dataroom_built_heading">
 		<?php
 		echo slc_picture(
 			array(
@@ -113,22 +113,22 @@ That experience informs the Communication Equipment Rooms (CERs) and Modular Dat
 
 	<section class="section section--grey dataroom-project" aria-labelledby="dataroom_related_projects">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="dataroom_related_projects"><?php echo slc_inline( 'dataroom_projects_heading', __( 'Related projects', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'dataroom_projects_intro', __( 'Streamline’s Zero Emission offices, crib rooms and ablution blocks supported crews installing a major wireless network at a Pilbara mine site. Powered by integrated solar and battery systems, they provided the project team with offices and amenities without separate diesel generators.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects(); ?>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'dataroom_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'dataroom_projects_bar', __( 'Explore projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<?php slc_the_featured_projects( true ); ?>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'dataroom_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'dataroom_projects_bar', __( 'Explore projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="how_we_deliver" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ol class="stage-grid">
+			<ol class="stage-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_stages() as $stage ) : ?>
 					<li class="stage" tabindex="0">
 						<div class="stage-top">
@@ -141,13 +141,13 @@ That experience informs the Communication Equipment Rooms (CERs) and Modular Dat
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section section--navy why" aria-labelledby="why_streamline">
 		<div class="wrap">
-			<h2 class="section-heading" id="why_streamline" tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ol class="reason-grid">
+			<h2 class="section-heading" id="why_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ol class="reason-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
 						<p class="reason-index"><span aria-hidden="true">›</span> <?php echo esc_html( $reason['index'] ); ?></p>

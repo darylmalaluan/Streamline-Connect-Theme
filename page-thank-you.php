@@ -20,7 +20,7 @@ get_header();
 				<span aria-current="page"><?php esc_html_e( 'Thank you', 'streamlineconnect' ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php esc_html_e( 'Thank you', 'streamlineconnect' ); ?></h1>
 					<div class="hero-intro">
 						<p><?php echo esc_html( slc_contact_copy( 'contact_success', __( 'Thanks for contacting Streamline Connect. Your enquiry has been submitted.', 'streamlineconnect' ) ) ); ?></p>

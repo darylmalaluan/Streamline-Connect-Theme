@@ -39,11 +39,11 @@ get_header();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'facility_breadcrumb_current', __( 'Facilities', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1><?php echo slc_inline( 'facility_heading', __( 'Modular facilities built<br>for people and operations', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'facility_standfirst', __( 'Off-grid and grid-connected solutions for remote and operational sites.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php esc_attr_e( 'Explore facilities', 'streamlineconnect' ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php esc_attr_e( 'Explore facilities', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'facility_jump_label', __( 'Explore facilities', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_facilities_jumps() as $jump ) : ?>
@@ -58,7 +58,7 @@ get_header();
 
 	<section class="section facility-overview">
 		<div class="wrap facility-overview-row">
-			<div class="facility-overview-text"><?php echo slc_rich( 'facility_overview', __( 'Streamline manufactures modular facilities for project and operational teams, including offices, crib rooms, ablutions, accommodation and customised solutions.
+			<div class="facility-overview-text" data-reveal><?php echo slc_rich( 'facility_overview', __( 'Streamline manufactures modular facilities for project and operational teams, including offices, crib rooms, ablutions, accommodation and customised solutions.
 
 Facilities can be supplied for connection to existing site services or configured as Zero Emission Rooms, incorporating solar generation, battery storage and intelligent power management.
 
@@ -82,11 +82,11 @@ We needed offices and amenities that could be deployed without permanent mains p
 
 	<section class="section section--navy facility-explore" aria-labelledby="explore_our_facilities">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="explore_our_facilities" tabindex="-1"><?php echo slc_inline( 'facility_explore_heading', __( 'Explore our facilities', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'facility_explore_intro', __( 'Explore our range of modular facilities, with layouts and fit-outs tailored to your site, workforce and operational requirements.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ul class="facility-cards">
+			<ul class="facility-cards" data-reveal="fade" style="--i:1">
 				<?php foreach ( slc_facilities_cards() as $card ) : ?>
 					<li class="facility-card" id="<?php echo esc_attr( $card['anchor'] ); ?>" tabindex="-1">
 						<?php
@@ -110,21 +110,21 @@ We needed offices and amenities that could be deployed without permanent mains p
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'facility_explore_bar', __( 'Discuss your project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_plain( 'facility_explore_bar', __( 'Discuss your project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section facility-project" aria-labelledby="related_projects">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="related_projects" tabindex="-1"><?php echo slc_inline( 'facility_projects_heading', __( 'Related projects', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'facility_projects_intro', __( 'Streamline’s Zero Emission offices, crib rooms and ablution blocks supported crews installing a major wireless network at a Pilbara mine site. Powered by integrated solar and battery systems, they provided the project team with offices and amenities without separate diesel generators.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects(); ?>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_href( 'facility_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'facility_projects_bar', __( 'Explore projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<?php slc_the_featured_projects( true ); ?>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'facility_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'facility_projects_bar', __( 'Explore projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
-	<section class="facility-built" aria-labelledby="facility_built_heading">
+	<section class="facility-built" data-reveal="fade" aria-labelledby="facility_built_heading">
 		<?php
 		echo slc_picture(
 			array(
@@ -149,11 +149,11 @@ We needed offices and amenities that could be deployed without permanent mains p
 
 	<section class="section delivery" aria-labelledby="how_we_deliver">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="how_we_deliver" tabindex="-1"><?php echo slc_inline( 'delivery_heading', __( 'How We Deliver', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'delivery_intro', __( 'From design to support, engage us for a single stage or the whole project. We’ll work with you to find the most effective way to deliver it.', 'streamlineconnect' ) ); ?></div>
 			</div>
-			<ol class="stage-grid">
+			<ol class="stage-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_stages() as $stage ) : ?>
 					<li class="stage" tabindex="0">
 						<div class="stage-top">
@@ -166,13 +166,13 @@ We needed offices and amenities that could be deployed without permanent mains p
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="section-bar"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
+		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_discuss_url() ); ?>"><?php echo esc_html( slc_discuss_label( 'discuss_delivery_label' ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 
 	<section class="section section--navy why" aria-labelledby="why_streamline">
 		<div class="wrap">
-			<h2 class="section-heading" id="why_streamline" tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ol class="reason-grid">
+			<h2 class="section-heading" id="why_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'why_heading', __( 'Why Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ol class="reason-grid" data-reveal style="--i:1">
 				<?php foreach ( slc_reasons() as $reason ) : ?>
 					<li>
 						<?php slc_icon( $reason['icon'], 'reason-icon' ); ?>

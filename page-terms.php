@@ -14,7 +14,7 @@ $slc_terms_documents = slc_terms_documents();
 ?>
 <main id="main">
 	<section class="terms-title">
-		<div class="wrap terms-title-layout">
+		<div class="wrap terms-title-layout" data-reveal data-reveal-on="load">
 			<div>
 				<nav class="terms-crumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'streamlineconnect' ); ?>">
 					<a href="<?php echo esc_url( slc_url( '/' ) ); ?>"><?php echo esc_html( slc_plain( 'terms_breadcrumb_home', __( 'Home', 'streamlineconnect' ) ) ); ?></a>

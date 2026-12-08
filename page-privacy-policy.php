@@ -14,7 +14,7 @@ $slc_privacy_sections = slc_privacy_sections();
 ?>
 <main id="main">
 	<section class="privacy-title">
-		<div class="wrap privacy-title-layout">
+		<div class="wrap privacy-title-layout" data-reveal data-reveal-on="load">
 			<div>
 				<nav class="privacy-crumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'streamlineconnect' ); ?>">
 					<a href="<?php echo esc_url( slc_url( '/' ) ); ?>"><?php echo esc_html( slc_plain( 'privacy_breadcrumb_home', __( 'Home', 'streamlineconnect' ) ) ); ?></a>

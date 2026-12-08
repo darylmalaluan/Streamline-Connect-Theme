@@ -11,14 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $slc_menus = slc_nav_menus();
 ?><!DOCTYPE html>
-<html<?php language_attributes(); ?> class="no-js">
+<html <?php language_attributes(); ?> class="no-js">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 <?php wp_head(); ?>
 </head>
-<body<?php body_class(); ?>>
+<body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <!-- Skip link: first focusable control, jumps to #main. -->
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'streamlineconnect' ); ?></a>

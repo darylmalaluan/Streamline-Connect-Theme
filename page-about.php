@@ -37,11 +37,11 @@ $slc_explore = slc_about_explore();
 				<span aria-current="page"><?php echo esc_html( slc_plain( 'about_breadcrumb_current', __( 'About', 'streamlineconnect' ) ) ); ?></span>
 			</nav>
 			<div class="hero-copy">
-				<div class="hero-text">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
 					<h1 class="about-hero-title"><?php echo slc_inline( 'about_heading', __( 'About Streamline', 'streamlineconnect' ) ); ?></h1>
 					<div class="hero-intro"><?php echo slc_rich( 'about_standfirst', __( 'Streamline Connect is an Australian infrastructure company delivering communications, power and modular infrastructure across metropolitan, regional and remote Australia. We bring together design, construction, manufacturing and integration capability within one organisation.', 'streamlineconnect' ) ); ?></div>
 				</div>
-				<nav class="jump" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
+				<nav class="jump" data-reveal data-reveal-on="load" style="--i:1" aria-label="<?php esc_attr_e( 'On this page', 'streamlineconnect' ); ?>">
 					<p><?php echo esc_html( slc_plain( 'about_jump_label', __( 'On this page', 'streamlineconnect' ) ) ); ?></p>
 					<ul>
 						<?php foreach ( slc_about_jumps() as $jump ) : ?>
@@ -54,7 +54,7 @@ $slc_explore = slc_about_explore();
 		</div>
 	</section>
 	<section class="section section--grey about-quote" aria-label="<?php esc_attr_e( 'Quote', 'streamlineconnect' ); ?>">
-		<div class="wrap about-quote-row">
+		<div class="wrap about-quote-row" data-reveal>
 			<p class="about-quote-mark" aria-hidden="true">“</p>
 			<div class="about-quote-copy">
 				<p class="about-quote-text"><?php echo slc_inline( 'about_quote', __( 'Good work speaks for itself.', 'streamlineconnect' ) ); ?></p>
@@ -65,8 +65,8 @@ $slc_explore = slc_about_explore();
 	<!-- Explore: three cards. Id hook: #explore_streamline. -->
 	<section class="section section--navy" aria-labelledby="explore_streamline">
 		<div class="wrap">
-			<h2 class="section-heading about-explore-heading" id="explore_streamline" tabindex="-1"><?php echo slc_inline( 'about_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
-			<ul class="about-cards">
+			<h2 class="section-heading about-explore-heading" id="explore_streamline" data-reveal tabindex="-1"><?php echo slc_inline( 'about_explore_heading', __( 'Explore Streamline', 'streamlineconnect' ) ); ?></h2>
+			<ul class="about-cards" data-reveal="fade" style="--i:1">
 				<?php foreach ( $slc_explore as $card ) : ?>
 					<li>
 						<a class="about-card" href="<?php echo esc_url( $card['url'] ); ?>">
@@ -97,11 +97,11 @@ $slc_explore = slc_about_explore();
 	<!-- People: heading row, then twelve photographs in the bento. -->
 	<section class="section section--grey" aria-labelledby="the_people_behind_the_work">
 		<div class="wrap">
-			<div class="section-intro">
+			<div class="section-intro" data-reveal>
 				<h2 class="section-heading" id="the_people_behind_the_work" tabindex="-1"><?php echo slc_inline( 'about_people_heading', __( 'The people behind the work', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'about_people_body', __( "Our capability comes from the people who deliver the work. Across construction, electrical, communications, manufacturing and project delivery, our teams bring practical experience to the projects we undertake.\n\nWe want good people to build long-term careers at Streamline, developing their expertise, taking on greater responsibility and helping us build the capability we need for the future.", 'streamlineconnect' ) ); ?></div>
 			</div>
-			<div class="about-mosaic-frame">
+			<div class="about-mosaic-frame" data-reveal="fade" style="--i:1">
 				<div class="about-mosaic">
 					<?php foreach ( $slc_people as $shot ) : ?>
 						<button class="about-shot about-shot-open about-shot--span-<?php echo esc_attr( $shot['span'] ); ?> about-shot--ratio-<?php echo esc_attr( $shot['ratio'] ); ?>" type="button" aria-haspopup="dialog" aria-controls="about_lightbox"><?php echo slc_about_shot( $shot ); ?></button>
