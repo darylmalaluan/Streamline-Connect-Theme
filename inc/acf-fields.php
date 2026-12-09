@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '68';
+	$version  = '69';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -527,8 +527,16 @@ function slc_field_catalog() {
 	$add( 'tab', '', 'Hero' );
 	$add( 'wysiwyg', 'hero_heading', 'Heading', 'Critical Infrastructure.<br>Designed and Delivered.', 'inline' );
 	$add( 'wysiwyg', 'hero_body', 'Body', 'Streamline Connect combines design, manufacturing and construction capability to deliver communications, power and modular infrastructure from concept through to commissioning.' );
-	$add( 'image', 'hero_image', 'Photograph' );
-	$add( 'text', 'hero_image_alt', 'Photograph description', 'Two technicians on a lift working at the top of a communications tower.' );
+	$add( 'image', 'hero_image', 'Photograph 1' );
+	$add( 'text', 'hero_image_alt', 'Photograph 1 description', 'Two technicians on a lift working at the top of a communications tower.' );
+	$add( 'image', 'hero_image_2', 'Photograph 2' );
+	$add( 'text', 'hero_image_2_alt', 'Photograph 2 description', 'Zero Emission Rooms outside the Streamline shed, with an Ora Banda Mining module beside them.' );
+	$add( 'image', 'hero_image_3', 'Photograph 3' );
+	$add( 'text', 'hero_image_3_alt', 'Photograph 3 description', 'A Streamline MAN truck carrying a modular room on a red-dirt site.' );
+	$add( 'image', 'hero_image_4', 'Photograph 4' );
+	$add( 'text', 'hero_image_4_alt', 'Photograph 4 description', 'A Streamline ute parked beside a cabinet being installed on a suburban street.' );
+	$add( 'image', 'hero_image_5', 'Photograph 5' );
+	$add( 'text', 'hero_image_5_alt', 'Photograph 5 description', 'Cable trays, air conditioning and switchboards inside an equipment room.' );
 	$add( 'text', 'hero_jump_label', 'Jump panel label', 'On this page' );
 	foreach ( slc_jumps() as $jump ) {
 		$add( 'text', $jump['field'], $jump['label'], $jump['label'] );
@@ -1110,6 +1118,8 @@ add_action( 'admin_menu', 'slc_global_sections_menu' );
 add_action( 'load-toplevel_page_slc-theme-settings', 'slc_theme_settings_form_head' );
 add_action( 'load-toplevel_page_slc-global-sections', 'slc_theme_settings_form_head' );
 add_action( 'acf/init', 'slc_seed_theme_logos', 30 );
+add_action( 'acf/init', 'slc_seed_client_logos', 31 );
+add_action( 'acf/init', 'slc_seed_hero_slides', 32 );
 add_action( 'admin_head', 'slc_section_preview_css' );
 add_filter( 'acf/prepare_field/type=message', 'slc_section_preview_field' );
 add_filter( 'upload_mimes', 'slc_allow_svg_upload' );
@@ -1775,7 +1785,7 @@ function slc_import_theme_asset( $relative, $title ) {
 }
 
 /**
- * Put the theme logos into the Header and Footer fields when those fields are empty.
+ * Put the shared theme images into their fields when those fields are empty.
  */
 function slc_seed_theme_logos() {
 	if ( ! function_exists( 'update_field' ) ) {
@@ -1788,8 +1798,12 @@ function slc_seed_theme_logos() {
 	}
 
 	$assets = array(
-		'header_logo' => array( 'images/logo.svg', 'Streamline Connect logo' ),
-		'footer_logo' => array( 'images/logo-footer.svg', 'Streamline Connect footer logo' ),
+		'header_logo'                 => array( 'images/logo.svg', 'Streamline Connect logo' ),
+		'footer_logo'                 => array( 'images/logo-footer.svg', 'Streamline Connect footer logo' ),
+		'iso_9001'                    => array( 'images/iso-9001.png', 'ISO 9001 mark' ),
+		'iso_45001'                   => array( 'images/iso-45001.png', 'ISO 45001 mark' ),
+		'iso_14001'                   => array( 'images/iso-14001.png', 'ISO 14001 mark' ),
+		'menu_products_feature_image' => array( 'images/products/menu-zer.png', 'Products menu, Zero Emission Room' ),
 	);
 
 	foreach ( $assets as $field => $asset ) {
@@ -1800,6 +1814,63 @@ function slc_seed_theme_logos() {
 		$id = slc_import_theme_asset( $asset[0], $asset[1] );
 		if ( $id ) {
 			update_field( $field, $id, $settings );
+		}
+	}
+}
+
+/**
+ * Put each Home client mark into its logo field when that field is empty.
+ */
+function slc_seed_client_logos() {
+	if ( ! function_exists( 'update_field' ) || ! function_exists( 'slc_clients' ) || ! function_exists( 'slc_home_page_id' ) ) {
+		return;
+	}
+
+	$home = slc_home_page_id();
+	if ( ! $home ) {
+		return;
+	}
+
+	foreach ( slc_clients() as $client ) {
+		$current = get_field( $client['field'], $home );
+		if ( slc_attachment_exists( slc_attachment_id( $current ) ) ) {
+			continue;
+		}
+		$id = slc_import_theme_asset( $client['file'], $client['name'] . ' logo' );
+		if ( $id ) {
+			update_field( $client['field'], $id, $home );
+		}
+	}
+}
+
+/**
+ * Put each later Home hero photograph into its own field when that field is empty.
+ */
+function slc_seed_hero_slides() {
+	if ( ! function_exists( 'update_field' ) || ! function_exists( 'slc_home_page_id' ) ) {
+		return;
+	}
+
+	$home = slc_home_page_id();
+	if ( ! $home ) {
+		return;
+	}
+
+	$slides = array(
+		'hero_image_2' => array( 'images/home/hero-02.jpg', 'Home hero, Zero Emission Rooms outside the shed' ),
+		'hero_image_3' => array( 'images/home/hero-03.jpg', 'Home hero, MAN truck carrying a modular room' ),
+		'hero_image_4' => array( 'images/home/hero-04.jpg', 'Home hero, ute beside a street cabinet' ),
+		'hero_image_5' => array( 'images/home/hero-05.jpg', 'Home hero, inside an equipment room' ),
+	);
+
+	foreach ( $slides as $field => $asset ) {
+		$current = get_field( $field, $home );
+		if ( slc_attachment_exists( slc_attachment_id( $current ) ) ) {
+			continue;
+		}
+		$id = slc_import_theme_asset( $asset[0], $asset[1] );
+		if ( $id ) {
+			update_field( $field, $id, $home );
 		}
 	}
 }

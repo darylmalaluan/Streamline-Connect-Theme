@@ -31,7 +31,7 @@ get_header();
 						'height'        => $slide['height'],
 						'alt'           => $slide['alt'],
 						'class'         => 'hero-photo hero-photo--' . ( $slide_index + 1 ) . ( 0 === $slide_index ? ' is-current' : '' ),
-						'attr_field'    => 0 === $slide_index ? 'hero_image' : '',
+						'attr_field'    => $slide['field'],
 						'loading'       => 0 === $slide_index ? 'eager' : 'lazy',
 						'fetchpriority' => 0 === $slide_index ? 'high' : '',
 					)
