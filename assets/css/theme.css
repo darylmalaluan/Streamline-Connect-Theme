@@ -2866,6 +2866,173 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	color: var(--navy-900);
 }
 
+/* Default page and post hero. Same frame as the Contact banner. */
+.entry-hero.hero {
+	height: calc(800px - var(--header));
+	min-height: 0;
+}
+
+@media (max-width: 1439px) {
+	.entry-hero.hero {
+		height: auto;
+		min-height: calc(800px - var(--header));
+	}
+}
+
+@media (max-width: 767px) {
+	.entry-hero.hero {
+		min-height: 520px;
+	}
+}
+
+/* Breadcrumb on the default hero. */
+.entry-crumb {
+	align-items: center;
+	color: var(--white);
+	display: flex;
+	font-size: var(--text-xs);
+	gap: var(--space-3);
+	line-height: var(--leading-tight);
+	text-transform: uppercase;
+}
+
+/* Breadcrumb link. */
+.entry-crumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Breadcrumb divider. */
+.entry-crumb [aria-hidden="true"] {
+	color: var(--navy-200);
+}
+
+/* Default hero title column. */
+.entry-hero .hero-text {
+	max-width: 1045px;
+}
+
+/* Optional excerpt under the default hero title. */
+.entry-hero .hero-intro,
+.entry-hero .hero-intro p {
+	font-size: var(--text-lg);
+	margin-top: var(--space-8);
+	max-width: none;
+}
+
+/* Default page and post. Padding matches a legal page under the header. */
+.entry-page {
+	padding: var(--space-20) 0 var(--space-32);
+}
+
+@media (max-width: 767px) {
+	.entry-page {
+		padding: var(--space-12) 0 var(--space-16);
+	}
+}
+
+/* Default page title. Same metrics as an interior hero headline. */
+.entry-page h1 {
+	font-size: var(--text-display-sm);
+	line-height: var(--leading-none);
+	margin: 0;
+	max-width: 1045px;
+}
+
+/* Space between posts when the fallback lists more than one. */
+.entry-page article + article {
+	margin-top: var(--space-16);
+}
+
+/* Classic editor column. Width matches the interior hero text. */
+.entry-page .entry {
+	margin-top: var(--space-8);
+	max-width: 1045px;
+}
+
+/* Editor blocks use one rhythm instead of the browser margins. */
+.entry-page .entry > * {
+	margin: 0;
+}
+
+/* Space between editor blocks. */
+.entry-page .entry > * + * {
+	margin-top: var(--space-6);
+}
+
+/* Body copy. Size and colour match the legal pages and the hero standfirst. */
+.entry-page .entry p,
+.entry-page .entry li {
+	color: var(--navy-900);
+	font-size: var(--text-lg);
+	line-height: var(--leading-body);
+	max-width: 739px;
+}
+
+/* Section heading inside the editor. Same metrics as a page section title. */
+.entry-page .entry h2 {
+	color: var(--navy-900);
+	font-family: var(--font-display);
+	font-size: var(--text-h2);
+	font-weight: var(--weight-bold);
+	letter-spacing: var(--track-tight);
+	line-height: var(--leading-h2);
+	max-width: 1045px;
+}
+
+/* Smaller editor heading. */
+.entry-page .entry h3 {
+	color: var(--navy-900);
+	font-family: var(--font-display);
+	font-size: var(--text-h3);
+	font-weight: var(--weight-bold);
+	letter-spacing: var(--track-tight);
+	line-height: var(--leading-snug);
+	max-width: 1045px;
+}
+
+/* List inside editor copy. */
+.entry-page .entry ul,
+.entry-page .entry ol {
+	padding-left: 30px;
+}
+
+/* Numbered list inside editor copy. */
+.entry-page .entry ol {
+	list-style: decimal;
+}
+
+/* Bulleted list inside editor copy. */
+.entry-page .entry ul {
+	list-style: disc;
+}
+
+/* Space between list items. */
+.entry-page .entry li + li {
+	margin-top: var(--space-3);
+}
+
+/* Link inside editor copy. */
+.entry-page .entry a {
+	color: inherit;
+	font-weight: var(--weight-semibold);
+	text-decoration: underline;
+}
+
+/* Photograph inside editor copy. It uses the title measure, wider than the text. */
+.entry-page .entry figure {
+	max-width: 100%;
+	width: 100%;
+}
+
+/* Photograph fills the title measure. */
+.entry-page .entry figure img {
+	display: block;
+	height: auto;
+	max-width: 100%;
+	width: 100%;
+}
+
 /* Industry sections on the Industries page. */
 .industry-list {
 	margin-top: var(--space-10);

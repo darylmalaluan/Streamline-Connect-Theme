@@ -474,3 +474,66 @@ function slc_picture( $args ) {
 		$args['decorative'] ? ' aria-hidden="true"' : ''
 	);
 }
+
+/**
+ * A default page or post has a hero when its featured image is a real file.
+ *
+ * @return bool
+ */
+function slc_entry_has_hero() {
+	if ( ! is_singular() ) {
+		return false;
+	}
+
+	$thumb = (int) get_post_thumbnail_id();
+
+	return $thumb && slc_attachment_exists( $thumb );
+}
+
+/**
+ * Contact-style hero. The featured image is the photograph.
+ */
+function slc_entry_hero() {
+	if ( ! slc_entry_has_hero() ) {
+		return;
+	}
+
+	$thumb = (int) get_post_thumbnail_id();
+	$alt   = (string) get_post_meta( $thumb, '_wp_attachment_image_alt', true );
+	if ( '' === $alt ) {
+		$alt = get_the_title( $thumb );
+	}
+	$image = wp_get_attachment_image(
+		$thumb,
+		'full',
+		false,
+		array(
+			'alt'           => $alt,
+			'class'         => 'hero-photo',
+			'decoding'      => 'async',
+			'fetchpriority' => 'high',
+			'loading'       => 'eager',
+		)
+	);
+	?>
+	<section class="hero entry-hero" aria-label="<?php the_title_attribute(); ?>">
+		<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<div class="hero-scrim" aria-hidden="true"></div>
+		<div class="hero-body">
+			<nav class="entry-crumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'streamlineconnect' ); ?>">
+				<a href="<?php echo esc_url( slc_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'streamlineconnect' ); ?></a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page"><?php the_title(); ?></span>
+			</nav>
+			<div class="hero-copy">
+				<div class="hero-text" data-reveal data-reveal-on="load" style="--i:0">
+					<h1><?php the_title(); ?></h1>
+					<?php if ( has_excerpt() ) : ?>
+					<div class="hero-intro"><?php echo wp_kses_post( wpautop( get_the_excerpt() ) ); ?></div>
+					<?php endif; ?>
+				</div>
+			</div>
+		</div>
+	</section>
+	<?php
+}

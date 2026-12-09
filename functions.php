@@ -49,6 +49,191 @@ function slc_setup() {
 }
 add_action( 'after_setup_theme', 'slc_setup' );
 
+/**
+ * The default page and post banner is the featured image.
+ *
+ * The box sits above the editor and is named Banner. It is shown only while
+ * the Template choice is Default template.
+ */
+function slc_banner_meta_box( $post_type ) {
+	if ( ! in_array( $post_type, array( 'page', 'post' ), true ) ) {
+		return;
+	}
+
+	$post_id = isset( $GLOBALS['post'] ) ? (int) $GLOBALS['post']->ID : 0;
+	$thumb   = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+	if ( $thumb && ! wp_get_attachment_metadata( $thumb ) && function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( $thumb ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$file = get_attached_file( $thumb );
+		$meta = is_string( $file ) ? wp_generate_attachment_metadata( $thumb, $file ) : array();
+		if ( $meta ) {
+			wp_update_attachment_metadata( $thumb, $meta );
+		}
+	}
+
+	remove_meta_box( 'postimagediv', $post_type, 'side' );
+	add_meta_box(
+		'postimagediv',
+		__( 'Banner', 'streamlineconnect' ),
+		'post_thumbnail_meta_box',
+		$post_type,
+		'acf_after_title',
+		'high'
+	);
+}
+add_action( 'add_meta_boxes', 'slc_banner_meta_box', 20 );
+
+/**
+ * Keep the Banner box above the editor. A saved layout still has it in the sidebar.
+ *
+ * @param mixed $order Saved column order.
+ * @return mixed
+ */
+function slc_banner_meta_box_order( $order ) {
+	if ( ! is_array( $order ) ) {
+		return $order;
+	}
+
+	foreach ( $order as $context => $ids ) {
+		$list = array_values(
+			array_filter(
+				array_map( 'trim', explode( ',', (string) $ids ) ),
+				static function ( $id ) {
+					return 'postimagediv' !== $id && '' !== $id;
+				}
+			)
+		);
+		$order[ $context ] = implode( ',', $list );
+	}
+
+	$after                    = isset( $order['acf_after_title'] ) ? $order['acf_after_title'] : '';
+	$order['acf_after_title'] = 'postimagediv' . ( '' !== $after ? ',' . $after : '' );
+
+	return $order;
+}
+add_filter( 'get_user_option_meta-box-order_page', 'slc_banner_meta_box_order' );
+add_filter( 'get_user_option_meta-box-order_post', 'slc_banner_meta_box_order' );
+
+/**
+ * Tell the editor that the featured image is the hero banner.
+ *
+ * @param string $content Featured image field markup.
+ * @param int    $post_id Post id.
+ * @return string
+ */
+function slc_banner_thumbnail_html( $content, $post_id ) {
+	$post_type = get_post_type( $post_id );
+	if ( ! in_array( $post_type, array( 'page', 'post' ), true ) ) {
+		return $content;
+	}
+
+	$content = str_replace(
+		array( 'Set featured image', 'Remove featured image' ),
+		array( 'Set banner image', 'Remove banner image' ),
+		$content
+	);
+
+	return $content . '<p class="description">' . esc_html__( 'This photograph is the hero banner.', 'streamlineconnect' ) . '</p>';
+}
+add_filter( 'admin_post_thumbnail_html', 'slc_banner_thumbnail_html', 10, 2 );
+
+/**
+ * Whether this edit screen is a page or a post.
+ *
+ * @return bool
+ */
+function slc_banner_edit_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	return $screen
+		&& in_array( $screen->base, array( 'post', 'post-new' ), true )
+		&& in_array( $screen->post_type, array( 'page', 'post' ), true );
+}
+
+/**
+ * Saved template is the default one when the slug is empty.
+ *
+ * @param int $post_id Post id.
+ * @return bool
+ */
+function slc_banner_template_is_default( $post_id ) {
+	$template = $post_id ? (string) get_page_template_slug( $post_id ) : '';
+
+	return '' === $template || 'default' === $template;
+}
+
+/**
+ * Mark the edit screen so the Banner box can follow the Template choice.
+ *
+ * @param string $classes Admin body classes.
+ * @return string
+ */
+function slc_banner_admin_class( $classes ) {
+	if ( ! slc_banner_edit_screen() ) {
+		return $classes;
+	}
+
+	$post_id = isset( $_GET['post'] ) ? (int) $_GET['post'] : 0;
+	$on      = slc_banner_template_is_default( $post_id );
+
+	return $classes . ( $on ? ' slc-banner-on' : ' slc-banner-off' );
+}
+add_filter( 'admin_body_class', 'slc_banner_admin_class' );
+
+/**
+ * Leave the Banner box out of ACF's hide list. This screen decides when it shows.
+ *
+ * @param string $style Hide rules for the current field group.
+ * @return string
+ */
+function slc_banner_field_group_style( $style ) {
+	if ( ! is_string( $style ) || false === strpos( $style, 'postimagediv' ) ) {
+		return $style;
+	}
+
+	$parts     = explode( '{', $style, 2 );
+	$selectors = array_filter(
+		array_map( 'trim', explode( ',', $parts[0] ) ),
+		static function ( $selector ) {
+			return false === strpos( $selector, 'postimagediv' );
+		}
+	);
+	if ( ! $selectors ) {
+		return '';
+	}
+
+	$rest = isset( $parts[1] ) ? '{' . $parts[1] : '';
+
+	return implode( ', ', $selectors ) . ' ' . $rest;
+}
+add_filter( 'acf/get_field_group_style', 'slc_banner_field_group_style' );
+
+/**
+ * Show the Banner box and its Screen Options row only for the Default template.
+ */
+function slc_banner_editor_assets() {
+	if ( ! slc_banner_edit_screen() ) {
+		return;
+	}
+
+	$css = 'body.slc-banner-off #postimagediv,'
+		. 'body.slc-banner-off #screen-meta label[for="postimagediv-hide"]{display:none !important;}';
+	wp_register_style( 'slc-banner-editor', false, array(), '1' );
+	wp_enqueue_style( 'slc-banner-editor' );
+	wp_add_inline_style( 'slc-banner-editor', $css );
+
+	$js = 'document.addEventListener("change",function(event){'
+		. 'if(!event.target||event.target.id!=="page_template"){return;}'
+		. 'var on=!event.target.value||event.target.value==="default";'
+		. 'document.body.classList.toggle("slc-banner-on",on);'
+		. 'document.body.classList.toggle("slc-banner-off",!on);'
+		. '});';
+	wp_register_script( 'slc-banner-editor', false, array(), '1', true );
+	wp_enqueue_script( 'slc-banner-editor' );
+	wp_add_inline_script( 'slc-banner-editor', $js );
+}
+add_action( 'admin_enqueue_scripts', 'slc_banner_editor_assets' );
+
 add_filter( 'use_block_editor_for_post', '__return_false', 100 );
 add_filter( 'use_block_editor_for_post_type', '__return_false', 100 );
 add_filter( 'use_widgets_block_editor', '__return_false' );
