@@ -172,6 +172,11 @@
 	margin-top: auto;
 }
 
+/* Action bar under the facility cards. Its line matches the card borders. */
+.facility-explore .section-bar {
+	border-top-color: var(--line-inverse);
+}
+
 .facility-project.section {
 	padding-bottom: 0;
 }
@@ -194,11 +199,12 @@
 	position: relative;
 }
 
+/* Yard photograph. The frame keeps the lower part, so both rooms and the ground stay in view. */
 .facility-built-photo {
 	height: 100%;
 	inset: 0;
 	object-fit: cover;
-	object-position: center 40%;
+	object-position: center 81.11%;
 	position: absolute;
 	width: 100%;
 }
@@ -209,13 +215,29 @@
 	position: absolute;
 }
 
+/* Statement and link over the yard photograph. */
 .facility-built-copy {
 	align-items: flex-end;
-	display: grid;
+	display: flex;
 	gap: var(--space-16);
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	justify-content: space-between;
 	position: relative;
 	z-index: 1;
+}
+
+/* Heading and the paragraph column. Each stays the width of the frame column. */
+.facility-built-copy > h2,
+.facility-built-copy > div {
+	flex: 0 1 587px;
+	max-width: 587px;
+}
+
+@media (max-width: 1199px) {
+	.facility-built-copy > h2,
+	.facility-built-copy > div {
+		flex-basis: auto;
+		max-width: none;
+	}
 }
 
 .facility-built h2 {
@@ -231,7 +253,7 @@
 .facility-built-text p {
 	color: var(--white);
 	font-size: 18px;
-	line-height: 1.55;
+	line-height: 28px;
 	margin: 0;
 }
 
@@ -245,7 +267,8 @@
 	}
 
 	.facility-built-copy {
-		grid-template-columns: 1fr;
+		align-items: flex-start;
+		flex-direction: column;
 	}
 
 	.facility-cards {

@@ -13,6 +13,7 @@ add_action( 'init', 'slc_prepare_communications_page', 25 );
 add_action( 'acf/init', 'slc_seed_communications_images', 40 );
 add_action( 'acf/init', 'slc_seed_communications_panels', 41 );
 add_action( 'acf/init', 'slc_apply_communications_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_communications_r07', 44 );
 
 /**
  * The Communications page, under Capabilities.
@@ -107,8 +108,8 @@ function slc_communications_field_catalog() {
 	$add( 'text', 'comms_services_bar', 'Section button', 'Discuss your project' );
 
 	$add( 'tab', '', 'Comms remote' );
-	$add( 'image', 'comms_remote_image', 'Photograph', '', 'basic', 'Excavator working rocky ground.' );
-	$add( 'text', 'comms_remote_alt', 'Photograph description', 'Excavator with a rock breaker working on a remote site.' );
+	$add( 'image', 'comms_remote_image', 'Photograph', '', 'basic', 'Ute and trailer at a river crossing.' );
+	$add( 'text', 'comms_remote_alt', 'Photograph description', 'A Streamline ute and trailer at a river crossing.' );
 	$add( 'wysiwyg', 'comms_remote_heading', 'Heading', 'Built for remote<br>and operational<br>environments', 'inline' );
 	$add( 'wysiwyg', 'comms_remote_body', 'Body', 'Streamline delivers infrastructure across metropolitan, regional and remote Australia, from capital cities and regional centres to traditional communities and some of the country\'s most remote operating environments.
 
@@ -177,16 +178,16 @@ function slc_communications_service_defaults() {
 			'anchor' => 'fibre_networks',
 			'text'   => __( 'Streamline constructs fibre optic infrastructure supporting telecommunications, mining, rail, utilities and other critical networks. Our capability extends from civil and underground works through to cable installation, jointing, testing and commissioning.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your fibre network project', 'streamlineconnect' ),
-			'file'   => 'images/communications/panel-1.png',
-			'alt'    => __( 'Tracked machine laying cable from a large reel on red earth.', 'streamlineconnect' ),
+			'file'   => 'images/communications/fibre-dozer.jpg',
+			'alt'    => __( 'A dozer laying cable from large reels, with trees and power lines behind it.', 'streamlineconnect' ),
 		),
 		array(
 			'title'  => __( 'Wireless Infrastructure', 'streamlineconnect' ),
 			'anchor' => 'wireless_infrastructure',
-			'text'   => __( 'Streamline delivers wireless infrastructure for mobile, private LTE, microwave and radio networks. Our capability includes towers and masts, foundations, site infrastructure, equipment installation and the supporting services required to bring wireless sites into operation.', 'streamlineconnect' ),
+			'text'   => __( 'Streamline delivers wireless infrastructure for mobile, private LTE, microwave and radio networks. Our capability includes towers and masts, foundations, site infrastructure, equipment installation and electrical and backup power systems designed around network requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your wireless project', 'streamlineconnect' ),
-			'file'   => 'images/communications/panel-2.png',
-			'alt'    => __( 'Two people in high-visibility clothing working at a mast with antennas.', 'streamlineconnect' ),
+			'file'   => 'images/communications/wireless-truck.jpg',
+			'alt'    => __( 'A Streamline truck parked beside a lattice tower on red ground.', 'streamlineconnect' ),
 		),
 		array(
 			'title'  => __( 'Communications Power', 'streamlineconnect' ),
@@ -258,12 +259,12 @@ function slc_seed_communications_images() {
 
 	$assets = array(
 		'comms_hero_image'        => array( 'images/communications/hero.jpg', 'Communications hero, tower and crane' ),
-		'comms_service_1_image'   => array( 'images/communications/panel-1.png', 'Communications, fibre installation' ),
-		'comms_service_2_image'   => array( 'images/communications/panel-2.png', 'Communications, wireless mast' ),
+		'comms_service_1_image'   => array( 'images/communications/fibre-dozer.jpg', 'Communications, fibre dozer and cable reels' ),
+		'comms_service_2_image'   => array( 'images/communications/wireless-truck.jpg', 'Communications, truck and lattice tower' ),
 		'comms_service_3_image'   => array( 'images/communications/power.jpg', 'Communications, solar power' ),
 		'comms_service_4_image'   => array( 'images/communications/installation.jpg', 'Communications, equipment racks' ),
 		'comms_service_5_image'   => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
-		'comms_remote_image'      => array( 'images/communications/remote.jpg', 'Communications, excavator on remote ground' ),
+		'comms_remote_image'      => array( 'images/communications/remote-river.png', 'Communications, ute and trailer at a river crossing' ),
 	);
 
 	$ready = true;
@@ -298,8 +299,8 @@ function slc_seed_communications_panels() {
 	}
 
 	$assets = array(
-		'comms_service_1_image' => array( 'images/communications/panel-1.png', 'Communications, fibre installation' ),
-		'comms_service_2_image' => array( 'images/communications/panel-2.png', 'Communications, wireless mast' ),
+		'comms_service_1_image' => array( 'images/communications/fibre-dozer.jpg', 'Communications, fibre dozer and cable reels' ),
+		'comms_service_2_image' => array( 'images/communications/wireless-truck.jpg', 'Communications, truck and lattice tower' ),
 		'comms_service_3_image' => array( 'images/communications/power.jpg', 'Communications, solar power' ),
 		'comms_service_4_image' => array( 'images/communications/installation.jpg', 'Communications, equipment racks' ),
 		'comms_service_5_image' => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
@@ -416,4 +417,43 @@ function slc_apply_communications_wip_frame() {
 	}
 
 	update_option( 'slc_communications_wip_frame', '1', false );
+}
+
+/**
+ * Bring the fibre, wireless and remote photographs in line with R07.
+ *
+ * Wireless copy changes only while it still ends with the previous sentence.
+ * A photograph moves only when that field still uses the previous theme file.
+ * Runs once.
+ */
+function slc_apply_communications_r07() {
+	if ( '1' === get_option( 'slc_communications_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_communications_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	$copy = array(
+		array(
+			'comms_service_2_text',
+			'Streamline delivers wireless infrastructure for mobile, private LTE, microwave and radio networks. Our capability includes towers and masts, foundations, site infrastructure, equipment installation and the supporting services required to bring wireless sites into operation.',
+			'Streamline delivers wireless infrastructure for mobile, private LTE, microwave and radio networks. Our capability includes towers and masts, foundations, site infrastructure, equipment installation and electrical and backup power systems designed around network requirements.',
+		),
+		array( 'comms_service_1_alt', 'Tracked machine laying cable from a large reel on red earth.', 'A dozer laying cable from large reels, with trees and power lines behind it.' ),
+		array( 'comms_service_2_alt', 'Two people in high-visibility clothing working at a mast with antennas.', 'A Streamline truck parked beside a lattice tower on red ground.' ),
+		array( 'comms_remote_alt', 'Excavator with a rock breaker working on a remote site.', 'A Streamline ute and trailer at a river crossing.' ),
+	);
+	foreach ( $copy as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	slc_replace_saved_image( $id, 'comms_service_1_image', 'images/communications/panel-1.png', 'images/communications/fibre-dozer.jpg', 'Communications, fibre dozer and cable reels' );
+	slc_replace_saved_image( $id, 'comms_service_2_image', 'images/communications/panel-2.png', 'images/communications/wireless-truck.jpg', 'Communications, truck and lattice tower' );
+	slc_replace_saved_image( $id, 'comms_remote_image', 'images/communications/remote.jpg', 'images/communications/remote-river.png', 'Communications, ute and trailer at a river crossing' );
+
+	update_option( 'slc_communications_r07', '1', false );
 }

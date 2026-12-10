@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '71';
+	$version  = '72';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -1433,6 +1433,10 @@ function slc_replace_saved_image( $post_id, $key, $previous, $next, $title ) {
 		}
 		$before = '' !== $old ? (int) slc_import_theme_asset( $old, $title ) : 0;
 		if ( $before && $current === $before ) {
+			$matched = true;
+			break;
+		}
+		if ( '' !== $old && $current && (string) get_post_meta( $current, '_slc_theme_asset', true ) === $old ) {
 			$matched = true;
 			break;
 		}

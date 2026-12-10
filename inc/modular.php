@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_modular_page', 25 );
 add_action( 'acf/init', 'slc_seed_modular_images', 40 );
 add_action( 'acf/init', 'slc_apply_modular_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_modular_r07', 44 );
 
 /**
  * The Modular Infrastructure page, under Capabilities.
@@ -206,8 +207,8 @@ function slc_modular_row_defaults() {
 			'title'  => __( 'Communication Equipment Rooms', 'streamlineconnect' ),
 			'anchor' => 'communication_equipment_rooms',
 			'text'   => __( 'Streamline designs and manufactures Communication Equipment Rooms for critical communications and network equipment. Rooms can incorporate power distribution, cooling, fire detection and suppression, security, monitoring and communications systems, integrated and tested before deployment. From remote telecommunications sites to mining, rail and utility networks, each room can be configured around the equipment, site conditions and operational requirements of the project.', 'streamlineconnect' ),
-			'file'   => 'images/modular/panel-2.png',
-			'alt'    => __( 'A green communications equipment room on a remote site.', 'streamlineconnect' ),
+			'file'   => 'images/modular/cer-tower.jpg',
+			'alt'    => __( 'A white communications room with a lattice tower behind it.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Explore Communication Equipment Rooms', 'streamlineconnect' ),
@@ -232,8 +233,8 @@ function slc_modular_row_defaults() {
 			'title'  => __( 'Modular Facilities', 'streamlineconnect' ),
 			'anchor' => 'modular_facilities',
 			'text'   => __( 'Streamline designs and manufactures modular facilities for project and operational teams, including offices, crib rooms, ablutions, accommodation and customised solutions. Facilities can be supplied for connection to existing site services or configured as Zero Emission Rooms, incorporating solar generation, battery storage and intelligent power management for off-grid operation.', 'streamlineconnect' ),
-			'file'   => 'images/modular/panel-1.jpg',
-			'alt'    => __( 'A white Zero Emission Room with rooftop solar panels.', 'streamlineconnect' ),
+			'file'   => 'images/modular/facilities-pad.jpg',
+			'alt'    => __( 'Modular rooms with external stairs on a gravel pad.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Explore Modular Facilities', 'streamlineconnect' ),
@@ -245,8 +246,8 @@ function slc_modular_row_defaults() {
 			'title'  => __( 'Switchrooms & Electrical Rooms', 'streamlineconnect' ),
 			'anchor' => 'switchrooms_and_electrical_rooms',
 			'text'   => __( 'Streamline designs and manufactures modular switchrooms and electrical rooms to house and protect critical power and electrical equipment. Electrical systems can be installed, integrated and tested within the facility before deployment, reducing site-based work and supporting more efficient installation and commissioning.', 'streamlineconnect' ),
-			'file'   => 'images/modular/panel-5.jpg',
-			'alt'    => __( 'A switchroom beside solar panels on a remote site.', 'streamlineconnect' ),
+			'file'   => 'images/modular/switchroom-frame.jpg',
+			'alt'    => __( 'A modular switchroom raised on a steel frame.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Explore Switchrooms & Electrical Rooms', 'streamlineconnect' ),
@@ -258,8 +259,8 @@ function slc_modular_row_defaults() {
 			'title'  => __( 'Custom Modular Solutions', 'streamlineconnect' ),
 			'anchor' => 'custom_modular_solutions',
 			'text'   => __( 'Not every requirement fits a standard configuration. Streamline can design and manufacture custom modular infrastructure around specific equipment, operational, environmental and site requirements. Our design, manufacturing and integration capabilities allow multiple systems and functions to be brought together within a single deployable solution.', 'streamlineconnect' ),
-			'file'   => 'images/modular/panel-4.jpg',
-			'alt'    => __( 'Modular buildings on a remote mine site.', 'streamlineconnect' ),
+			'file'   => 'images/modular/custom-solar.jpg',
+			'alt'    => __( 'A white Zero Emission Room with rooftop solar panels.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Discuss a custom solution', 'streamlineconnect' ),
@@ -323,11 +324,11 @@ function slc_seed_modular_images() {
 
 	$assets = array(
 		'modular_hero_image'    => array( 'images/modular/hero.jpg', 'Modular Infrastructure hero, Zero Emission Rooms' ),
-		'modular_panel_1_image' => array( 'images/modular/panel-2.png', 'Modular Infrastructure, communication equipment room' ),
+		'modular_panel_1_image' => array( 'images/modular/cer-tower.jpg', 'Modular Infrastructure, communications room and tower' ),
 		'modular_panel_2_image' => array( 'images/modular/panel-3.jpg', 'Modular Infrastructure, modular data centre' ),
-		'modular_panel_3_image' => array( 'images/modular/panel-1.jpg', 'Modular Infrastructure, modular facilities' ),
-		'modular_panel_4_image' => array( 'images/modular/panel-5.jpg', 'Modular Infrastructure, switchroom and solar' ),
-		'modular_panel_5_image' => array( 'images/modular/panel-4.jpg', 'Modular Infrastructure, custom modular buildings' ),
+		'modular_panel_3_image' => array( 'images/modular/facilities-pad.jpg', 'Modular Infrastructure, modular rooms on a gravel pad' ),
+		'modular_panel_4_image' => array( 'images/modular/switchroom-frame.jpg', 'Modular Infrastructure, switchroom on a steel frame' ),
+		'modular_panel_5_image' => array( 'images/modular/custom-solar.jpg', 'Modular Infrastructure, Zero Emission Room with rooftop solar' ),
 		'modular_embleton_image' => array( 'images/modular/embleton.png', 'Modular Infrastructure, welder at Embleton' ),
 		'modular_project_image' => array( 'images/facilities/project.jpg', 'Modular Infrastructure, Pilbara project' ),
 	);
@@ -465,4 +466,39 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 	}
 
 	update_option( 'slc_modular_wip_frame', '1', false );
+}
+
+/**
+ * Bring four accordion photographs in line with R07.
+ *
+ * Modular Data Centres stays on its cutaway. A photograph moves only when
+ * that field still uses the previous theme file. Runs once.
+ */
+function slc_apply_modular_r07() {
+	if ( '1' === get_option( 'slc_modular_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_modular_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	$copy = array(
+		array( 'modular_panel_1_alt', 'A green communications equipment room on a remote site.', 'A white communications room with a lattice tower behind it.' ),
+		array( 'modular_panel_3_alt', 'A white Zero Emission Room with rooftop solar panels.', 'Modular rooms with external stairs on a gravel pad.' ),
+		array( 'modular_panel_4_alt', 'A switchroom beside solar panels on a remote site.', 'A modular switchroom raised on a steel frame.' ),
+		array( 'modular_panel_5_alt', 'Modular buildings on a remote mine site.', 'A white Zero Emission Room with rooftop solar panels.' ),
+	);
+	foreach ( $copy as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	slc_replace_saved_image( $id, 'modular_panel_1_image', 'images/modular/panel-2.png', 'images/modular/cer-tower.jpg', 'Modular Infrastructure, communications room and tower' );
+	slc_replace_saved_image( $id, 'modular_panel_3_image', 'images/modular/panel-1.jpg', 'images/modular/facilities-pad.jpg', 'Modular Infrastructure, modular rooms on a gravel pad' );
+	slc_replace_saved_image( $id, 'modular_panel_4_image', 'images/modular/panel-5.jpg', 'images/modular/switchroom-frame.jpg', 'Modular Infrastructure, switchroom on a steel frame' );
+	slc_replace_saved_image( $id, 'modular_panel_5_image', 'images/modular/panel-4.jpg', 'images/modular/custom-solar.jpg', 'Modular Infrastructure, Zero Emission Room with rooftop solar' );
+
+	update_option( 'slc_modular_r07', '1', false );
 }

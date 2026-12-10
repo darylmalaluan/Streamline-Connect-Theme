@@ -18,6 +18,17 @@
 	}
 }
 
+/* Contact hero photograph. The frame keeps the tower and solar cabinets on the right. */
+.contact-hero .hero-photo {
+	object-position: center bottom;
+}
+
+@media (max-width: 767px) {
+	.contact-hero .hero-photo {
+		object-position: right center;
+	}
+}
+
 /* Same shape as Send enquiry. Orange at rest, navy on hover. */
 .contact-hero--thanks .btn {
 	background: var(--orange-500);

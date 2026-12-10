@@ -57,19 +57,22 @@ get_header();
 			<div class="power-intro" id="power_services_intro" data-reveal><?php echo slc_rich( 'power_services_intro', __( 'From grid-connected electrical infrastructure to remote solar, battery and hybrid systems, Streamline delivers power solutions matched to the operating requirements of the site.', 'streamlineconnect' ) ); ?></div>
 			<ul class="power-grid" data-reveal="fade" style="--i:1">
 				<?php foreach ( slc_power_services() as $service ) : ?>
-					<li class="power-card" id="<?php echo esc_attr( $service['anchor'] ); ?>" tabindex="-1">
+					<li class="power-card<?php echo ! empty( $service['feature'] ) ? ' power-card--feature' : ''; ?>" id="<?php echo esc_attr( $service['anchor'] ); ?>" tabindex="-1">
 						<?php
 						echo slc_picture(
 							array(
 								'field'  => $service['image'],
 								'file'   => $service['file'],
-								'width'  => 812,
-								'height' => 540,
+								'width'  => ! empty( $service['feature'] ) ? 1726 : 812,
+								'height' => ! empty( $service['feature'] ) ? 680 : 540,
 								'alt'    => $service['alt'],
 								'class'  => 'power-card-photo',
 							)
 						);
 						?>
+						<?php if ( ! empty( $service['feature'] ) ) : ?>
+							<div class="power-feature">
+						<?php endif; ?>
 						<div class="power-card-copy">
 							<p class="power-kicker"><?php echo esc_html( $service['kicker'] ); ?></p>
 							<h2><?php echo wp_kses( $service['title'], array( 'br' => array(), 'em' => array(), 'strong' => array() ) ); ?></h2>
@@ -82,6 +85,10 @@ get_header();
 								</div>
 							<?php endif; ?>
 						</div>
+						<?php if ( ! empty( $service['feature'] ) ) : ?>
+							<img class="power-feature-logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/facilities/zer-logo.svg' ) ); ?>" alt="" width="304" height="200">
+							</div>
+						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>

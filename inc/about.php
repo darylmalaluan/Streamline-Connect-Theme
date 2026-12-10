@@ -13,6 +13,7 @@ add_action( 'init', 'slc_prepare_about_page', 25 );
 add_action( 'acf/init', 'slc_seed_about_images', 40 );
 add_action( 'acf/init', 'slc_apply_about_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_wip_photos', 47 );
+add_action( 'acf/init', 'slc_apply_about_r07', 48 );
 
 /**
  * Whether a page is the About page, not one of its children.
@@ -78,14 +79,14 @@ function slc_about_field_catalog() {
 	$add( 'wysiwyg', 'about_standfirst', 'Standfirst', 'Streamline Connect is an Australian infrastructure company delivering communications, power and modular infrastructure across metropolitan, regional and remote Australia. We bring together design, construction, manufacturing and integration capability within one organisation.' );
 	$add( 'text', 'about_jump_label', 'Jump panel label', 'On this page' );
 	$add( 'text', 'about_jump_1', 'Jump link 1', 'Explore Streamline' );
-	$add( 'text', 'about_jump_2', 'Jump link 2', 'The people behind the work' );
+	$add( 'text', 'about_jump_2', 'Jump link 2', 'Our people. Our capability.' );
 
 	$add( 'tab', '', 'Quote' );
 	$add( 'wysiwyg', 'about_quote', 'Quote', 'Good work speaks for itself.', 'inline' );
 	$add( 'wysiwyg', 'about_quote_body', 'Supporting line', 'We focus on delivering what we promise, doing the work well and building relationships that last beyond the project.' );
 
 	$add( 'tab', '', 'People' );
-	$add( 'wysiwyg', 'about_people_heading', 'Heading', 'The people behind the work', 'inline' );
+	$add( 'wysiwyg', 'about_people_heading', 'Heading', 'Our people. Our capability.', 'inline' );
 	$add( 'wysiwyg', 'about_people_body', 'Body', "Our capability comes from the people who deliver the work. Across construction, electrical, communications, manufacturing and project delivery, our teams bring practical experience to the projects we undertake.\n\nWe want good people to build long-term careers at Streamline, developing their expertise, taking on greater responsibility and helping us build the capability we need for the future." );
 	foreach ( slc_about_people_defaults() as $index => $person ) {
 		$n = $index + 1;
@@ -170,10 +171,10 @@ function slc_about_people_defaults() {
 			'ratio'  => 'wide',
 		),
 		array(
-			'file'   => 'images/about/bento-07.jpg',
-			'alt'    => __( 'A crew member on a steel structure.', 'streamlineconnect' ),
-			'width'  => 1536,
-			'height' => 2752,
+			'file'   => 'images/about/bento-07-container.jpg',
+			'alt'    => __( 'Two technicians beside a container.', 'streamlineconnect' ),
+			'width'  => 562,
+			'height' => 848,
 			'span'   => '2',
 			'ratio'  => '9-16',
 		),
@@ -186,18 +187,18 @@ function slc_about_people_defaults() {
 			'ratio'  => '4-3',
 		),
 		array(
-			'file'   => 'images/about/bento-09.jpg',
-			'alt'    => __( 'Technicians working at a communications tower.', 'streamlineconnect' ),
-			'width'  => 1376,
-			'height' => 768,
+			'file'   => 'images/about/bento-09-briefing.jpg',
+			'alt'    => __( 'A crew briefing beside a Streamline ute.', 'streamlineconnect' ),
+			'width'  => 1784,
+			'height' => 848,
 			'span'   => '6',
 			'ratio'  => '16-9',
 		),
 		array(
-			'file'   => 'images/about/bento-10.jpg',
-			'alt'    => __( 'An excavator on a work site.', 'streamlineconnect' ),
-			'width'  => 1600,
-			'height' => 893,
+			'file'   => 'images/about/bento-10-dusk.jpg',
+			'alt'    => __( 'The Streamline crew gathered at dusk in front of Zero Emission Rooms.', 'streamlineconnect' ),
+			'width'  => 1174,
+			'height' => 848,
 			'span'   => '4',
 			'ratio'  => '4-3',
 		),
@@ -271,7 +272,7 @@ function slc_about_jumps() {
 		),
 		array(
 			'field' => 'about_jump_2',
-			'label' => __( 'The people behind the work', 'streamlineconnect' ),
+			'label' => __( 'Our people. Our capability.', 'streamlineconnect' ),
 			'url'   => '#the_people_behind_the_work',
 		),
 	);
@@ -363,10 +364,10 @@ function slc_seed_about_images() {
 		'about_people_4_image'   => array( 'images/about/bento-04.jpg', 'About, crew at the Incident Management room' ),
 		'about_people_5_image'   => array( 'images/about/bento-05.jpg', 'About, technician on a tower' ),
 		'about_people_6_image'   => array( 'images/about/bento-06.jpg', 'About, Crew of the Month' ),
-		'about_people_7_image'   => array( 'images/about/bento-07.jpg', 'About, crew member on a steel structure' ),
+		'about_people_7_image'   => array( 'images/about/bento-07-container.jpg', 'About, two technicians beside a container' ),
 		'about_people_8_image'   => array( 'images/about/bento-08.jpg', 'About, three people at a container doorway' ),
-		'about_people_9_image'   => array( 'images/about/bento-09.jpg', 'About, technicians at a communications tower' ),
-		'about_people_10_image'  => array( 'images/about/bento-10.jpg', 'About, excavator on a work site' ),
+		'about_people_9_image'   => array( 'images/about/bento-09-briefing.jpg', 'About, crew briefing beside a ute' ),
+		'about_people_10_image'  => array( 'images/about/bento-10-dusk.jpg', 'About, crew gathered at dusk' ),
 		'about_people_11_image'  => array( 'images/about/bento-11.jpg', 'About, technician under pipework' ),
 		'about_people_12_image'  => array( 'images/about/bento-12.jpg', 'About, construction site' ),
 		'about_explore_1_image'  => array( 'images/about/explore-1.jpg', 'About, how Streamline has grown' ),
@@ -536,4 +537,45 @@ function slc_apply_wip_photos() {
 	slc_replace_saved_copy( $leadership->ID, 'leadership_hero_alt', 'The Streamline crew in front of an Incident Management room.', 'Two people walking a rocky site toward a tower and a crane.' );
 
 	update_option( 'slc_wip_photo_pass', '1', false );
+}
+
+/**
+ * Bring the people heading and three bento photographs in line with R07.
+ *
+ * The heading and the on-page jump change only while they still say
+ * “The people behind the work”. A photograph moves only when that field
+ * still uses the previous theme file. The section anchor stays. Runs once.
+ */
+function slc_apply_about_r07() {
+	if ( '1' === get_option( 'slc_about_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = get_page_by_path( 'about' );
+	if ( ! $page instanceof WP_Post || wp_get_post_parent_id( $page->ID ) ) {
+		return;
+	}
+
+	$id = $page->ID;
+	$copy = array(
+		array( 'about_people_heading', 'The people behind the work', 'Our people. Our capability.' ),
+		array( 'about_jump_2', 'The people behind the work', 'Our people. Our capability.' ),
+		array( 'about_people_7_alt', 'A crew member on a steel structure.', 'Two technicians beside a container.' ),
+		array( 'about_people_9_alt', 'Technicians working at a communications tower.', 'A crew briefing beside a Streamline ute.' ),
+		array( 'about_people_10_alt', 'An excavator on a work site.', 'The Streamline crew gathered at dusk in front of Zero Emission Rooms.' ),
+	);
+	foreach ( $copy as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	slc_replace_saved_image( $id, 'about_people_7_image', 'images/about/bento-07.jpg', 'images/about/bento-07-container.jpg', 'About, two technicians beside a container' );
+	slc_replace_saved_image( $id, 'about_people_9_image', 'images/about/bento-09.jpg', 'images/about/bento-09-briefing.jpg', 'About, crew briefing beside a ute' );
+	slc_replace_saved_image( $id, 'about_people_10_image', 'images/about/bento-10.jpg', 'images/about/bento-10-dusk.jpg', 'About, crew gathered at dusk' );
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	if ( $settings ) {
+		slc_replace_saved_copy( $settings, 'menu_about_section_2', 'The people behind the work', 'Our people. Our capability.' );
+	}
+
+	update_option( 'slc_about_r07', '1', false );
 }

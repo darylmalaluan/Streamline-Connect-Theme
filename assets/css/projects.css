@@ -72,7 +72,15 @@
 	line-height: 1.4;
 	padding: 0 var(--space-6);
 	text-transform: uppercase;
+	transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease), color var(--duration) var(--ease);
 	white-space: nowrap;
+}
+
+.project-filter:hover,
+.project-filter:focus-visible {
+	background: var(--navy-900);
+	border-color: var(--navy-900);
+	color: var(--white);
 }
 
 .project-filter.is-selected {
@@ -106,6 +114,19 @@
 	.project-grid {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Shown when the selected filter has no published projects. */
+.project-empty {
+	color: var(--navy-900);
+	font-size: var(--text-lg);
+	grid-column: 1 / -1;
+	line-height: var(--leading-body);
+	margin: 0;
+}
+
+.project-empty[hidden] {
+	display: none;
 }
 
 .project-card {

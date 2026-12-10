@@ -102,10 +102,10 @@ get_header();
 		echo slc_picture(
 			array(
 				'field'  => 'comms_remote_image',
-				'file'   => 'images/communications/remote.jpg',
+				'file'   => 'images/communications/remote-river.png',
 				'width'  => 1920,
 				'height' => 720,
-				'alt'    => slc_plain( 'comms_remote_alt', __( 'Excavator with a rock breaker working on a remote site.', 'streamlineconnect' ) ),
+				'alt'    => slc_plain( 'comms_remote_alt', __( 'A Streamline ute and trailer at a river crossing.', 'streamlineconnect' ) ),
 				'class'  => 'comms-remote-photo',
 			)
 		);

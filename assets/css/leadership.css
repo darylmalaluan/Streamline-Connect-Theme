@@ -22,8 +22,9 @@
 	background: linear-gradient(to bottom, rgb(18 15 54 / 35%), rgb(18 15 54 / 50%) 55%, rgb(18 15 54 / 92%));
 }
 
+/* Leadership hero photograph. The frame keeps the crew, with the header covering the top. */
 .leadership-hero .hero-photo {
-	object-position: center center;
+	object-position: center bottom;
 }
 
 .leadership-crumb {
@@ -218,7 +219,7 @@
 	display: none !important;
 }
 
-/* Biography sheet. It only slides. The copy inside it scrolls. */
+/* Biography sheet. It slides in from the right. The copy inside it scrolls. */
 .leader-overlay {
 	background: var(--navy-900);
 	color: var(--white);
@@ -226,12 +227,60 @@
 	overflow: hidden;
 	position: absolute;
 	transform: translate3d(100%, 0, 0);
-	transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1);
+	transition: none;
 	z-index: 2;
 }
 
 .leader-card.is-open .leader-overlay {
 	transform: translate3d(0, 0, 0);
+	transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.leader-card.is-closing .leader-overlay {
+	transition: transform 250ms cubic-bezier(0.42, 0, 1, 1);
+}
+
+/* Name, title, biography, and Close. They fade and rise after the sheet starts. */
+.leader-overlay .leader-role,
+.leader-overlay-bio,
+.leader-overlay-head h3,
+.leader-close {
+	opacity: 0;
+	transform: translateY(10px);
+}
+
+.leader-card.is-open .leader-overlay .leader-role,
+.leader-card.is-open .leader-overlay-bio,
+.leader-card.is-open .leader-overlay-head h3,
+.leader-card.is-open .leader-close {
+	opacity: 1;
+	transform: none;
+	transition: opacity 280ms cubic-bezier(0.2, 0, 0, 1), transform 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.leader-card.is-open .leader-overlay-head h3 {
+	transition-delay: 80ms;
+}
+
+.leader-card.is-open .leader-overlay .leader-role {
+	transition-delay: 160ms;
+}
+
+.leader-card.is-open .leader-overlay-bio {
+	transition-delay: 240ms;
+}
+
+.leader-card.is-open .leader-close {
+	transition-delay: 320ms;
+}
+
+.leader-card.is-closing .leader-overlay .leader-role,
+.leader-card.is-closing .leader-overlay-bio,
+.leader-card.is-closing .leader-overlay-head h3,
+.leader-card.is-closing .leader-close {
+	opacity: 1;
+	transform: none;
+	transition: none;
 }
 
 /* Scrolling biography copy inside the sheet. */
@@ -363,8 +412,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.leader-card.is-closing .leader-overlay,
+	.leader-card.is-open .leader-overlay,
 	.leader-overlay,
 	.leader-photo {
+		transition: none;
+	}
+
+	.leader-card.is-closing .leader-close,
+	.leader-card.is-closing .leader-overlay .leader-role,
+	.leader-card.is-closing .leader-overlay-bio,
+	.leader-card.is-closing .leader-overlay-head h3,
+	.leader-card.is-open .leader-close,
+	.leader-card.is-open .leader-overlay .leader-role,
+	.leader-card.is-open .leader-overlay-bio,
+	.leader-card.is-open .leader-overlay-head h3,
+	.leader-close,
+	.leader-overlay .leader-role,
+	.leader-overlay-bio,
+	.leader-overlay-head h3 {
+		opacity: 1;
+		transform: none;
 		transition: none;
 	}
 

@@ -413,7 +413,7 @@ function slc_about_menu() {
 				'url'   => slc_url( '/about/#explore_streamline' ),
 			),
 			array(
-				'label' => __( 'The people behind the work', 'streamlineconnect' ),
+				'label' => __( 'Our people. Our capability.', 'streamlineconnect' ),
 				'url'   => slc_url( '/about/#the_people_behind_the_work' ),
 			),
 		),

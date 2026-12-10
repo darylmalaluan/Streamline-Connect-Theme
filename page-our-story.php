@@ -19,10 +19,10 @@ $slc_links = slc_story_links();
 		echo slc_picture(
 			array(
 				'field'         => 'story_hero_image',
-				'file'          => 'images/about/proximity-team.jpg',
-				'width'         => 1600,
-				'height'        => 1200,
-				'alt'           => slc_plain( 'story_hero_alt', __( 'The Streamline crew in front of an Incident Management room.', 'streamlineconnect' ) ),
+				'file'          => 'images/our-story/hero-team.jpg',
+				'width'         => 1663,
+				'height'        => 1247,
+				'alt'           => slc_plain( 'story_hero_alt', __( 'The Streamline crew gathered in front of Zero Emission Rooms.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',
@@ -58,7 +58,7 @@ $slc_links = slc_story_links();
 							'width'  => 892,
 							'height' => 596,
 							'alt'    => $card['alt'],
-							'class'  => 'story-row-photo',
+							'class'  => 'story-row-photo' . ( empty( $card['photo_class'] ) ? '' : ' ' . $card['photo_class'] ),
 						)
 					);
 					?>

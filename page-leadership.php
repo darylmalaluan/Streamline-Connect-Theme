@@ -18,10 +18,10 @@ $slc_links  = slc_leadership_links();
 		echo slc_picture(
 			array(
 				'field'         => 'leadership_hero_image',
-				'file'          => 'images/our-story/roots.jpg',
-				'width'         => 2752,
-				'height'        => 1536,
-				'alt'           => slc_plain( 'leadership_hero_alt', __( 'Two people walking a rocky site toward a tower and a crane.', 'streamlineconnect' ) ),
+				'file'          => 'images/leadership/hero-ute.jpg',
+				'width'         => 2064,
+				'height'        => 860,
+				'alt'           => slc_plain( 'leadership_hero_alt', __( 'The Streamline crew gathered around a site ute.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',

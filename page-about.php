@@ -98,7 +98,7 @@ $slc_explore = slc_about_explore();
 	<section class="section section--grey" aria-labelledby="the_people_behind_the_work">
 		<div class="wrap">
 			<div class="section-intro" data-reveal>
-				<h2 class="section-heading" id="the_people_behind_the_work" tabindex="-1"><?php echo slc_inline( 'about_people_heading', __( 'The people behind the work', 'streamlineconnect' ) ); ?></h2>
+				<h2 class="section-heading" id="the_people_behind_the_work" tabindex="-1"><?php echo slc_inline( 'about_people_heading', __( 'Our people. Our capability.', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'about_people_body', __( "Our capability comes from the people who deliver the work. Across construction, electrical, communications, manufacturing and project delivery, our teams bring practical experience to the projects we undertake.\n\nWe want good people to build long-term careers at Streamline, developing their expertise, taking on greater responsibility and helping us build the capability we need for the future.", 'streamlineconnect' ) ); ?></div>
 			</div>
 			<div class="about-mosaic-frame" data-reveal="fade" style="--i:1">

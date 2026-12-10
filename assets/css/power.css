@@ -66,6 +66,12 @@
 	padding: 0;
 }
 
+@media (max-width: 1023px) {
+	.power-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
 .power-card {
 	border: var(--border-width) solid var(--grey-300);
 	display: flex;
@@ -110,9 +116,14 @@
 .power-card-text,
 .power-card-text p {
 	color: var(--grey-700);
-	font-size: var(--text-lg);
+	font-size: 18px;
 	line-height: 1.5;
 	margin: 0;
+}
+
+/* Space between the two paragraphs in a service card. */
+.power-card-text p + p {
+	margin-top: var(--space-4);
 }
 
 .power-card-links {
@@ -127,9 +138,50 @@
 	min-height: 0;
 }
 
-@media (max-width: 1023px) {
-	.power-grid {
-		grid-template-columns: 1fr;
+/* Full-width Zero Emission Rooms card. */
+.power-card--feature {
+	grid-column: 1 / -1;
+}
+
+/* Wide photograph on the Zero Emission Rooms card. */
+.power-card--feature .power-card-photo {
+	aspect-ratio: 1726 / 680;
+}
+
+/* Copy beside the Zero Emission Rooms mark. */
+.power-feature {
+	align-items: center;
+	display: flex;
+	gap: var(--space-12);
+	justify-content: space-between;
+}
+
+@media (max-width: 767px) {
+	.power-feature {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+.power-feature .power-card-copy {
+	flex: 1 1 0;
+	max-width: 847px;
+	min-width: 0;
+}
+
+/* Zero Emission Rooms mark. */
+.power-feature-logo {
+	display: block;
+	flex: 0 0 auto;
+	height: auto;
+	margin-left: auto;
+	width: 304px;
+}
+
+@media (max-width: 767px) {
+	.power-feature-logo {
+		margin-left: 0;
+		width: min(304px, 70%);
 	}
 }
 

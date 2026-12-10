@@ -67,8 +67,14 @@
 			overlay.removeEventListener("transitionend", card._slcOnClose);
 			card._slcOnClose = null;
 		}
-		if (overlay && card._slcOnOpen) {
-			overlay.removeEventListener("transitionend", card._slcOnOpen);
+		if (card._slcOnOpen) {
+			var close = card.querySelector(".leader-close");
+			if (close) {
+				close.removeEventListener("transitionend", card._slcOnOpen);
+			}
+			if (overlay) {
+				overlay.removeEventListener("transitionend", card._slcOnOpen);
+			}
 			card._slcOnOpen = null;
 		}
 	}
@@ -114,7 +120,7 @@
 		overlay.addEventListener("transitionend", card._slcOnClose);
 		card._slcCloseTimer = window.setTimeout(function () {
 			finishClose(card);
-		}, 600);
+		}, 400);
 	}
 
 	function openCard(card) {
@@ -149,25 +155,25 @@
 			return;
 		}
 		card._slcOnOpen = function (event) {
-			if (event.target !== overlay || event.propertyName.indexOf("transform") === -1) {
+			if (event.target !== close || (event.propertyName !== "opacity" && event.propertyName !== "transform")) {
 				return;
 			}
-			overlay.removeEventListener("transitionend", card._slcOnOpen);
+			close.removeEventListener("transitionend", card._slcOnOpen);
 			card._slcOnOpen = null;
 			if (card.classList.contains("is-open")) {
 				focusWithoutScroll(close);
 			}
 		};
-		overlay.addEventListener("transitionend", card._slcOnOpen);
+		close.addEventListener("transitionend", card._slcOnOpen);
 		card._slcOpenTimer = window.setTimeout(function () {
 			card._slcOpenTimer = 0;
 			if (!card._slcOnOpen || !card.classList.contains("is-open")) {
 				return;
 			}
-			overlay.removeEventListener("transitionend", card._slcOnOpen);
+			close.removeEventListener("transitionend", card._slcOnOpen);
 			card._slcOnOpen = null;
 			focusWithoutScroll(close);
-		}, 600);
+		}, 700);
 	}
 
 	cards.forEach(function (card) {

@@ -16,10 +16,10 @@ get_header();
 		echo slc_picture(
 			array(
 				'field'         => 'contact_hero_image',
-				'file'          => 'images/contact/hero.png',
-				'width'         => 1920,
-				'height'        => 800,
-				'alt'           => slc_plain( 'contact_hero_alt', __( 'Communications tower and site buildings on red earth at dusk.', 'streamlineconnect' ) ),
+				'file'          => 'images/contact/hero-mine.jpg',
+				'width'         => 1944,
+				'height'        => 810,
+				'alt'           => slc_plain( 'contact_hero_alt', __( 'An aerial view of a red mine, with a communications tower and solar cabinets on the right.', 'streamlineconnect' ) ),
 				'class'         => 'hero-photo',
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',

@@ -15,6 +15,7 @@ add_action( 'init', 'slc_sync_contact_form', 30 );
 add_action( 'acf/init', 'slc_seed_contact_images', 40 );
 add_action( 'acf/init', 'slc_apply_contact_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_contact_intro_photo', 44 );
+add_action( 'acf/init', 'slc_apply_contact_r07', 45 );
 add_action( 'acf/init', 'slc_sync_contact_form', 50 );
 add_filter( 'wpcf7_autop_or_not', 'slc_contact_form_autop', 10, 2 );
 
@@ -95,7 +96,7 @@ function slc_prepare_thank_you_page() {
 function slc_contact_hero_image() {
 	$page = slc_contact_page_post();
 	$id   = 0;
-	$alt  = __( 'Communications tower and site buildings on red earth at dusk.', 'streamlineconnect' );
+	$alt  = __( 'An aerial view of a red mine, with a communications tower and solar cabinets on the right.', 'streamlineconnect' );
 	if ( $page instanceof WP_Post && function_exists( 'get_field' ) ) {
 		$id   = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( 'contact_hero_image', $page->ID ) ) : 0;
 		$saved = get_field( 'contact_hero_alt', $page->ID );
@@ -124,7 +125,7 @@ function slc_contact_hero_image() {
 
 	return sprintf(
 		'<img src="%1$s" alt="%2$s" width="1920" height="800" class="hero-photo" loading="eager" decoding="async" fetchpriority="high">',
-		esc_url( get_theme_file_uri( 'assets/images/contact/hero.png' ) ),
+		esc_url( get_theme_file_uri( 'assets/images/contact/hero-mine.jpg' ) ),
 		esc_attr( $alt )
 	);
 }
@@ -189,7 +190,7 @@ function slc_contact_field_catalog() {
 
 	$add( 'tab', '', 'Contact hero' );
 	$add( 'image', 'contact_hero_image', 'Photograph', '', 'basic', 'Site photograph behind the headline.' );
-	$add( 'text', 'contact_hero_alt', 'Photograph description', 'Communications tower and site buildings on red earth at dusk.' );
+	$add( 'text', 'contact_hero_alt', 'Photograph description', 'An aerial view of a red mine, with a communications tower and solar cabinets on the right.' );
 	$add( 'text', 'contact_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'contact_breadcrumb_current', 'Breadcrumb current', 'Contact' );
 	$add( 'wysiwyg', 'contact_heading', 'Heading', 'Contact', 'inline' );
@@ -458,7 +459,7 @@ function slc_seed_contact_images() {
 	}
 
 	$assets = array(
-		'contact_hero_image'  => array( 'images/contact/hero.png', 'Contact hero, communications site at dusk' ),
+		'contact_hero_image'  => array( 'images/contact/hero-mine.jpg', 'Contact hero, aerial mine with tower and solar' ),
 		'contact_intro_image' => array( 'images/contact/low-loader.jpg', 'Contact, bulldozer on a low-loader' ),
 	);
 
@@ -545,4 +546,27 @@ function slc_apply_contact_intro_photo() {
 	if ( $next ) {
 		update_option( 'slc_contact_intro_photo', '1', false );
 	}
+}
+
+/**
+ * Bring the Contact hero in line with R07.
+ *
+ * The beside-form photograph already matches. The hero moves only while it
+ * still uses the dusk site. Runs once. The thank-you page reads the same field.
+ */
+function slc_apply_contact_r07() {
+	if ( '1' === get_option( 'slc_contact_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_contact_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	slc_replace_saved_copy( $id, 'contact_hero_alt', 'Communications tower and site buildings on red earth at dusk.', 'An aerial view of a red mine, with a communications tower and solar cabinets on the right.' );
+	slc_replace_saved_image( $id, 'contact_hero_image', 'images/contact/hero.png', 'images/contact/hero-mine.jpg', 'Contact hero, aerial mine with tower and solar' );
+
+	update_option( 'slc_contact_r07', '1', false );
 }

@@ -7,8 +7,10 @@
 
 	var buttons = root.querySelectorAll("[data-project-filter]");
 	var cards = grid.querySelectorAll("[data-project-capabilities]");
+	var empty = grid.querySelector("[data-project-empty]");
 
 	function apply(key) {
+		var visible = 0;
 		Array.prototype.forEach.call(buttons, function (button) {
 			var selected = button.getAttribute("data-project-filter") === key;
 			button.classList.toggle("is-selected", selected);
@@ -16,8 +18,15 @@
 		});
 		Array.prototype.forEach.call(cards, function (card) {
 			var capabilities = (card.getAttribute("data-project-capabilities") || "").split("|");
-			card.hidden = key !== "all" && capabilities.indexOf(key) === -1;
+			var hide = key !== "all" && capabilities.indexOf(key) === -1;
+			card.hidden = hide;
+			if (!hide) {
+				visible += 1;
+			}
 		});
+		if (empty) {
+			empty.hidden = visible > 0;
+		}
 	}
 
 	root.addEventListener("click", function (event) {

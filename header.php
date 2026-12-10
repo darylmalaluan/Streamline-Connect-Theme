@@ -50,7 +50,10 @@ $slc_menus = slc_nav_menus();
 					?>
 					<div class="nav-group">
 						<button<?php echo slc_attr_html( $item['field'], 'nav-button' . ( slc_nav_is_current( $item['root'] ) ? ' is-current' : '' ) ); ?> type="button" data-nav-toggle aria-expanded="false" aria-controls="<?php echo esc_attr( $slc_menu['id'] ); ?>"<?php echo slc_nav_is_current( $item['root'] ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?><?php slc_icon( 'chevron.svg' ); ?></button>
-						<?php slc_render_mega_menu( $slc_menu ); ?>
+						<?php // Clip under the bar. The panel slides out of it on a wide screen. ?>
+						<div class="mega-clip">
+							<?php slc_render_mega_menu( $slc_menu ); ?>
+						</div>
 					</div>
 				<?php else : ?>
 					<a<?php echo slc_attr_html( $item['field'], 'nav-link' . ( empty( $item['chevron'] ) ? ' nav-link--plain' : '' ) . ( slc_nav_is_current( $item['root'] ) ? ' is-current' : '' ) ); ?> href="<?php echo esc_url( $item['url'] ); ?>"<?php echo slc_nav_is_current( $item['root'] ) ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?><?php

@@ -13,6 +13,7 @@ add_action( 'init', 'slc_prepare_leadership_page', 25 );
 add_action( 'acf/init', 'slc_seed_leadership_images', 40 );
 add_action( 'acf/init', 'slc_apply_leadership_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_leadership_hero_frame', 48 );
+add_action( 'acf/init', 'slc_apply_leadership_r07', 49 );
 
 /**
  * The Leadership page, under About.
@@ -82,7 +83,7 @@ function slc_leadership_field_catalog() {
 
 	$add( 'tab', '', 'Leadership hero' );
 	$add( 'image', 'leadership_hero_image', 'Photograph', '', 'basic', 'Photograph behind the headline.' );
-	$add( 'text', 'leadership_hero_alt', 'Photograph description', 'Two people walking a rocky site toward a tower and a crane.' );
+	$add( 'text', 'leadership_hero_alt', 'Photograph description', 'The Streamline crew gathered around a site ute.' );
 	$add( 'text', 'leadership_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'leadership_breadcrumb_parent', 'Breadcrumb parent', 'About' );
 	$add( 'text', 'leadership_breadcrumb_current', 'Breadcrumb current', 'Leadership' );
@@ -254,9 +255,9 @@ function slc_seed_leadership_images() {
 	}
 
 	$assets = array(
-		'leadership_hero_image'      => array( 'images/our-story/roots.jpg', 'Leadership hero, people walking a site' ),
+		'leadership_hero_image'      => array( 'images/leadership/hero-ute.jpg', 'Leadership hero, crew around a site ute' ),
 		'leadership_link_1_image'    => array( 'images/leadership/office.jpg', 'Leadership, headquarters' ),
-		'leadership_link_2_image'    => array( 'images/about/explore-3.png', 'Leadership, how we deliver' ),
+		'leadership_link_2_image'    => array( 'images/our-story/explore-cable.png', 'Leadership, crew pulling cable' ),
 	);
 	foreach ( slc_leadership_person_defaults() as $index => $person ) {
 		$assets[ 'leadership_person_' . ( $index + 1 ) . '_image' ] = array( $person['file'], $person['name'] . ' portrait' );
@@ -353,8 +354,8 @@ function slc_leadership_link_defaults() {
 			'title'  => __( 'See how our capabilities come together<br>in project delivery', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
 			'url'    => '/about/how-we-deliver/',
-			'file'   => 'images/about/explore-3.png',
-			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
+			'file'   => 'images/our-story/explore-cable.png',
+			'alt'    => __( 'A crew member pulling cable from a reel on a work site.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -458,4 +459,30 @@ function slc_apply_leadership_hero_frame() {
 	slc_replace_saved_image( $page->ID, 'leadership_hero_image', array( '', 'images/about/proximity-team.jpg' ), 'images/our-story/roots.jpg', 'Leadership hero, people walking a site' );
 	slc_replace_saved_copy( $page->ID, 'leadership_hero_alt', 'The Streamline crew in front of an Incident Management room.', 'Two people walking a rocky site toward a tower and a crane.' );
 	update_option( 'slc_leadership_hero_frame', '1', false );
+}
+
+/**
+ * Bring the Leadership hero and Explore Streamline photograph in line with R07.
+ *
+ * The office card already matches. Portraits stay on the placeholder. A
+ * photograph moves only when that field still uses the previous theme file.
+ * Runs once.
+ */
+function slc_apply_leadership_r07() {
+	if ( '1' === get_option( 'slc_leadership_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_leadership_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	slc_replace_saved_copy( $id, 'leadership_hero_alt', 'Two people walking a rocky site toward a tower and a crane.', 'The Streamline crew gathered around a site ute.' );
+	slc_replace_saved_copy( $id, 'leadership_link_2_alt', 'Crew handling a cable reel from a truck.', 'A crew member pulling cable from a reel on a work site.' );
+	slc_replace_saved_image( $id, 'leadership_hero_image', 'images/our-story/roots.jpg', 'images/leadership/hero-ute.jpg', 'Leadership hero, crew around a site ute' );
+	slc_replace_saved_image( $id, 'leadership_link_2_image', 'images/about/explore-3.png', 'images/our-story/explore-cable.png', 'Leadership, crew pulling cable' );
+
+	update_option( 'slc_leadership_r07', '1', false );
 }

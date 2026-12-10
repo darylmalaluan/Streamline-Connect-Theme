@@ -153,10 +153,40 @@
 		panel.style.overflow = "";
 		panel.style.transition = "";
 		panel.style.zIndex = "";
+		panel.classList.remove("is-open", "is-closing");
+		var clip = panel.closest(".mega-clip");
+		if (clip) {
+			clip.style.zIndex = "";
+		}
 	}
 
+	/*
+	 * Wide screens slide the panel down from behind the bar.
+	 * The stacked menu still opens by height.
+	 */
 	function slideOpen(panel) {
+		var clip = panel.closest(".mega-clip");
 		panel.hidden = false;
+		if (desktop.matches) {
+			panel.style.height = "";
+			panel.style.overflow = "";
+			panel.style.transition = "";
+			panel.style.zIndex = "";
+			if (clip) {
+				clip.style.zIndex = "2";
+			}
+			panel.classList.remove("is-closing");
+			if (reduce.matches) {
+				panel.classList.add("is-open");
+				return;
+			}
+			panel.classList.remove("is-open");
+			panel._slide = {};
+			panel.getBoundingClientRect();
+			panel.classList.add("is-open");
+			return;
+		}
+		panel.classList.remove("is-open", "is-closing");
 		panel.style.zIndex = "46";
 		if (reduce.matches) {
 			clearSlide(panel);
@@ -189,13 +219,48 @@
 		if (panel.hidden) {
 			return;
 		}
+		var clip = panel.closest(".mega-clip");
+		if (clip) {
+			clip.style.zIndex = "";
+		}
+		if (desktop.matches) {
+			if (reduce.matches) {
+				panel.hidden = true;
+				clearSlide(panel);
+				return;
+			}
+			var token = {};
+			panel._slide = token;
+			panel.classList.remove("is-open");
+			panel.classList.add("is-closing");
+			function finish(event) {
+				if (event && event.target !== panel) {
+					return;
+				}
+				if (event && event.propertyName !== "transform") {
+					return;
+				}
+				panel.removeEventListener("transitionend", finish);
+				if (panel._slide !== token || openPanel === panel) {
+					return;
+				}
+				panel._slide = null;
+				panel.hidden = true;
+				clearSlide(panel);
+			}
+			panel.addEventListener("transitionend", finish);
+			window.setTimeout(function () {
+				finish();
+			}, 400);
+			return;
+		}
 		if (reduce.matches) {
 			panel.hidden = true;
 			clearSlide(panel);
 			return;
 		}
-		var token = {};
-		panel._slide = token;
+		var heightToken = {};
+		panel._slide = heightToken;
 		panel.style.overflow = "hidden";
 		panel.style.transition = "none";
 		panel.style.height = panel.getBoundingClientRect().height + "px";
@@ -203,7 +268,7 @@
 		panel.style.transition = "";
 		panel.style.height = "0px";
 		function done(event) {
-			if (event.target !== panel || event.propertyName !== "height" || panel._slide !== token) {
+			if (event.target !== panel || event.propertyName !== "height" || panel._slide !== heightToken) {
 				return;
 			}
 			panel.removeEventListener("transitionend", done);

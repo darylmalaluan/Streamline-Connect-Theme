@@ -50,36 +50,35 @@ get_header();
 				<?php endforeach; ?>
 			</div>
 			<?php $slc_cards = slc_project_listing_cards(); ?>
-			<?php if ( $slc_cards ) : ?>
-				<div class="project-grid" data-reveal="fade" style="--i:2">
-					<?php foreach ( $slc_cards as $card ) : ?>
-						<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>" data-project-capabilities="<?php echo esc_attr( implode( '|', $card['filters'] ) ); ?>">
-							<div class="project-card-media">
-								<?php if ( $card['image'] ) : ?>
-									<?php echo wp_get_attachment_image( $card['image'], 'large', false, array( 'alt' => $card['alt'] ) ); ?>
-								<?php endif; ?>
+			<div class="project-grid" data-reveal="fade" style="--i:2">
+				<?php foreach ( $slc_cards as $card ) : ?>
+					<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>" data-project-capabilities="<?php echo esc_attr( implode( '|', $card['filters'] ) ); ?>">
+						<div class="project-card-media">
+							<?php if ( $card['image'] ) : ?>
+								<?php echo wp_get_attachment_image( $card['image'], 'large', false, array( 'alt' => $card['alt'] ) ); ?>
+							<?php endif; ?>
+						</div>
+						<div class="project-card-copy">
+							<?php if ( '' !== $card['capability'] ) : ?>
+								<p class="project-card-capability"><?php echo esc_html( $card['capability'] ); ?></p>
+							<?php endif; ?>
+							<p class="project-card-title"><?php echo esc_html( $card['title'] ); ?></p>
+						</div>
+						<dl class="project-card-meta">
+							<div>
+								<dt><?php echo esc_html( slc_plain( 'projects_client_label', __( 'Client', 'streamlineconnect' ) ) ); ?></dt>
+								<dd><?php echo esc_html( $card['client'] ); ?></dd>
 							</div>
-							<div class="project-card-copy">
-								<?php if ( '' !== $card['capability'] ) : ?>
-									<p class="project-card-capability"><?php echo esc_html( $card['capability'] ); ?></p>
-								<?php endif; ?>
-								<p class="project-card-title"><?php echo esc_html( $card['title'] ); ?></p>
+							<div>
+								<dt><?php echo esc_html( slc_plain( 'projects_region_label', __( 'Region', 'streamlineconnect' ) ) ); ?></dt>
+								<dd><?php echo esc_html( $card['region'] ); ?></dd>
 							</div>
-							<dl class="project-card-meta">
-								<div>
-									<dt><?php echo esc_html( slc_plain( 'projects_client_label', __( 'Client', 'streamlineconnect' ) ) ); ?></dt>
-									<dd><?php echo esc_html( $card['client'] ); ?></dd>
-								</div>
-								<div>
-									<dt><?php echo esc_html( slc_plain( 'projects_region_label', __( 'Region', 'streamlineconnect' ) ) ); ?></dt>
-									<dd><?php echo esc_html( $card['region'] ); ?></dd>
-								</div>
-							</dl>
-							<span class="project-card-action"><span class="bar-link"><?php echo esc_html( slc_plain( 'projects_view_label', __( 'View project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></span></span>
-						</a>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
+						</dl>
+						<span class="project-card-action"><span class="bar-link"><?php echo esc_html( slc_plain( 'projects_view_label', __( 'View project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></span></span>
+					</a>
+				<?php endforeach; ?>
+				<p class="project-empty" id="project_empty" data-project-empty role="status"<?php echo $slc_cards ? ' hidden' : ''; ?>><?php esc_html_e( 'No projects available.', 'streamlineconnect' ); ?></p>
+			</div>
 		</div>
 	</section>
 </main>

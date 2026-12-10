@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_facilities_page', 25 );
 add_action( 'acf/init', 'slc_seed_facilities_images', 40 );
 add_action( 'acf/init', 'slc_apply_facilities_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_facilities_custom_copy', 44 );
 
 /**
  * The Facilities page, under Products.
@@ -227,7 +228,7 @@ function slc_facilities_card_defaults() {
 		array(
 			'title'  => __( 'Custom facilities', 'streamlineconnect' ),
 			'anchor' => 'custom_facilities',
-			'text'   => __( 'Modular facilities configured around a specific operational, workforce and site requirements.', 'streamlineconnect' ),
+			'text'   => __( 'Modular facilities configured around specific operational, workforce and site requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Explore custom facilities', 'streamlineconnect' ),
 			'url'    => '#custom_facilities',
 			'file'   => 'images/facilities/custom.jpg',
@@ -345,4 +346,30 @@ function slc_apply_facilities_wip_frame() {
 	if ( $ready ) {
 		update_option( 'slc_facilities_wip_frame', '1', false );
 	}
+}
+
+/**
+ * Drop the extra "a" from the Custom facilities sentence.
+ *
+ * The sentence is replaced only while the saved field still has the previous
+ * wording. An empty field keeps using the theme fallback. Runs once.
+ */
+function slc_apply_facilities_custom_copy() {
+	if ( '1' === get_option( 'slc_facilities_custom_copy' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_facilities_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_copy(
+		$page->ID,
+		'facility_card_4_text',
+		'Modular facilities configured around a specific operational, workforce and site requirements.',
+		'Modular facilities configured around specific operational, workforce and site requirements.'
+	);
+
+	update_option( 'slc_facilities_custom_copy', '1', false );
 }

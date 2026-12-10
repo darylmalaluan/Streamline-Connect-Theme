@@ -12,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_story_page', 25 );
 add_action( 'acf/init', 'slc_seed_story_images', 40 );
 add_action( 'acf/init', 'slc_apply_story_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_story_r07', 44 );
+add_action( 'acf/init', 'slc_apply_story_explore_r07', 45 );
+add_action( 'acf/init', 'slc_apply_story_photos_r07', 46 );
 
 /**
  * The Our Story page, which sits under About.
@@ -81,7 +84,7 @@ function slc_story_field_catalog() {
 
 	$add( 'tab', '', 'Story hero' );
 	$add( 'image', 'story_hero_image', 'Photograph', '', 'basic', 'Crew photograph behind the headline.' );
-	$add( 'text', 'story_hero_alt', 'Photograph description', 'The Streamline crew in front of an Incident Management room.' );
+	$add( 'text', 'story_hero_alt', 'Photograph description', 'The Streamline crew gathered in front of Zero Emission Rooms.' );
 	$add( 'text', 'story_breadcrumb_home', 'Breadcrumb home', 'Home' );
 	$add( 'text', 'story_breadcrumb_parent', 'Breadcrumb parent', 'About' );
 	$add( 'text', 'story_breadcrumb_current', 'Breadcrumb current', 'Our Story' );
@@ -141,14 +144,15 @@ function slc_story_card_defaults() {
 			'title'  => __( 'A broader vision<br>for communications', 'streamlineconnect' ),
 			'lead'   => __( 'Streamline Connect set out to build on that legacy.', 'streamlineconnect' ),
 			'text'   => __( 'The name reflected a broader ambition. While fibre optic infrastructure remained a core capability, Streamline Connect was established to participate across the wider communications infrastructure sector, including carrier and private wireless networks, LTE and microwave systems, and the critical infrastructure required to support them.', 'streamlineconnect' ),
-			'file'   => 'images/communications/panel-2.png',
-			'alt'    => __( 'Two people in high-visibility clothing working at a mast with antennas.', 'streamlineconnect' ),
+			'file'        => 'images/our-story/ambition-reels.jpg',
+			'alt'         => __( 'A dozer laying cable from large reels, with a tower and an excavator behind it.', 'streamlineconnect' ),
+			'photo_class' => 'story-row-photo--lower',
 		),
 		array(
 			'kicker' => __( '03 Our growth', 'streamlineconnect' ),
 			'title'  => __( 'As our customers’ needs<br>evolved, so did we', 'streamlineconnect' ),
 			'lead'   => '',
-			'text'   => __( 'Communications infrastructure increasingly relied on integrated power systems, modular facilities and supporting technologies. In response, Streamline invested in new capability, manufacturing facilities and multidisciplinary expertise, building on its construction foundations so the business could take responsibility for broader infrastructure outcomes.', 'streamlineconnect' ),
+			'text'   => __( "Communications infrastructure increasingly relied on integrated power systems, modular facilities and supporting technologies. In response, Streamline invested in new capability, manufacturing facilities and multidisciplinary expertise, building on its construction foundations so the business could take responsibility for broader infrastructure outcomes.\n\nThis evolution also led to the development of Zero Emission Rooms (ZER), bringing together our modular manufacturing and renewable energy capabilities to provide practical off-grid facilities for remote operations.", 'streamlineconnect' ),
 			'file'   => 'images/our-story/manufacture.png',
 			'alt'    => __( 'Welder kneeling inside a modular room.', 'streamlineconnect' ),
 		),
@@ -157,8 +161,8 @@ function slc_story_card_defaults() {
 			'title'  => __( 'Streamline today', 'streamlineconnect' ),
 			'lead'   => '',
 			'text'   => __( "Today, Streamline Connect designs and constructs critical communications and power infrastructure and delivers modular infrastructure solutions across Australia and beyond.\n\nBacked by dedicated manufacturing and infrastructure integration capability, we can support clients from concept and design through construction, manufacture, installation and commissioning, or deliver a defined scope where the solution has already been developed.\n\nWhile the business has evolved significantly, its foundations remain unchanged: practical problem solving, safe delivery and strong customer relationships.", 'streamlineconnect' ),
-			'file'   => 'images/modular/panel-4.jpg',
-			'alt'    => __( 'Modular buildings on a remote mine site.', 'streamlineconnect' ),
+			'file'   => 'images/our-story/today-shed.jpg',
+			'alt'    => __( 'Modular rooms outside the Streamline workshop.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -175,16 +179,16 @@ function slc_story_link_defaults() {
 			'title'  => __( 'Meet the people leading<br>Streamline today', 'streamlineconnect' ),
 			'link'   => __( 'Meet our leadership team', 'streamlineconnect' ),
 			'url'    => '/about/leadership/',
-			'file'   => 'images/about/explore-2.jpg',
-			'alt'    => __( 'Two people walking a site track toward a tower.', 'streamlineconnect' ),
+			'file'   => 'images/our-story/explore-leaders.jpg',
+			'alt'    => __( 'Two Streamline leaders beside a service vehicle in the workshop.', 'streamlineconnect' ),
 		),
 		array(
 			'kicker' => __( 'How We Deliver', 'streamlineconnect' ),
 			'title'  => __( 'See how our capabilities come together<br>in project delivery', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
 			'url'    => '/about/how-we-deliver/',
-			'file'   => 'images/about/explore-3.png',
-			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
+			'file'   => 'images/our-story/explore-cable.png',
+			'alt'    => __( 'A crew member pulling cable from a reel on a work site.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -245,13 +249,13 @@ function slc_seed_story_images() {
 	}
 
 	$assets = array(
-		'story_hero_image'    => array( 'images/about/proximity-team.jpg', 'Our Story hero, crew at the Incident Management room' ),
+		'story_hero_image'    => array( 'images/our-story/hero-team.jpg', 'Our Story hero, crew in front of Zero Emission Rooms' ),
 		'story_card_1_image'  => array( 'images/our-story/fibre.jpg', 'Our Story, underground fibre' ),
-		'story_card_2_image'  => array( 'images/communications/panel-2.png', 'Our Story, wireless mast' ),
+		'story_card_2_image'  => array( 'images/our-story/ambition-reels.jpg', 'Our Story, dozer laying cable' ),
 		'story_card_3_image'  => array( 'images/our-story/manufacture.png', 'Our Story, manufacture' ),
-		'story_card_4_image'  => array( 'images/modular/panel-4.jpg', 'Our Story, modular buildings' ),
-		'story_link_1_image'  => array( 'images/about/explore-2.jpg', 'Our Story, leadership' ),
-		'story_link_2_image'  => array( 'images/about/explore-3.png', 'Our Story, how we deliver' ),
+		'story_card_4_image'  => array( 'images/our-story/today-shed.jpg', 'Our Story, workshop and modular rooms' ),
+		'story_link_1_image'  => array( 'images/our-story/explore-leaders.jpg', 'Our Story, leaders in the workshop' ),
+		'story_link_2_image'  => array( 'images/our-story/explore-cable.png', 'Our Story, crew pulling cable' ),
 	);
 
 	$ready = true;
@@ -348,4 +352,82 @@ function slc_apply_story_wip_frame() {
 	}
 
 	update_option( 'slc_story_wip_frame', '1', false );
+}
+
+/**
+ * Add the Zero Emission Rooms paragraph to the growth row.
+ *
+ * The welder photograph already matches R07. The paragraph is written only
+ * while the row still has the previous single paragraph. Runs once.
+ */
+function slc_apply_story_r07() {
+	if ( '1' === get_option( 'slc_story_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_story_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_copy(
+		$page->ID,
+		'story_card_3_text',
+		'Communications infrastructure increasingly relied on integrated power systems, modular facilities and supporting technologies. In response, Streamline invested in new capability, manufacturing facilities and multidisciplinary expertise, building on its construction foundations so the business could take responsibility for broader infrastructure outcomes.',
+		"Communications infrastructure increasingly relied on integrated power systems, modular facilities and supporting technologies. In response, Streamline invested in new capability, manufacturing facilities and multidisciplinary expertise, building on its construction foundations so the business could take responsibility for broader infrastructure outcomes.\n\nThis evolution also led to the development of Zero Emission Rooms (ZER), bringing together our modular manufacturing and renewable energy capabilities to provide practical off-grid facilities for remote operations."
+	);
+
+	update_option( 'slc_story_r07', '1', false );
+}
+
+/**
+ * Bring the Explore Streamline photographs in line with R07.
+ *
+ * The card wording already matches. A photograph moves only when that field
+ * still uses the previous theme file. Runs once.
+ */
+function slc_apply_story_explore_r07() {
+	if ( '1' === get_option( 'slc_story_explore_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_story_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	slc_replace_saved_copy( $id, 'story_link_1_alt', 'Two people walking a site track toward a tower.', 'Two Streamline leaders beside a service vehicle in the workshop.' );
+	slc_replace_saved_copy( $id, 'story_link_2_alt', 'Crew handling a cable reel from a truck.', 'A crew member pulling cable from a reel on a work site.' );
+	slc_replace_saved_image( $id, 'story_link_1_image', 'images/about/explore-2.jpg', 'images/our-story/explore-leaders.jpg', 'Our Story, leaders in the workshop' );
+	slc_replace_saved_image( $id, 'story_link_2_image', 'images/about/explore-3.png', 'images/our-story/explore-cable.png', 'Our Story, crew pulling cable' );
+
+	update_option( 'slc_story_explore_r07', '1', false );
+}
+
+/**
+ * Bring the hero and story-row photographs in line with R07.
+ *
+ * Roots and the welder already match, so those stay. A photograph moves only
+ * when that field still uses the previous theme file. Runs once.
+ */
+function slc_apply_story_photos_r07() {
+	if ( '1' === get_option( 'slc_story_photos_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_story_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	slc_replace_saved_copy( $id, 'story_hero_alt', 'The Streamline crew in front of an Incident Management room.', 'The Streamline crew gathered in front of Zero Emission Rooms.' );
+	slc_replace_saved_copy( $id, 'story_card_2_alt', 'Two people in high-visibility clothing working at a mast with antennas.', 'A dozer laying cable from large reels, with a tower and an excavator behind it.' );
+	slc_replace_saved_copy( $id, 'story_card_4_alt', 'Modular buildings on a remote mine site.', 'Modular rooms outside the Streamline workshop.' );
+	slc_replace_saved_image( $id, 'story_hero_image', array( 'images/about/proximity-team.jpg', 'images/our-story/hero.png' ), 'images/our-story/hero-team.jpg', 'Our Story hero, crew in front of Zero Emission Rooms' );
+	slc_replace_saved_image( $id, 'story_card_2_image', array( 'images/communications/panel-2.png', 'images/our-story/growth.png' ), 'images/our-story/ambition-reels.jpg', 'Our Story, dozer laying cable' );
+	slc_replace_saved_image( $id, 'story_card_4_image', 'images/modular/panel-4.jpg', 'images/our-story/today-shed.jpg', 'Our Story, workshop and modular rooms' );
+
+	update_option( 'slc_story_photos_r07', '1', false );
 }

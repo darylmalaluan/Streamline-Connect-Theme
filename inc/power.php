@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'init', 'slc_prepare_power_page', 25 );
 add_action( 'acf/init', 'slc_seed_power_images', 40 );
 add_action( 'acf/init', 'slc_apply_power_wip_frame', 43 );
+add_action( 'acf/init', 'slc_apply_power_r07', 44 );
 
 /**
  * The Power and Energy page, under Capabilities.
@@ -70,10 +71,10 @@ function slc_power_service_defaults() {
 			'number' => 1,
 			'anchor' => 'electrical_infrastructure',
 			'kicker' => __( '01 Electrical Infrastructure', 'streamlineconnect' ),
-			'title'  => __( 'Power infrastructure for your site and equipment', 'streamlineconnect' ),
-			'text'   => __( 'We deliver electrical infrastructure for new and existing sites, including distribution, equipment connections and supporting civil works. Solutions are designed around the equipment being powered, existing site services and operational requirements.', 'streamlineconnect' ),
-			'file'   => 'images/power/switchboards.jpg',
-			'alt'    => __( 'Open switchboards in an electrical room.', 'streamlineconnect' ),
+			'title'  => __( 'Electrical infrastructure for critical operations', 'streamlineconnect' ),
+			'text'   => '<p>' . __( 'Streamline delivers electrical infrastructure for communications networks, industrial facilities and operational sites, including low-voltage distribution, equipment connections and supporting civil works.', 'streamlineconnect' ) . '</p><p>' . __( 'Our capability also extends to the design, manufacture and integration of modular switchrooms and electrical rooms, bringing electrical equipment, distribution and supporting systems together within factory-built facilities that can be tested before deployment.', 'streamlineconnect' ) . '</p>',
+			'file'   => 'images/power/cable-room.jpg',
+			'alt'    => __( 'Cable trays, switchgear and cooling plant inside an electrical room.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Discuss your electrical requirements', 'streamlineconnect' ),
@@ -85,44 +86,26 @@ function slc_power_service_defaults() {
 			'number' => 2,
 			'anchor' => 'remote_power',
 			'kicker' => __( '02 Remote & Hybrid Power', 'streamlineconnect' ),
-			'title'  => __( 'Reliable power where the grid isn’t available', 'streamlineconnect' ),
-			'text'   => __( 'We deliver solar, battery and hybrid power systems for remote infrastructure and operational sites. Systems are designed around load, required availability, site conditions and maintainability, with monitoring and control incorporated where required.', 'streamlineconnect' ),
-			'file'   => 'images/power/remote.jpg',
-			'alt'    => __( 'A solar array beside a communications container and tower.', 'streamlineconnect' ),
+			'title'  => __( 'Reliable power beyond the grid', 'streamlineconnect' ),
+			'text'   => '<p>' . __( 'Streamline delivers solar, battery and hybrid power systems for remote infrastructure and operational sites.', 'streamlineconnect' ) . '</p><p>' . __( 'Systems are developed around the required electrical loads, availability, site conditions and maintenance requirements. Depending on the application, solutions can incorporate renewable generation, battery storage, backup generation and monitoring systems to provide reliable power where conventional grid supply is unavailable or unsuitable.', 'streamlineconnect' ) . '</p>',
+			'file'   => 'images/power/remote-array.jpg',
+			'alt'    => __( 'A solar array and lattice tower on red ground.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
-					'label' => __( 'Discuss your remote power project', 'streamlineconnect' ),
+					'label' => __( 'Discuss your power requirements', 'streamlineconnect' ),
 					'url'   => '/contact/?capability=power-and-energy',
 				),
 			),
 		),
 		array(
-			'number' => 3,
-			'anchor' => 'integrated_power_systems',
-			'kicker' => __( '03 Integrated Power Systems', 'streamlineconnect' ),
-			'title'  => __( 'Integrated power systems for modular infrastructure', 'streamlineconnect' ),
-			'text'   => __( 'We integrate electrical distribution, backup power, monitoring and control within Communication Equipment Rooms, Modular Data Centres and other modular infrastructure. Systems can be installed and tested before deployment, reducing site work and simplifying final connection and commissioning.', 'streamlineconnect' ),
-			'file'   => 'images/power/integrated.jpg',
-			'alt'    => __( 'Equipment racks inside an open modular room.', 'streamlineconnect' ),
-			'links'  => array(
-				array(
-					'label' => __( 'Explore Communication Equipment Rooms', 'streamlineconnect' ),
-					'url'   => '/products/data-rooms/#communication_equipment_rooms',
-				),
-				array(
-					'label' => __( 'Explore Modular Data Centres', 'streamlineconnect' ),
-					'url'   => '/products/data-rooms/#modular_data_centres',
-				),
-			),
-		),
-		array(
-			'number' => 4,
-			'anchor' => 'zero_emission_rooms',
-			'kicker' => __( '04 Zero Emission Rooms', 'streamlineconnect' ),
-			'title'  => __( 'Off-grid power for Zero Emission Rooms', 'streamlineconnect' ),
-			'text'   => __( 'Zero Emission Rooms combine solar generation, battery storage and intelligent power management to support facilities without permanent mains power or a separate diesel generator. Developed originally for our own remote operations, ZER demonstrates how we integrate power and modular infrastructure into a complete solution.', 'streamlineconnect' ),
-			'file'   => 'images/power/zer.jpg',
-			'alt'    => __( 'White Zero Emission Rooms with rooftop solar on red ground.', 'streamlineconnect' ),
+			'number'  => 4,
+			'anchor'  => 'zero_emission_rooms',
+			'feature' => true,
+			'kicker'  => __( '03 Zero Emission Rooms', 'streamlineconnect' ),
+			'title'   => __( 'Off-grid facilities without dependence on diesel generation.', 'streamlineconnect' ),
+			'text'    => '<p>' . __( 'Streamline’s Zero Emission Rooms combine modular facilities with solar generation, battery storage and intelligent power management to support remote operations without permanent mains power or a separate diesel generator.', 'streamlineconnect' ) . '</p><p>' . __( 'From individual offices and amenities to larger multi-building site compounds, ZER solutions can be configured to suit different workforce sizes and operational requirements. Developed originally for our own remote operations, ZER brings together Streamline’s power and modular manufacturing capabilities in a practical off-grid solution.', 'streamlineconnect' ) . '</p>',
+			'file'    => 'images/power/zer-compound.jpg',
+			'alt'     => __( 'A row of Zero Emission Rooms on a gravel pad.', 'streamlineconnect' ),
 			'links'  => array(
 				array(
 					'label' => __( 'Explore Zero Emission Rooms', 'streamlineconnect' ),
@@ -288,10 +271,9 @@ function slc_seed_power_images() {
 
 	$assets = array(
 		'power_hero_image'      => array( 'images/power/hero.jpg', 'Power and Energy hero, solar array and tower' ),
-		'power_service_1_image' => array( 'images/power/switchboards.jpg', 'Power and Energy, switchboards' ),
-		'power_service_2_image' => array( 'images/power/remote.jpg', 'Power and Energy, remote solar' ),
-		'power_service_3_image' => array( 'images/power/integrated.jpg', 'Power and Energy, integrated racks' ),
-		'power_service_4_image' => array( 'images/power/zer.jpg', 'Power and Energy, Zero Emission Rooms' ),
+		'power_service_1_image' => array( 'images/power/cable-room.jpg', 'Power and Energy, cable room' ),
+		'power_service_2_image' => array( 'images/power/remote-array.jpg', 'Power and Energy, solar array and tower' ),
+		'power_service_4_image' => array( 'images/power/zer-compound.jpg', 'Power and Energy, Zero Emission Rooms on a gravel pad' ),
 		'power_project_image'   => array( 'images/power/project.jpg', 'Power and Energy, remote Zero Emission Rooms' ),
 	);
 
@@ -386,4 +368,44 @@ function slc_apply_power_wip_frame() {
 	}
 
 	update_option( 'slc_power_wip_frame', '1', false );
+}
+
+/**
+ * Bring the service cards in line with R07.
+ *
+ * The integrated-power card leaves the page. Photographs change only while
+ * the field still points at the previous theme file. Runs once.
+ */
+function slc_apply_power_r07() {
+	if ( '1' === get_option( 'slc_power_r07' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_replace_saved_image' ) ) {
+		return;
+	}
+
+	$page = slc_power_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id = $page->ID;
+	$copy = array(
+		array( 'power_service_1_title', 'Power infrastructure for your site and equipment', 'Electrical infrastructure for critical operations' ),
+		array( 'power_service_1_text', 'We deliver electrical infrastructure for new and existing sites, including distribution, equipment connections and supporting civil works. Solutions are designed around the equipment being powered, existing site services and operational requirements.', '<p>Streamline delivers electrical infrastructure for communications networks, industrial facilities and operational sites, including low-voltage distribution, equipment connections and supporting civil works.</p><p>Our capability also extends to the design, manufacture and integration of modular switchrooms and electrical rooms, bringing electrical equipment, distribution and supporting systems together within factory-built facilities that can be tested before deployment.</p>' ),
+		array( 'power_service_1_alt', 'Open switchboards in an electrical room.', 'Cable trays, switchgear and cooling plant inside an electrical room.' ),
+		array( 'power_service_2_title', 'Reliable power where the grid isn’t available', 'Reliable power beyond the grid' ),
+		array( 'power_service_2_text', 'We deliver solar, battery and hybrid power systems for remote infrastructure and operational sites. Systems are designed around load, required availability, site conditions and maintainability, with monitoring and control incorporated where required.', '<p>Streamline delivers solar, battery and hybrid power systems for remote infrastructure and operational sites.</p><p>Systems are developed around the required electrical loads, availability, site conditions and maintenance requirements. Depending on the application, solutions can incorporate renewable generation, battery storage, backup generation and monitoring systems to provide reliable power where conventional grid supply is unavailable or unsuitable.</p>' ),
+		array( 'power_service_2_link_1', 'Discuss your remote power project', 'Discuss your power requirements' ),
+		array( 'power_service_4_kicker', '04 Zero Emission Rooms', '03 Zero Emission Rooms' ),
+		array( 'power_service_4_title', 'Off-grid power for Zero Emission Rooms', 'Off-grid facilities without dependence on diesel generation.' ),
+		array( 'power_service_4_text', 'Zero Emission Rooms combine solar generation, battery storage and intelligent power management to support facilities without permanent mains power or a separate diesel generator. Developed originally for our own remote operations, ZER demonstrates how we integrate power and modular infrastructure into a complete solution.', '<p>Streamline’s Zero Emission Rooms combine modular facilities with solar generation, battery storage and intelligent power management to support remote operations without permanent mains power or a separate diesel generator.</p><p>From individual offices and amenities to larger multi-building site compounds, ZER solutions can be configured to suit different workforce sizes and operational requirements. Developed originally for our own remote operations, ZER brings together Streamline’s power and modular manufacturing capabilities in a practical off-grid solution.</p>' ),
+		array( 'power_service_4_alt', 'White Zero Emission Rooms with rooftop solar on red ground.', 'A row of Zero Emission Rooms on a gravel pad.' ),
+	);
+	foreach ( $copy as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	slc_replace_saved_image( $id, 'power_service_1_image', 'images/power/switchboards.jpg', 'images/power/cable-room.jpg', 'Power and Energy, cable room' );
+	slc_replace_saved_image( $id, 'power_service_2_image', 'images/power/remote.jpg', 'images/power/remote-array.jpg', 'Power and Energy, solar array and tower' );
+	slc_replace_saved_image( $id, 'power_service_4_image', 'images/power/zer.jpg', 'images/power/zer-compound.jpg', 'Power and Energy, Zero Emission Rooms on a gravel pad' );
+
+	update_option( 'slc_power_r07', '1', false );
 }

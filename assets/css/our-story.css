@@ -22,8 +22,9 @@
 	background: linear-gradient(to bottom, rgb(18 15 54 / 35%), rgb(18 15 54 / 50%) 55%, rgb(18 15 54 / 92%));
 }
 
+/* Our Story hero photograph. The frame keeps the crew along the bottom. */
 .story-hero .hero-photo {
-	object-position: center center;
+	object-position: center bottom;
 }
 
 .story-crumb {
@@ -86,6 +87,11 @@
 	display: block;
 	object-fit: cover;
 	width: 100%;
+}
+
+/* Ambition photograph. The frame keeps the reels in the lower part of the portrait. */
+.story-row-photo--lower {
+	object-position: center 94.5%;
 }
 
 .story-row-copy {
