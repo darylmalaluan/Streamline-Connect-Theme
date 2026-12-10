@@ -1488,8 +1488,8 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	padding: var(--gutter) 0;
 }
 
-/* Three overlay cards. The photograph fills the card and the copy sits on the scrim. */
-.deliver-cards {
+/* Home capability overlays. Scoped so the How We Deliver stage cards stay separate. */
+.capabilities .deliver-cards {
 	display: grid;
 	gap: var(--space-6);
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1498,7 +1498,14 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	padding: 0;
 }
 
-.deliver-card {
+@media (max-width: 1023px) {
+	.capabilities .deliver-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Photograph card. The copy sits on the scrim. */
+.capabilities .deliver-card {
 	color: var(--white);
 	display: flex;
 	flex-direction: column;
@@ -1511,12 +1518,27 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	text-decoration: none;
 }
 
-.deliver-card:focus-visible {
+@media (max-width: 1023px) {
+	.capabilities .deliver-card {
+		min-height: 560px;
+		min-width: 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.capabilities .deliver-card {
+		min-height: 440px;
+		padding: var(--space-6);
+	}
+}
+
+.capabilities .deliver-card:focus-visible {
 	outline: var(--focus-width) solid var(--orange-500);
 	outline-offset: var(--focus-offset);
 }
 
-.deliver-card-photo {
+/* Photograph filling the card. */
+.capabilities .deliver-card-photo {
 	height: 100%;
 	inset: 0;
 	object-fit: cover;
@@ -1524,21 +1546,23 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	width: 100%;
 }
 
-.deliver-card::after {
+/* Navy scrim under the copy. */
+.capabilities .deliver-card::after {
 	background: linear-gradient(to top, rgb(17 16 54 / 75%), rgb(17 16 54 / 0%));
 	content: "";
 	inset: 0;
 	position: absolute;
 }
 
-.deliver-card h3,
-.deliver-card-text,
-.deliver-card .text-link {
+.capabilities .deliver-card h3,
+.capabilities .deliver-card-text,
+.capabilities .deliver-card .text-link {
 	position: relative;
 	z-index: 1;
 }
 
-.deliver-card h3 {
+/* Overlay title. */
+.capabilities .deliver-card h3 {
 	color: var(--white);
 	font-family: var(--font-display);
 	font-size: var(--text-5xl);
@@ -1547,56 +1571,44 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	line-height: var(--leading-snug);
 }
 
-.deliver-card-text,
-.deliver-card-text p {
+@media (max-width: 767px) {
+	.capabilities .deliver-card h3 {
+		font-size: var(--text-3xl);
+		overflow-wrap: break-word;
+	}
+}
+
+/* Overlay summary. */
+.capabilities .deliver-card-text,
+.capabilities .deliver-card-text p {
 	color: var(--white);
 	font-size: var(--text-lg);
 	line-height: 1.55;
 	margin: 0;
 }
 
-.deliver-card .text-link {
+@media (max-width: 1023px) {
+	.capabilities .deliver-card-text,
+	.capabilities .deliver-card-text p {
+		font-size: var(--text-md);
+	}
+}
+
+/* Overlay text link. */
+.capabilities .deliver-card .text-link {
 	align-self: flex-start;
 	margin-top: var(--space-2);
 	min-height: 0;
 }
 
-.deliver-card:hover .text-link,
-.deliver-card:focus-visible .text-link {
+.capabilities .deliver-card:hover .text-link,
+.capabilities .deliver-card:focus-visible .text-link {
 	color: var(--orange-500);
 }
 
-.deliver-card:hover .text-link .icon,
-.deliver-card:focus-visible .text-link .icon {
+.capabilities .deliver-card:hover .text-link .icon,
+.capabilities .deliver-card:focus-visible .text-link .icon {
 	transform: translateX(4px);
-}
-
-@media (max-width: 1023px) {
-	.deliver-cards {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.deliver-card {
-		min-height: 560px;
-		min-width: 0;
-	}
-
-	.deliver-card-text,
-	.deliver-card-text p {
-		font-size: var(--text-md);
-	}
-}
-
-@media (max-width: 767px) {
-	.deliver-card {
-		min-height: 440px;
-		padding: var(--space-6);
-	}
-
-	.deliver-card h3 {
-		font-size: var(--text-3xl);
-		overflow-wrap: break-word;
-	}
 }
 
 /* Three capability cards. */

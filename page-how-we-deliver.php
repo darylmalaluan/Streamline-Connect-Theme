@@ -43,31 +43,21 @@ get_header();
 			</div>
 		</div>
 	</section>
-	<!-- Stages: design through to support, alternating the photograph side. -->
-	<section class="section deliver-rows" aria-label="<?php esc_attr_e( 'How we deliver', 'streamlineconnect' ); ?>">
+	<!-- Stages: six icon cards, from design through to support. -->
+	<section class="section" aria-label="<?php esc_attr_e( 'How we deliver', 'streamlineconnect' ); ?>">
 		<div class="wrap">
-			<?php foreach ( slc_deliver_stages() as $index => $stage ) : ?>
-				<article class="deliver-row<?php echo ( 1 === $index % 2 ) ? ' deliver-row--reverse' : ''; ?>" data-reveal="fade">
-					<?php
-					echo slc_picture(
-						array(
-							'field'  => $stage['image'],
-							'file'   => $stage['file'],
-							'width'  => 892,
-							'height' => 596,
-							'alt'    => $stage['alt'],
-							'class'  => 'deliver-row-photo',
-						)
-					);
-					?>
-					<div class="deliver-row-copy">
-						<?php slc_icon( $stage['icon'], 'stage-icon' ); ?>
-						<p class="deliver-kicker"><?php echo esc_html( $stage['index'] ); ?></p>
+			<ul class="deliver-cards">
+				<?php foreach ( slc_deliver_stages() as $index => $stage ) : ?>
+					<li class="deliver-card" data-reveal style="--i:<?php echo esc_attr( (string) min( 3, (int) $index ) ); ?>">
+						<div class="deliver-card-mark">
+							<?php slc_icon( $stage['icon'], 'stage-icon' ); ?>
+							<p class="deliver-index"><?php echo esc_html( $stage['index'] ); ?></p>
+						</div>
 						<h2><?php echo esc_html( $stage['title'] ); ?></h2>
-						<div class="deliver-row-text"><?php echo $stage['text']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					</div>
-				</article>
-			<?php endforeach; ?>
+						<div class="deliver-card-text"><?php echo $stage['text']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	</section>
 </main>

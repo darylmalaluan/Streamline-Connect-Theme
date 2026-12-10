@@ -1,31 +1,23 @@
-<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="01 Elements">
-
-
 <g id="Icon / Stage / Support">
-<g id="tools (Flaticon 2065403)" clip-path="url(#clip0_43_77)">
+<g id="tools (Flaticon 2065403)">
 <g id="Group">
 <g id="Group_2">
-<path id="Vector" d="M29.9662 18.0338L25.9886 22.0112" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+<path id="Vector" d="M49.9437 30.0563L43.3145 36.6854" stroke-width="3" stroke-miterlimit="10" stroke="#F57F27"/>
 </g>
 <g id="Group_3">
 <g id="Clip path group">
-<mask id="mask0_43_77" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
-<g id="CP">
-<path id="Vector_2" d="M0 3.8147e-06H48V48H0V3.8147e-06Z" fill="white"/>
-</g>
-</mask>
-<g mask="url(#mask0_43_77)">
+<g>
 <g id="Group_4">
 <g id="Group_5">
-<path id="Vector_3" d="M36.1901 40.1675L40.1675 36.19L45.7684 41.7909C47.2585 38.657 46.7389 34.8065 44.145 32.2126C41.5511 29.6186 37.7005 29.0991 34.5667 30.5892L17.4108 13.4333C18.9009 10.2994 18.3814 6.44893 15.7874 3.85505C13.1935 1.26109 9.34296 0.741525 6.20909 2.23168L11.8099 7.83249L7.83256 11.81L2.23156 6.20912C0.741588 9.34299 1.26106 13.1935 3.85502 15.7875C6.44899 18.3814 10.2995 18.9009 13.4334 17.4108L30.5891 34.5666C29.0991 37.7006 29.6186 41.551 32.2125 44.145C34.8065 46.7389 38.657 47.2585 41.7909 45.7683L36.1901 40.1675Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+<path id="Vector_3" d="M60.3168 66.9459L66.9458 60.3166L76.2807 69.6515C78.7641 64.4284 77.8982 58.0109 73.575 53.6876C69.2518 49.3643 62.8341 48.4985 57.6111 50.982L29.018 22.3888C31.5014 17.1657 30.6357 10.7482 26.3124 6.42509C21.9891 2.1018 15.5716 1.23587 10.3485 3.71946L19.6832 13.0541L13.0543 19.6834L3.71926 10.3485C1.23598 15.5717 2.10176 21.9892 6.42504 26.3124C10.7483 30.6357 17.1658 31.5015 22.3889 29.0181L50.9819 57.611C48.4985 62.8343 49.3643 69.2516 53.6875 73.5749C58.0108 77.8982 64.4283 78.7641 69.6514 76.2806L60.3168 66.9459Z" stroke-width="3" stroke-miterlimit="10" stroke="#F57F27"/>
 </g>
 <g id="Group_6">
-<path id="Vector_4" d="M31.955 20.0225L27.9775 16.045L42.0351 1.98746L46.0125 5.96499L31.955 20.0225Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+<path id="Vector_4" d="M53.2583 33.3708L46.6293 26.7416L70.0585 3.31241L76.6876 9.94163L53.2583 33.3708Z" stroke-width="3" stroke-miterlimit="10" stroke="#F57F27"/>
 </g>
 <g id="Group_7">
-<path id="Vector_5" d="M22.0113 25.9888L16.0451 31.955M16.0451 31.955L15.0507 38.9156L7.09568 42.893L5.10706 40.9043L9.08449 32.9493L16.0451 31.955Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+<path id="Vector_5" d="M36.6855 43.3146L26.7417 53.2583M26.7417 53.2583L25.0845 64.8593L11.8261 71.4883L8.51172 68.1738L15.1408 54.9155L26.7417 53.2583Z" stroke-width="3" stroke-miterlimit="10" stroke="#F57F27"/>
 </g>
 </g>
 </g>
@@ -35,9 +27,4 @@
 </g>
 </g>
 </g>
-<defs>
-<clipPath id="clip0_43_77">
-<rect width="48" height="48" fill="white"/>
-</clipPath>
-</defs>
 </svg>
