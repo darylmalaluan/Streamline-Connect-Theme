@@ -125,7 +125,7 @@ Available across a range of facility configurations, ZER provides a practical of
 
 Customers can inspect their solution and participate in Factory Acceptance Testing before shipment. Once tested, Streamline can coordinate transport, installation and commissioning at site where required.' );
 	$add( 'text', 'modular_embleton_link', 'Link label', 'See how we manufacture and deliver' );
-	$add( 'text', 'modular_embleton_url', 'Link', '#how_we_deliver', 'basic', 'Path or full URL.' );
+	$add( 'text', 'modular_embleton_url', 'Link', '/about/how-we-deliver/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular projects' );
 	$add( 'wysiwyg', 'modular_projects_heading', 'Heading', 'Modular projects', 'inline' );

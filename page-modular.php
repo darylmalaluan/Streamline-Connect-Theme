@@ -129,7 +129,7 @@ Available across a range of facility configurations, ZER provides a practical of
 				<div><?php echo slc_rich( 'modular_embleton_text', __( 'Our modular infrastructure is manufactured, fitted out and integrated at our Embleton facility in Western Australia. Completing more work in a controlled environment improves quality, reduces site activity and allows systems to be tested before deployment.
 
 Customers can inspect their solution and participate in Factory Acceptance Testing before shipment. Once tested, Streamline can coordinate transport, installation and commissioning at site where required.', 'streamlineconnect' ) ); ?></div>
-				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'modular_embleton_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'modular_embleton_link', __( 'See how we manufacture and deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
+				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'modular_embleton_url', slc_url( '/about/how-we-deliver/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_embleton_link', __( 'See how we manufacture and deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
 			</div>
 		</div>
 	</section>

@@ -352,7 +352,7 @@ function slc_leadership_link_defaults() {
 			'kicker' => __( 'How We Deliver', 'streamlineconnect' ),
 			'title'  => __( 'See how our capabilities come together<br>in project delivery', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
-			'url'    => '/home/#how_we_deliver',
+			'url'    => '/about/how-we-deliver/',
 			'file'   => 'images/about/explore-3.png',
 			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
 		),

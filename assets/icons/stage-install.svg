@@ -1,0 +1,68 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="01 Elements">
+
+
+<g id="Icon / Stage / Install">
+<g id="crane (Flaticon 3501202)" clip-path="url(#clip0_43_77)">
+<g id="Group">
+<g id="Group_2">
+<g id="Clip path group">
+<mask id="mask0_43_77" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+<g id="CP">
+<path id="Vector" d="M0 3.8147e-06H48V48H0V3.8147e-06Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_43_77)">
+<g id="Group_3">
+<g id="Group_4">
+<path id="Vector_2" d="M0 1.5H48" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+<path id="Vector_3" d="M18 12H12V1.5H18V12Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+<path id="Vector_4" d="M30 12H36V1.5H30V12Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Group_5">
+<path id="Vector_5" d="M39 21.75H9L6 12H42L39 21.75Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+<path id="Vector_6" d="M33 27.75H15V21.75H33V27.75Z" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+<g id="Group_6">
+<g id="Clip path group_2">
+<mask id="mask1_43_77" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+<g id="CP_2">
+<path id="Vector_7" d="M0 3.8147e-06H48V48H0V3.8147e-06Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask1_43_77)">
+<g id="Group_7">
+<g id="Group_8">
+<path id="Vector_8" d="M24 27.75V33.9C27.4791 33.9 30.3 36.7209 30.3 40.2C30.3 43.6791 27.4791 46.5 24 46.5C20.5209 46.5 17.7 43.6791 17.7 40.2" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+<g id="Group_9">
+<path id="Vector_9" d="M13.5 21.75L16.5 12" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+<g id="Group_10">
+<path id="Vector_10" d="M19.5 21.75L22.5 12" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+<g id="Group_11">
+<path id="Vector_11" d="M25.5 21.75L28.5 12" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+<g id="Group_12">
+<path id="Vector_12" d="M31.5 21.75L34.5 12" stroke-width="2" stroke-miterlimit="10" stroke="#F57F27"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_43_77">
+<rect width="48" height="48" fill="white"/>
+</clipPath>
+</defs>
+</svg>

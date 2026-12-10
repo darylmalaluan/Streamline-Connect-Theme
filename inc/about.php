@@ -250,7 +250,7 @@ function slc_about_explore_defaults() {
 			'title'  => __( 'From planning through<br>to delivery', 'streamlineconnect' ),
 			'text'   => __( 'See how we bring together design, construction, manufacturing, installation and commissioning, with the flexibility to deliver a defined scope or help develop the solution.', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
-			'url'    => '/home/#how_we_deliver',
+			'url'    => '/about/how-we-deliver/',
 			'file'   => 'images/about/explore-3.png',
 			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
 		),

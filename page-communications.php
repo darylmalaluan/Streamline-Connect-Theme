@@ -117,7 +117,7 @@ get_header();
 				<div class="comms-remote-text"><?php echo slc_rich( 'comms_remote_body', __( 'Streamline delivers infrastructure across metropolitan, regional and remote Australia, from capital cities and regional centres to traditional communities and some of the country\'s most remote operating environments.
 
 Our extensive remote experience means we understand the additional challenges that distance, access, logistics and limited local resources can bring. Wherever the project is located, we bring the people, equipment and practical delivery experience needed to work safely and effectively in the conditions on the ground.', 'streamlineconnect' ) ); ?></div>
-				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'comms_remote_url', '#how_we_deliver' ) ); ?>"><?php echo esc_html( slc_plain( 'comms_remote_link', __( 'See how we deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
+				<a class="text-link text-link--light" href="<?php echo esc_url( slc_href( 'comms_remote_url', slc_url( '/about/how-we-deliver/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'comms_remote_link', __( 'See how we deliver', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
 			</div>
 		</div>
 	</section>

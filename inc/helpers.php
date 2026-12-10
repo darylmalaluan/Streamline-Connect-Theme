@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * The page whose fields feed the current view.
  *
- * A project, the About page, the Capabilities page, Our Story, Communications, Facilities, Data Rooms, Modular Infrastructure, or Leadership reads its own fields. Every other view reads the home page.
+ * A designed page reads its own fields. Every other view reads the home page.
  *
  * @return int
  */
@@ -73,6 +73,14 @@ function slc_context_id() {
 	}
 
 	if ( $queried && function_exists( 'slc_is_projects_page' ) && slc_is_projects_page( $queried ) ) {
+		return $queried;
+	}
+
+	if ( $queried && function_exists( 'slc_is_locations_page' ) && slc_is_locations_page( $queried ) ) {
+		return $queried;
+	}
+
+	if ( $queried && function_exists( 'slc_is_deliver_page' ) && slc_is_deliver_page( $queried ) ) {
 		return $queried;
 	}
 
@@ -381,6 +389,30 @@ function slc_attachment_id( $value ) {
 	}
 
 	return (int) $value;
+}
+
+/**
+ * Build the attachment sizes for a theme photograph that was imported without metadata.
+ *
+ * @param int $id Attachment id.
+ */
+function slc_generate_theme_image_meta( $id ) {
+	$id   = (int) $id;
+	$file = $id ? get_attached_file( $id ) : '';
+	if ( ! is_string( $file ) || '' === $file || ! file_exists( $file ) ) {
+		return;
+	}
+
+	$meta = wp_get_attachment_metadata( $id );
+	if ( is_array( $meta ) && ! empty( $meta['width'] ) ) {
+		return;
+	}
+
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$generated = wp_generate_attachment_metadata( $id, $file );
+	if ( is_array( $generated ) && $generated ) {
+		wp_update_attachment_metadata( $id, $generated );
+	}
 }
 
 /**

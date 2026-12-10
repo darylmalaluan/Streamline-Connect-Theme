@@ -444,6 +444,17 @@ function slc_about_menu() {
 					),
 				),
 			),
+			array(
+				'title'   => __( 'How We Deliver', 'streamlineconnect' ),
+				'url'     => slc_url( '/about/how-we-deliver/' ),
+				'summary' => __( 'See how we bring together design, construction, manufacturing, installation and commissioning, with the flexibility to deliver a defined scope or help develop the solution.', 'streamlineconnect' ),
+				'links'   => array(
+					array(
+						'label' => __( 'See how we deliver', 'streamlineconnect' ),
+						'url'   => slc_url( '/about/how-we-deliver/' ),
+					),
+				),
+			),
 		),
 	);
 }
@@ -460,6 +471,25 @@ function slc_nav_menus() {
 		'about'        => slc_about_menu(),
 	);
 }
+
+/**
+ * The About menu column is back. Point its saved link at the page, not the old section name.
+ */
+function slc_point_about_menu_deliver() {
+	if ( '1' === get_option( 'slc_about_menu_deliver' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	if ( ! $settings ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $settings, 'menu_about_3_title', 'How we deliver', 'How We Deliver' );
+	slc_replace_saved_copy( $settings, 'menu_about_3_link_1', 'The delivery model', 'See how we deliver' );
+	update_option( 'slc_about_menu_deliver', '1', false );
+}
+add_action( 'acf/init', 'slc_point_about_menu_deliver', 47 );
 
 /**
  * One mega menu panel. A static panel stays in the page flow on the Products index.
@@ -1115,7 +1145,7 @@ function slc_footer_columns() {
 				),
 				array(
 					'label' => __( 'How we deliver', 'streamlineconnect' ),
-					'url'   => slc_url( '/home/#how_we_deliver' ),
+					'url'   => slc_url( '/about/how-we-deliver/' ),
 				),
 				array(
 					'label' => __( 'Industries', 'streamlineconnect' ),

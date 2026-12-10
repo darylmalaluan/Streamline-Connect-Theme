@@ -80,6 +80,15 @@ if ( function_exists( 'slc_is_leadership_page' ) && slc_is_leadership_page() ) {
 	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
 }
 
+if ( function_exists( 'slc_is_deliver_page' ) && slc_is_deliver_page() ) {
+	$slc_enquiry_heading_field = 'deliver_enquiry_heading';
+	$slc_enquiry_heading       = __( 'Discuss your project', 'streamlineconnect' );
+	$slc_enquiry_body_field    = 'deliver_enquiry_body';
+	$slc_enquiry_body          = __( 'Tell us what you’re planning, where the site is and the programme you’re working on.', 'streamlineconnect' );
+	$slc_enquiry_label_field   = 'deliver_enquiry_label';
+	$slc_enquiry_label         = __( 'Discuss your project', 'streamlineconnect' );
+}
+
 if ( function_exists( 'slc_is_power_page' ) && slc_is_power_page() ) {
 	$slc_enquiry_heading_field = 'power_enquiry_heading';
 	$slc_enquiry_heading       = __( 'Discuss your power project', 'streamlineconnect' );
@@ -179,6 +188,9 @@ if ( ( function_exists( 'slc_is_projects_page' ) && slc_is_projects_page() ) || 
 						<li><a<?php echo slc_attr_html( 'footer_phone' ); ?> href="tel:<?php echo esc_attr( $slc_footer_tel ); ?>"><?php echo esc_html( $slc_footer_phone ); ?></a></li>
 					<?php endif; ?>
 					<li<?php echo slc_attr_html( 'footer_location' ); ?>><?php echo esc_html( slc_plain( 'footer_location', __( 'Perth, Western Australia', 'streamlineconnect' ) ) ); ?></li>
+					<?php if ( slc_link_is_live( slc_url( '/contact/locations/' ) ) ) : ?>
+						<li><a href="<?php echo esc_url( slc_url( '/contact/locations/' ) ); ?>"><?php esc_html_e( 'Locations', 'streamlineconnect' ); ?></a></li>
+					<?php endif; ?>
 				</ul>
 			</div>
 		</div>

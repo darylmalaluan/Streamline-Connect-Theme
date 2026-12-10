@@ -114,7 +114,7 @@ function slc_communications_field_catalog() {
 
 Our extensive remote experience means we understand the additional challenges that distance, access, logistics and limited local resources can bring. Wherever the project is located, we bring the people, equipment and practical delivery experience needed to work safely and effectively in the conditions on the ground.' );
 	$add( 'text', 'comms_remote_link', 'Link label', 'See how we deliver' );
-	$add( 'text', 'comms_remote_url', 'Link', '#how_we_deliver', 'basic', 'Path or full URL.' );
+	$add( 'text', 'comms_remote_url', 'Link', '/about/how-we-deliver/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Comms enquiry' );
 	$add( 'wysiwyg', 'comms_enquiry_heading', 'Heading', 'Discuss your communications project', 'inline' );
@@ -386,7 +386,7 @@ function slc_apply_communications_wip_frame() {
 
 	$remote = (string) get_post_meta( $id, 'comms_remote_url', true );
 	if ( '/capabilities/' === $remote || '/capabilities' === untrailingslashit( $remote ) || ( '' !== $remote && substr( untrailingslashit( $remote ), -13 ) === '/capabilities' ) ) {
-		update_field( 'comms_remote_url', '#how_we_deliver', $id );
+		update_field( 'comms_remote_url', '/about/how-we-deliver/', $id );
 	}
 
 	$sunrise = (int) slc_import_theme_asset( 'images/communications/panel-3.jpg', 'Communications, mine site at sunrise' );

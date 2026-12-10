@@ -1,0 +1,178 @@
+/* Locations page. Shared header, footer, hero, and buttons stay in theme.css. */
+
+/* Locations hero. The photograph fills an 800px frame under the header. */
+.locations-hero.hero {
+	height: calc(800px - var(--header));
+	min-height: 0;
+}
+
+@media (max-width: 1439px) {
+	.locations-hero.hero {
+		height: auto;
+		min-height: calc(800px - var(--header));
+	}
+}
+
+@media (max-width: 767px) {
+	.locations-hero.hero {
+		min-height: 520px;
+	}
+}
+
+/* Flat navy scrim from the Locations frame. */
+.locations-hero .hero-scrim {
+	background: rgb(17 16 54 / 50%);
+}
+
+/* Yard photograph. The frame keeps the ute and the rooms. */
+.locations-hero .hero-photo {
+	object-position: center 58%;
+}
+
+/* Uppercase breadcrumb. */
+.locations-crumb {
+	align-items: center;
+	color: var(--white);
+	display: flex;
+	font-size: var(--text-xs);
+	gap: var(--space-3);
+	line-height: var(--leading-tight);
+	text-transform: uppercase;
+}
+
+.locations-crumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.locations-crumb a:hover,
+.locations-crumb a:focus-visible {
+	color: var(--white);
+}
+
+.locations-crumb [aria-hidden="true"] {
+	color: var(--navy-200);
+}
+
+/* Headline column. The frame measures this at 920px. */
+.locations-hero .hero-text {
+	max-width: 920px;
+}
+
+.locations-hero h1 {
+	font-size: var(--text-display-sm);
+	line-height: var(--leading-none);
+}
+
+.locations-hero .hero-intro,
+.locations-hero .hero-intro p {
+	font-size: var(--text-lg);
+	margin-top: var(--space-8);
+	max-width: none;
+}
+
+/* Three location cards. */
+.location-cards {
+	align-items: stretch;
+	display: grid;
+	gap: var(--space-6);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+@media (max-width: 1023px) {
+	.location-cards {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* One location card. */
+.location-card {
+	background: var(--white);
+	border: var(--border-width) solid var(--line);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+	justify-content: space-between;
+	min-height: 100%;
+	padding: var(--space-12);
+}
+
+@media (max-width: 767px) {
+	.location-card {
+		padding: var(--space-6);
+	}
+}
+
+.location-card:has(.text-link):hover,
+.location-card:has(.text-link):focus-within {
+	border-color: var(--orange-500);
+}
+
+/* Title, place, and contact lines. */
+.location-card-copy {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.location-card h2 {
+	color: var(--navy-900);
+	font-family: var(--font-display);
+	font-size: 32px;
+	font-weight: var(--weight-semibold);
+	line-height: var(--leading-snug);
+	margin: 0;
+}
+
+/* Place name or street address. */
+.location-place,
+.location-place p {
+	color: var(--navy-900);
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+	line-height: var(--leading-body);
+	margin: 0;
+}
+
+/* Phone or email line. The label is grey and the value is navy. */
+.location-line {
+	color: var(--navy-900);
+	font-size: var(--text-md);
+	line-height: var(--leading-body);
+	margin: 0;
+}
+
+.location-line span {
+	color: var(--grey-700);
+}
+
+.location-line a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.location-line a:hover,
+.location-line a:focus-visible {
+	color: var(--orange-500);
+}
+
+/* Card body. */
+.location-text,
+.location-text p {
+	color: var(--grey-700);
+	font-size: var(--text-md);
+	font-weight: var(--weight-regular);
+	line-height: var(--leading-body);
+	margin: 0;
+}
+
+.location-text p + p {
+	margin-top: var(--space-4);
+}
+
+.location-card .text-link {
+	margin-top: auto;
+}

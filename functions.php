@@ -26,6 +26,8 @@ require get_template_directory() . '/inc/power.php';
 require get_template_directory() . '/inc/privacy.php';
 require get_template_directory() . '/inc/terms.php';
 require get_template_directory() . '/inc/projects.php';
+require get_template_directory() . '/inc/locations.php';
+require get_template_directory() . '/inc/deliver.php';
 require get_template_directory() . '/inc/acf-fields.php';
 
 /**
@@ -479,6 +481,26 @@ function slc_assets() {
 		);
 	}
 
+	if ( is_page( 'locations' ) || is_page_template( 'page-locations.php' ) ) {
+		$locations_css = get_theme_file_path( 'assets/css/locations.css' );
+		wp_enqueue_style(
+			'slc-locations',
+			get_theme_file_uri( 'assets/css/locations.css' ),
+			array( 'slc-theme' ),
+			file_exists( $locations_css ) ? (string) filemtime( $locations_css ) : '1.0.0'
+		);
+	}
+
+	if ( is_page( 'how-we-deliver' ) || is_page_template( 'page-how-we-deliver.php' ) ) {
+		$deliver_css = get_theme_file_path( 'assets/css/deliver.css' );
+		wp_enqueue_style(
+			'slc-deliver',
+			get_theme_file_uri( 'assets/css/deliver.css' ),
+			array( 'slc-theme' ),
+			file_exists( $deliver_css ) ? (string) filemtime( $deliver_css ) : '1.0.0'
+		);
+	}
+
 	if ( is_page( 'leadership' ) || is_page_template( 'page-leadership.php' ) ) {
 		$leadership_css = get_theme_file_path( 'assets/css/leadership.css' );
 		$leadership_js  = get_theme_file_path( 'assets/js/leadership.js' );
@@ -646,8 +668,8 @@ add_action( 'init', 'slc_create_pages', 20 );
 add_action( 'init', 'slc_retire_how_we_deliver_page', 26 );
 
 /**
- * The WIP board has no How we deliver page. Move it to the trash once,
- * and send saved links to the Home section.
+ * The old How We Deliver stub was removed once. The published page uses
+ * page-how-we-deliver.php and must stay. Leave slc_how_we_deliver_page at removed.
  */
 function slc_retire_how_we_deliver_page() {
 	if ( 'removed' === get_option( 'slc_how_we_deliver_page' ) ) {
@@ -655,6 +677,11 @@ function slc_retire_how_we_deliver_page() {
 	}
 
 	$page = get_page_by_path( 'about/how-we-deliver' );
+	if ( $page instanceof WP_Post && 'page-how-we-deliver.php' === get_page_template_slug( $page->ID ) ) {
+		update_option( 'slc_how_we_deliver_page', 'removed', false );
+		return;
+	}
+
 	if ( ! $page instanceof WP_Post ) {
 		$page = get_page_by_path( 'how-we-deliver' );
 	}

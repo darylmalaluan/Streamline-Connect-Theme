@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '69';
+	$version  = '71';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -50,9 +50,11 @@ function slc_register_fields() {
 	$terms    = acf_get_field_group( 'group_slc_terms' );
 	$projects = acf_get_field_group( 'group_slc_projects' );
 	$global   = acf_get_field_group( 'group_slc_global_sections' );
-	$taxonomy = function_exists( 'acf_get_taxonomy' ) ? acf_get_taxonomy( 'taxonomy_slc_project_category' ) : array();
-	$taxonomy = is_array( $taxonomy ) ? $taxonomy : array();
-	if ( get_option( 'slc_field_group_version' ) === $version && ! empty( $existing['ID'] ) && ! empty( $settings['ID'] ) && ! empty( $case['ID'] ) && ! empty( $about['ID'] ) && ! empty( $caps['ID'] ) && ! empty( $story['ID'] ) && ! empty( $comms['ID'] ) && ! empty( $facility['ID'] ) && ! empty( $rooms['ID'] ) && ! empty( $modular['ID'] ) && ! empty( $leaders['ID'] ) && ! empty( $contact['ID'] ) && ! empty( $power['ID'] ) && ! empty( $privacy['ID'] ) && ! empty( $terms['ID'] ) && ! empty( $projects['ID'] ) && ! empty( $global['ID'] ) && ! empty( $taxonomy['ID'] ) ) {
+	$taxonomy  = function_exists( 'acf_get_taxonomy' ) ? acf_get_taxonomy( 'taxonomy_slc_project_category' ) : array();
+	$taxonomy  = is_array( $taxonomy ) ? $taxonomy : array();
+	$locations = acf_get_field_group( 'group_slc_locations' );
+	$deliver   = acf_get_field_group( 'group_slc_deliver' );
+	if ( get_option( 'slc_field_group_version' ) === $version && ! empty( $existing['ID'] ) && ! empty( $settings['ID'] ) && ! empty( $case['ID'] ) && ! empty( $about['ID'] ) && ! empty( $caps['ID'] ) && ! empty( $story['ID'] ) && ! empty( $comms['ID'] ) && ! empty( $facility['ID'] ) && ! empty( $rooms['ID'] ) && ! empty( $modular['ID'] ) && ! empty( $leaders['ID'] ) && ! empty( $contact['ID'] ) && ! empty( $power['ID'] ) && ! empty( $privacy['ID'] ) && ! empty( $terms['ID'] ) && ! empty( $projects['ID'] ) && ! empty( $global['ID'] ) && ! empty( $taxonomy['ID'] ) && ! empty( $locations['ID'] ) && ! empty( $deliver['ID'] ) ) {
 		return;
 	}
 
@@ -157,6 +159,18 @@ function slc_register_fields() {
 		$global_group['ID'] = (int) $global['ID'];
 	}
 	slc_import_field_group( $global_group );
+
+	$locations_group = slc_locations_field_group();
+	if ( ! empty( $locations['ID'] ) ) {
+		$locations_group['ID'] = (int) $locations['ID'];
+	}
+	slc_import_field_group( $locations_group );
+
+	$deliver_group = slc_deliver_field_group();
+	if ( ! empty( $deliver['ID'] ) ) {
+		$deliver_group['ID'] = (int) $deliver['ID'];
+	}
+	slc_import_field_group( $deliver_group );
 
 	update_option( 'slc_field_group_version', $version, false );
 }
@@ -604,7 +618,7 @@ function slc_field_catalog() {
 	$add( 'wysiwyg', 'built_heading', 'Heading', 'Built here.<br>Delivered with confidence.', 'inline' );
 	$add( 'wysiwyg', 'built_body', 'Body', 'We manufacture, integrate and test modular critical infrastructure before it leaves our facility. Customers can inspect their products and participate in Factory Acceptance Testing, providing confidence that the solution is ready for deployment before it ships to site.' );
 	$add( 'text', 'built_link_label', 'Link label', 'See how we manufacture and deliver.' );
-	$add( 'text', 'built_link_url', 'Link', '/capabilities/modular-infrastructure/#factory_manufacturing', 'basic', true );
+	$add( 'text', 'built_link_url', 'Link', '/about/how-we-deliver/', 'basic', true );
 	$add( 'image', 'built_image', 'Photograph' );
 	$add( 'text', 'built_image_alt', 'Photograph description', 'Fabrication bay at the Embleton factory, with a welder at work.' );
 	foreach ( slc_products() as $product ) {
@@ -689,6 +703,14 @@ function slc_field_catalog() {
 
 	if ( function_exists( 'slc_projects_field_catalog' ) ) {
 		$items = array_merge( $items, slc_projects_field_catalog() );
+	}
+
+	if ( function_exists( 'slc_locations_field_catalog' ) ) {
+		$items = array_merge( $items, slc_locations_field_catalog() );
+	}
+
+	if ( function_exists( 'slc_deliver_field_catalog' ) ) {
+		$items = array_merge( $items, slc_deliver_field_catalog() );
 	}
 
 	return $items;
@@ -794,6 +816,62 @@ function slc_story_field_group() {
 					'param'    => 'page_template',
 					'operator' => '==',
 					'value'    => 'page-our-story.php',
+				),
+			),
+		),
+		'hide_on_screen'        => array( 'the_content', 'excerpt', 'discussion', 'comments', 'revisions', 'author', 'format', 'featured_image', 'categories', 'tags', 'send-trackbacks' ),
+		'position'              => 'acf_after_title',
+		'style'                 => 'default',
+		'label_placement'       => 'top',
+		'instruction_placement' => 'label',
+		'active'                => true,
+	);
+}
+
+/**
+ * Locations page fields.
+ *
+ * @return array<string, mixed>
+ */
+function slc_locations_field_group() {
+	return array(
+		'key'                   => 'group_slc_locations',
+		'title'                 => 'Locations',
+		'fields'                => slc_collect_fields( 'locations' ),
+		'location'              => array(
+			array(
+				array(
+					'param'    => 'page_template',
+					'operator' => '==',
+					'value'    => 'page-locations.php',
+				),
+			),
+		),
+		'hide_on_screen'        => array( 'the_content', 'excerpt', 'discussion', 'comments', 'revisions', 'author', 'format', 'featured_image', 'categories', 'tags', 'send-trackbacks' ),
+		'position'              => 'acf_after_title',
+		'style'                 => 'default',
+		'label_placement'       => 'top',
+		'instruction_placement' => 'label',
+		'active'                => true,
+	);
+}
+
+/**
+ * How We Deliver page fields.
+ *
+ * @return array<string, mixed>
+ */
+function slc_deliver_field_group() {
+	return array(
+		'key'                   => 'group_slc_deliver',
+		'title'                 => 'How We Deliver',
+		'fields'                => slc_collect_fields( 'deliver' ),
+		'location'              => array(
+			array(
+				array(
+					'param'    => 'page_template',
+					'operator' => '==',
+					'value'    => 'page-how-we-deliver.php',
 				),
 			),
 		),
