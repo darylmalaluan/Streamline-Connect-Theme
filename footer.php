@@ -181,9 +181,12 @@ if ( ( function_exists( 'slc_is_projects_page' ) && slc_is_projects_page() ) || 
 					?>
 					<li><a<?php echo slc_attr_html( 'footer_email' ); ?> href="mailto:<?php echo esc_attr( $slc_footer_email ); ?>"><?php echo $slc_footer_email_label; ?></a></li>
 					<?php
-					$slc_footer_phone = slc_plain( 'footer_phone', '+61 8 0000 0000' );
+					$slc_footer_phone = slc_plain( 'footer_phone', '(08) 9303 9039' );
 					if ( '' !== $slc_footer_phone ) :
 						$slc_footer_tel = preg_replace( '/[^0-9+]/', '', $slc_footer_phone );
+						if ( is_string( $slc_footer_tel ) && 0 === strpos( $slc_footer_tel, '0' ) ) {
+							$slc_footer_tel = '+61' . substr( $slc_footer_tel, 1 );
+						}
 						?>
 						<li><a<?php echo slc_attr_html( 'footer_phone' ); ?> href="tel:<?php echo esc_attr( $slc_footer_tel ); ?>"><?php echo esc_html( $slc_footer_phone ); ?></a></li>
 					<?php endif; ?>

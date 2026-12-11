@@ -32,7 +32,7 @@ function slc_register_fields() {
 		return;
 	}
 
-	$version  = '73';
+	$version  = '74';
 	$existing = acf_get_field_group( 'group_slc_front_page' );
 	$settings = acf_get_field_group( 'group_slc_theme_settings' );
 	$case     = acf_get_field_group( 'group_slc_case_study' );
@@ -639,7 +639,7 @@ function slc_field_catalog() {
 	$add( 'image', 'iso_45001', 'ISO 45001 mark', '', 'basic', false, 'theme' );
 	$add( 'image', 'iso_14001', 'ISO 14001 mark', '', 'basic', false, 'theme' );
 	$add( 'text', 'footer_email', 'Email', 'hello@streamlineconnect.com.au', 'basic', false, 'theme' );
-	$add( 'text', 'footer_phone', 'Phone', '+61 8 0000 0000', 'basic', false, 'theme', 'Placeholder number from the WIP footer.' );
+	$add( 'text', 'footer_phone', 'Phone', '(08) 9303 9039', 'basic', false, 'theme', 'Head office number shown in the footer.' );
 	$add( 'text', 'footer_licence', 'Contractor licence', 'Electrical Contractors License', 'basic', false, 'theme' );
 	$add( 'text', 'footer_licence_number', 'Licence number', 'EC014858', 'basic', false, 'theme' );
 	$add( 'text', 'footer_location', 'Location', 'Perth, Western Australia', 'basic', false, 'theme' );
@@ -1617,7 +1617,7 @@ function slc_refresh_wip_text() {
 	}
 
 	if ( $settings ) {
-		slc_replace_saved_copy( $settings, 'footer_phone', '', '+61 8 0000 0000' );
+		slc_replace_saved_copy( $settings, 'footer_phone', '', '(08) 9303 9039' );
 		slc_replace_saved_copy( $settings, 'footer_licence', '', 'Electrical Contractors License' );
 		slc_replace_saved_copy( $settings, 'footer_licence_number', '', 'EC014858' );
 	}
@@ -1625,6 +1625,27 @@ function slc_refresh_wip_text() {
 	update_option( 'slc_wip_text_copy', '1', false );
 }
 add_action( 'acf/init', 'slc_refresh_wip_text', 70 );
+
+/**
+ * Show the head office number in the footer.
+ *
+ * The saved number is replaced only while it is still the placeholder.
+ * An empty field keeps using the theme fallback. Runs once.
+ */
+function slc_apply_footer_phone() {
+	if ( '1' === get_option( 'slc_footer_phone_office' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_settings_post_id' ) ) {
+		return;
+	}
+
+	$settings = slc_settings_post_id();
+	if ( ! $settings ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $settings, 'footer_phone', '+61 8 0000 0000', '(08) 9303 9039' );
+	update_option( 'slc_footer_phone_office', '1', false );
+}
+add_action( 'acf/init', 'slc_apply_footer_phone', 71 );
 
 /**
  * How We Deliver and Why Streamline are read from Global Sections.
