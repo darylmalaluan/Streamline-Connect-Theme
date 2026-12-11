@@ -159,3 +159,47 @@
 	line-height: var(--leading-body);
 	margin: 0;
 }
+
+/* Equipped to deliver: copy beside the photograph. */
+.equipped-layout {
+	align-items: center;
+	display: grid;
+	gap: var(--space-16);
+	grid-template-columns: minmax(0, 616px) minmax(0, 1fr);
+}
+
+@media (max-width: 1023px) {
+	.equipped-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Heading and body on the navy band. */
+.equipped-copy {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/* Supporting paragraph. */
+.equipped-copy > div,
+.equipped-copy > div p {
+	color: var(--white);
+	font-size: var(--text-lg);
+	line-height: var(--leading-body);
+	margin: 0;
+}
+
+/* Road train frame. The photograph fades in place inside it. */
+.equipped-photo-frame {
+	min-width: 0;
+}
+
+/* Road train beside the copy. */
+.equipped-photo {
+	aspect-ratio: 1361 / 644;
+	height: auto;
+	min-width: 0;
+	object-fit: cover;
+	width: 100%;
+}

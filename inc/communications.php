@@ -14,6 +14,7 @@ add_action( 'acf/init', 'slc_seed_communications_images', 40 );
 add_action( 'acf/init', 'slc_seed_communications_panels', 41 );
 add_action( 'acf/init', 'slc_apply_communications_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_communications_r07', 44 );
+add_action( 'acf/init', 'slc_apply_communications_facilities', 45 );
 
 /**
  * The Communications page, under Capabilities.
@@ -212,7 +213,7 @@ Solutions can incorporate mains supply, DC systems, UPS, battery storage, standb
 			'anchor' => 'communications_facilities',
 			'text'   => __( 'Streamline delivers Communication Equipment Rooms, shelters, network hubs and other facilities that house and support critical communications equipment. Facilities can incorporate power, cooling, fire, security and monitoring systems, integrated and tested before deployment.', 'streamlineconnect' ),
 			'link'   => __( 'Discuss your communications facility project', 'streamlineconnect' ),
-			'file'   => 'images/communications/panel-4.png',
+			'file'   => 'images/communications/facilities-room.jpg',
 			'alt'    => __( 'A green communications equipment room on a remote site.', 'streamlineconnect' ),
 		),
 	);
@@ -263,7 +264,7 @@ function slc_seed_communications_images() {
 		'comms_service_2_image'   => array( 'images/communications/wireless-truck.jpg', 'Communications, truck and lattice tower' ),
 		'comms_service_3_image'   => array( 'images/communications/power.jpg', 'Communications, solar power' ),
 		'comms_service_4_image'   => array( 'images/communications/installation.jpg', 'Communications, equipment racks' ),
-		'comms_service_5_image'   => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
+		'comms_service_5_image'   => array( 'images/communications/facilities-room.jpg', 'Communications, equipment room' ),
 		'comms_remote_image'      => array( 'images/communications/remote-river.png', 'Communications, ute and trailer at a river crossing' ),
 	);
 
@@ -303,7 +304,7 @@ function slc_seed_communications_panels() {
 		'comms_service_2_image' => array( 'images/communications/wireless-truck.jpg', 'Communications, truck and lattice tower' ),
 		'comms_service_3_image' => array( 'images/communications/power.jpg', 'Communications, solar power' ),
 		'comms_service_4_image' => array( 'images/communications/installation.jpg', 'Communications, equipment racks' ),
-		'comms_service_5_image' => array( 'images/communications/panel-4.png', 'Communications, equipment room' ),
+		'comms_service_5_image' => array( 'images/communications/facilities-room.jpg', 'Communications, equipment room' ),
 	);
 
 	$ready = true;
@@ -456,4 +457,41 @@ function slc_apply_communications_r07() {
 	slc_replace_saved_image( $id, 'comms_remote_image', 'images/communications/remote.jpg', 'images/communications/remote-river.png', 'Communications, ute and trailer at a river crossing' );
 
 	update_option( 'slc_communications_r07', '1', false );
+}
+
+/**
+ * Remove the SKHD and BHP marks from the Communications Facilities photograph.
+ *
+ * The photograph moves only when that field is empty or still uses the
+ * previous theme file. panel-4.png stays so the earlier pass can still match it.
+ * Runs once.
+ */
+function slc_apply_communications_facilities() {
+	if ( '1' === get_option( 'slc_communications_facilities' ) || ! function_exists( 'slc_replace_saved_image' ) || ! function_exists( 'slc_import_theme_asset' ) ) {
+		return;
+	}
+
+	$file = 'images/communications/facilities-room.jpg';
+	if ( ! is_readable( get_theme_file_path( 'assets/' . $file ) ) ) {
+		return;
+	}
+
+	$page = function_exists( 'slc_communications_page_post' ) ? slc_communications_page_post() : null;
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_image(
+		$page->ID,
+		'comms_service_5_image',
+		array( '', 'images/communications/panel-4.png', 'images/communications/facilities.png' ),
+		$file,
+		'Communications, equipment room'
+	);
+
+	if ( function_exists( 'slc_generate_theme_image_meta' ) ) {
+		slc_generate_theme_image_meta( (int) slc_import_theme_asset( $file, 'Communications, equipment room' ) );
+	}
+
+	update_option( 'slc_communications_facilities', '1', false );
 }

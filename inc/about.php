@@ -14,6 +14,8 @@ add_action( 'acf/init', 'slc_seed_about_images', 40 );
 add_action( 'acf/init', 'slc_apply_about_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_wip_photos', 47 );
 add_action( 'acf/init', 'slc_apply_about_r07', 48 );
+add_action( 'acf/init', 'slc_apply_about_explore_photos', 49 );
+add_action( 'acf/init', 'slc_apply_about_explore_truck', 50 );
 
 /**
  * Whether a page is the About page, not one of its children.
@@ -234,8 +236,8 @@ function slc_about_explore_defaults() {
 			'text'   => __( 'Streamline Connect was established with a clear ambition to build a broader communications infrastructure business. See how that vision has evolved into the business we are today.', 'streamlineconnect' ),
 			'link'   => __( 'Read our story', 'streamlineconnect' ),
 			'url'    => '/about/our-story/',
-			'file'   => 'images/about/explore-1.jpg',
-			'alt'    => __( 'Streamline ute parked in open country at sunset.', 'streamlineconnect' ),
+			'file'   => 'images/about/explore-plough.jpg',
+			'alt'    => __( 'A cable plough and excavators working beside a communications tower.', 'streamlineconnect' ),
 		),
 		array(
 			'kicker' => __( 'Leadership', 'streamlineconnect' ),
@@ -243,8 +245,8 @@ function slc_about_explore_defaults() {
 			'text'   => __( 'Streamline remains founder-led, supported by a leadership team with experience across construction, communications, power, manufacturing and project delivery.', 'streamlineconnect' ),
 			'link'   => __( 'Meet our leadership team', 'streamlineconnect' ),
 			'url'    => '/about/leadership/',
-			'file'   => 'images/about/explore-2.jpg',
-			'alt'    => __( 'Two people walking a site track toward a tower.', 'streamlineconnect' ),
+			'file'   => 'images/about/explore-leaders.jpg',
+			'alt'    => __( 'Tony Farrell and Nick Jenkins in the Streamline workshop.', 'streamlineconnect' ),
 		),
 		array(
 			'kicker' => __( 'How We Deliver', 'streamlineconnect' ),
@@ -252,8 +254,8 @@ function slc_about_explore_defaults() {
 			'text'   => __( 'See how we bring together design, construction, manufacturing, installation and commissioning, with the flexibility to deliver a defined scope or help develop the solution.', 'streamlineconnect' ),
 			'link'   => __( 'See how we deliver', 'streamlineconnect' ),
 			'url'    => '/about/how-we-deliver/',
-			'file'   => 'images/about/explore-3.png',
-			'alt'    => __( 'Crew handling a cable reel from a truck.', 'streamlineconnect' ),
+			'file'   => 'images/about/explore-truck.jpg',
+			'alt'    => __( 'A Streamline MAN truck carrying a communications room on red dirt.', 'streamlineconnect' ),
 		),
 	);
 }
@@ -370,9 +372,9 @@ function slc_seed_about_images() {
 		'about_people_10_image'  => array( 'images/about/bento-10-dusk.jpg', 'About, crew gathered at dusk' ),
 		'about_people_11_image'  => array( 'images/about/bento-11.jpg', 'About, technician under pipework' ),
 		'about_people_12_image'  => array( 'images/about/bento-12.jpg', 'About, construction site' ),
-		'about_explore_1_image'  => array( 'images/about/explore-1.jpg', 'About, how Streamline has grown' ),
-		'about_explore_2_image'  => array( 'images/about/explore-2.jpg', 'About, leadership' ),
-		'about_explore_3_image'  => array( 'images/about/explore-3.png', 'About, how we deliver' ),
+		'about_explore_1_image'  => array( 'images/about/explore-plough.jpg', 'About, cable plough beside a communications tower' ),
+		'about_explore_2_image'  => array( 'images/about/explore-leaders.jpg', 'About, Tony Farrell and Nick Jenkins' ),
+		'about_explore_3_image'  => array( 'images/about/explore-truck.jpg', 'About, MAN truck carrying a communications room' ),
 	);
 
 	$ready = true;
@@ -578,4 +580,77 @@ function slc_apply_about_r07() {
 	}
 
 	update_option( 'slc_about_r07', '1', false );
+}
+
+/**
+ * Put Tony's explore photographs on the About cards.
+ *
+ * A photograph moves only when that field is empty or still uses the
+ * previous theme file. The older files stay, because other pages matched
+ * them. Runs once.
+ */
+function slc_apply_about_explore_photos() {
+	if ( '1' === get_option( 'slc_about_explore_photos' ) || ! function_exists( 'slc_replace_saved_image' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_import_theme_asset' ) ) {
+		return;
+	}
+
+	$files = array(
+		'images/about/explore-plough.jpg',
+		'images/about/explore-leaders.jpg',
+	);
+	foreach ( $files as $file ) {
+		if ( ! is_readable( get_theme_file_path( 'assets/' . $file ) ) ) {
+			return;
+		}
+	}
+
+	$page = get_page_by_path( 'about' );
+	if ( ! $page instanceof WP_Post || wp_get_post_parent_id( $page->ID ) ) {
+		return;
+	}
+
+	$id = $page->ID;
+	slc_replace_saved_image( $id, 'about_explore_1_image', array( '', 'images/about/explore-1.jpg' ), 'images/about/explore-plough.jpg', 'About, cable plough beside a communications tower' );
+	slc_replace_saved_image( $id, 'about_explore_2_image', array( '', 'images/about/explore-2.jpg' ), 'images/about/explore-leaders.jpg', 'About, Tony Farrell and Nick Jenkins' );
+	slc_replace_saved_copy( $id, 'about_explore_1_alt', 'Streamline ute parked in open country at sunset.', 'A cable plough and excavators working beside a communications tower.' );
+	slc_replace_saved_copy( $id, 'about_explore_2_alt', 'Two people walking a site track toward a tower.', 'Tony Farrell and Nick Jenkins in the Streamline workshop.' );
+
+	if ( function_exists( 'slc_generate_theme_image_meta' ) ) {
+		slc_generate_theme_image_meta( (int) slc_import_theme_asset( 'images/about/explore-plough.jpg', 'About, cable plough beside a communications tower' ) );
+		slc_generate_theme_image_meta( (int) slc_import_theme_asset( 'images/about/explore-leaders.jpg', 'About, Tony Farrell and Nick Jenkins' ) );
+	}
+
+	update_option( 'slc_about_explore_photos', '1', false );
+}
+
+/**
+ * Put the MAN truck on the About How We Deliver card.
+ *
+ * The photograph moves only when that field is empty or still uses
+ * explore-3.png. That file stays, because Our Story and Leadership matched it.
+ * Runs once.
+ */
+function slc_apply_about_explore_truck() {
+	if ( '1' === get_option( 'slc_about_explore_truck' ) || ! function_exists( 'slc_replace_saved_image' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_import_theme_asset' ) ) {
+		return;
+	}
+
+	$file = 'images/about/explore-truck.jpg';
+	if ( ! is_readable( get_theme_file_path( 'assets/' . $file ) ) ) {
+		return;
+	}
+
+	$page = get_page_by_path( 'about' );
+	if ( ! $page instanceof WP_Post || wp_get_post_parent_id( $page->ID ) ) {
+		return;
+	}
+
+	slc_replace_saved_image( $page->ID, 'about_explore_3_image', array( '', 'images/about/explore-3.png' ), $file, 'About, MAN truck carrying a communications room' );
+	slc_replace_saved_copy( $page->ID, 'about_explore_3_alt', 'Crew handling a cable reel from a truck.', 'A Streamline MAN truck carrying a communications room on red dirt.' );
+
+	if ( function_exists( 'slc_generate_theme_image_meta' ) ) {
+		slc_generate_theme_image_meta( (int) slc_import_theme_asset( $file, 'About, MAN truck carrying a communications room' ) );
+	}
+
+	update_option( 'slc_about_explore_truck', '1', false );
 }

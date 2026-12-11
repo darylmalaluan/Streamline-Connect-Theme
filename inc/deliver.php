@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'slc_prepare_deliver_page', 1 );
 add_action( 'acf/init', 'slc_seed_deliver_images', 40 );
+add_action( 'acf/init', 'slc_seed_deliver_equipped', 41 );
 add_action( 'acf/init', 'slc_point_deliver_links', 46 );
 
 /**
@@ -220,6 +221,12 @@ function slc_deliver_field_catalog() {
 		$add( 'wysiwyg', "deliver_stage_{$n}_text", "Stage {$n} text", $stage['text'] );
 	}
 
+	$add( 'tab', '', 'Equipped to deliver' );
+	$add( 'wysiwyg', 'deliver_equipped_heading', 'Heading', 'Equipped to deliver,<br>wherever the work<br>takes us', 'inline' );
+	$add( 'wysiwyg', 'deliver_equipped_body', 'Body', 'Streamline has the people, specialist plant and experience to mobilise and deliver infrastructure across metropolitan, regional and remote Australia. From major operating sites to some of the country’s most isolated locations, we understand the planning, logistics and practical challenges involved in getting people, equipment and materials where they’re needed.' );
+	$add( 'image', 'deliver_equipped_image', 'Photograph', '', 'basic', 'Road train of containers and cable reels.' );
+	$add( 'text', 'deliver_equipped_alt', 'Photograph description', 'A Streamline road train carrying containers and cable reels on a red dirt road, with two workers standing nearby.' );
+
 	$add( 'tab', '', 'Deliver enquiry' );
 	$add( 'wysiwyg', 'deliver_enquiry_heading', 'Heading', 'Discuss your project', 'inline' );
 	$add( 'wysiwyg', 'deliver_enquiry_body', 'Body', 'Tell us what you’re planning, where the site is and the programme you’re working on.' );
@@ -269,6 +276,39 @@ function slc_seed_deliver_images() {
 	if ( $ready ) {
 		update_option( 'slc_deliver_images_seeded', '1', false );
 	}
+}
+
+/**
+ * Put the Equipped to deliver photograph into its field when that field is empty.
+ *
+ * Uses the same road-train file as Capabilities. Runs once.
+ */
+function slc_seed_deliver_equipped() {
+	if ( '1' === get_option( 'slc_deliver_equipped' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$page = slc_deliver_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$current = get_field( 'deliver_equipped_image', $page->ID );
+	if ( function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( slc_attachment_id( $current ) ) ) {
+		update_option( 'slc_deliver_equipped', '1', false );
+		return;
+	}
+
+	$id = slc_import_theme_asset( 'images/capabilities/equipped.jpg', 'How We Deliver, road train of containers and cable reels' );
+	if ( ! $id || ! update_field( 'deliver_equipped_image', $id, $page->ID ) ) {
+		return;
+	}
+
+	if ( function_exists( 'slc_generate_theme_image_meta' ) ) {
+		slc_generate_theme_image_meta( $id );
+	}
+
+	update_option( 'slc_deliver_equipped', '1', false );
 }
 
 /**
