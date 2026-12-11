@@ -222,6 +222,22 @@
 	line-height: var(--leading-none);
 }
 
+/* Red mark on a required field, and in the note above the form. */
+.contact-required {
+	color: #c4352d;
+	margin-left: 2px;
+}
+
+/* Note that the red asterisk means a field is required. */
+.contact-required-note {
+	color: var(--grey-700);
+	font-family: var(--font-body);
+	font-size: var(--text-md);
+	font-weight: var(--weight-regular);
+	line-height: var(--leading-body);
+	margin: 0;
+}
+
 .contact-helper {
 	color: var(--grey-700);
 	font-family: var(--font-body);

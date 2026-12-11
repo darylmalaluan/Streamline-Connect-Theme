@@ -16,6 +16,7 @@ add_action( 'acf/init', 'slc_seed_contact_images', 40 );
 add_action( 'acf/init', 'slc_apply_contact_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_contact_intro_photo', 44 );
 add_action( 'acf/init', 'slc_apply_contact_r07', 45 );
+add_action( 'acf/init', 'slc_apply_contact_required', 46 );
 add_action( 'acf/init', 'slc_sync_contact_form', 50 );
 add_filter( 'wpcf7_autop_or_not', 'slc_contact_form_autop', 10, 2 );
 
@@ -202,24 +203,25 @@ function slc_contact_field_catalog() {
 	$add( 'text', 'contact_intro_alt', 'Photograph description', 'A bulldozer secured on a low-loader on a red dirt road.' );
 
 	$add( 'tab', '', 'Form copy' );
-	$add( 'text', 'contact_label_type', 'Enquiry type label', 'Enquiry type (Required)' );
-	$add( 'text', 'contact_label_capability', 'Capability label', 'Capability, solution or product (Optional)' );
-	$add( 'text', 'contact_label_industry', 'Industry label', 'Industry (Optional)' );
-	$add( 'text', 'contact_label_location', 'Site location label', 'Site location (Optional)' );
-	$add( 'text', 'contact_label_timeframe', 'Timeframe label', 'Required timeframe (Optional)' );
-	$add( 'text', 'contact_label_enquiry', 'Enquiry label', 'Your enquiry (Required)' );
+	$add( 'text', 'contact_required_note', 'Required note', 'Fields marked with * are required.' );
+	$add( 'text', 'contact_label_type', 'Enquiry type label', 'Enquiry type' );
+	$add( 'text', 'contact_label_capability', 'Capability label', 'Capability, solution or product' );
+	$add( 'text', 'contact_label_industry', 'Industry label', 'Industry' );
+	$add( 'text', 'contact_label_location', 'Site location label', 'Site location' );
+	$add( 'text', 'contact_label_timeframe', 'Timeframe label', 'Required timeframe' );
+	$add( 'text', 'contact_label_enquiry', 'Enquiry label', 'Your enquiry' );
 	$add( 'text', 'contact_helper_enquiry', 'Enquiry helper', 'Tell us about your project or question, including any requirements or details you already have.' );
 	$add( 'text', 'contact_helper_careers', 'Careers enquiry helper', 'Tell us about the role you’re interested in, your experience and when you’re available.' );
-	$add( 'text', 'contact_label_resume', 'Resume label', 'Attach your resume (Optional)' );
+	$add( 'text', 'contact_label_resume', 'Resume label', 'Attach your resume' );
 	$add( 'text', 'contact_helper_resume', 'Resume helper', 'PDF or Word document, up to 10 MB.' );
 	$add( 'text', 'contact_file_choose', 'Choose file label', 'Choose file' );
 	$add( 'text', 'contact_file_empty', 'No file label', 'No file chosen' );
 	$add( 'text', 'contact_file_remove', 'Remove file label', 'Remove' );
-	$add( 'text', 'contact_label_name', 'Name label', 'Name (Required)' );
-	$add( 'text', 'contact_label_company', 'Company label', 'Company (Optional)' );
-	$add( 'text', 'contact_label_email', 'Email label', 'Email (Required)' );
-	$add( 'text', 'contact_label_phone', 'Phone label', 'Phone (Optional)' );
-	$add( 'text', 'contact_label_privacy', 'Privacy label', 'Privacy consent (Required)' );
+	$add( 'text', 'contact_label_name', 'Name label', 'Name' );
+	$add( 'text', 'contact_label_company', 'Company label', 'Company' );
+	$add( 'text', 'contact_label_email', 'Email label', 'Email' );
+	$add( 'text', 'contact_label_phone', 'Phone label', 'Phone' );
+	$add( 'text', 'contact_label_privacy', 'Privacy label', 'Privacy consent' );
 	$add( 'wysiwyg', 'contact_privacy_text', 'Privacy consent', 'I have read the <a href="/privacy-policy/">Privacy Policy</a> and agree to Streamline Connect using my details to respond to this enquiry.' );
 	$add( 'text', 'contact_submit_label', 'Submit button', 'Send enquiry' );
 	$add( 'text', 'contact_success', 'Success message', 'Thanks for contacting Streamline Connect. Your enquiry has been submitted.' );
@@ -296,23 +298,33 @@ function slc_contact_form_markup() {
 	$capabilities = implode( ' ', array_map( 'slc_contact_form_option', slc_contact_capabilities() ) );
 	$industries   = implode( ' ', array_map( 'slc_contact_form_option', slc_contact_industries() ) );
 
-	$field = function ( $label_key, $label, $control ) {
-		return '<div class="contact-field"><label>' . esc_html( slc_contact_copy( $label_key, $label ) ) . $control . '</label></div>';
+	$label_html = function ( $key, $fallback, $required = false ) {
+		$html = esc_html( slc_contact_copy( $key, $fallback ) );
+		if ( $required ) {
+			$html .= '<span class="contact-required" aria-hidden="true">*</span>';
+		}
+		return '<span>' . $html . '</span>';
+	};
+	$field = function ( $label_key, $label, $control, $required = false ) use ( $label_html ) {
+		return '<div class="contact-field"><label>' . $label_html( $label_key, $label, $required ) . $control . '</label></div>';
 	};
 
-	$markup  = $field( 'contact_label_type', 'Enquiry type (Required)', '[select* enquiry-type id:enquiry-type class:contact-control "Project enquiry" "Careers / Employment" "Supplier enquiry" "General enquiry" "Accounts / Commercial"]' );
+	$note    = esc_html( slc_contact_copy( 'contact_required_note', __( 'Fields marked with * are required.', 'streamlineconnect' ) ) );
+	$note    = preg_replace( '/\*/', '<span class="contact-required" aria-hidden="true">*</span>', $note, 1 );
+	$markup  = '<p class="contact-required-note">' . $note . '</p>';
+	$markup .= $field( 'contact_label_type', 'Enquiry type', '[select* enquiry-type id:enquiry-type class:contact-control "Project enquiry" "Careers / Employment" "Supplier enquiry" "General enquiry" "Accounts / Commercial"]', true );
 	$markup .= '<div class="contact-project" data-contact-project>';
-	$markup .= $field( 'contact_label_capability', 'Capability, solution or product (Optional)', '[select capability id:capability class:contact-control include_blank ' . $capabilities . ']' );
-	$markup .= $field( 'contact_label_industry', 'Industry (Optional)', '[select industry id:industry class:contact-control first_as_label "Select industry." ' . $industries . ']' );
-	$markup .= $field( 'contact_label_location', 'Site location (Optional)', '[text site-location id:site-location class:contact-control placeholder "Suburb, region or project site."]' );
-	$markup .= $field( 'contact_label_timeframe', 'Required timeframe (Optional)', '[text timeframe id:timeframe class:contact-control placeholder "Target commencement or delivery date, if known."]' );
+	$markup .= $field( 'contact_label_capability', 'Capability, solution or product', '[select capability id:capability class:contact-control include_blank ' . $capabilities . ']' );
+	$markup .= $field( 'contact_label_industry', 'Industry', '[select industry id:industry class:contact-control first_as_label "Select industry." ' . $industries . ']' );
+	$markup .= $field( 'contact_label_location', 'Site location', '[text site-location id:site-location class:contact-control placeholder "Suburb, region or project site."]' );
+	$markup .= $field( 'contact_label_timeframe', 'Required timeframe', '[text timeframe id:timeframe class:contact-control placeholder "Target commencement or delivery date, if known."]' );
 	$markup .= '</div>';
-	$markup .= '<div class="contact-field"><label>' . esc_html( slc_contact_copy( 'contact_label_enquiry', 'Your enquiry (Required)' ) );
+	$markup .= '<div class="contact-field"><label>' . $label_html( 'contact_label_enquiry', 'Your enquiry', true );
 	$markup .= '<span class="contact-helper" data-contact-helper="default">' . esc_html( slc_contact_copy( 'contact_helper_enquiry', 'Tell us about your project or question, including any requirements or details you already have.' ) ) . '</span>';
 	$markup .= '<span class="contact-helper" data-contact-helper="careers" hidden>' . esc_html( slc_contact_copy( 'contact_helper_careers', 'Tell us about the role you’re interested in, your experience and when you’re available.' ) ) . '</span>';
 	$markup .= '[textarea* enquiry id:enquiry class:contact-control]</label></div>';
 	$markup .= '<div class="contact-file" data-contact-file hidden>';
-	$markup .= '<label class="contact-label" for="resume">' . esc_html( slc_contact_copy( 'contact_label_resume', 'Attach your resume (Optional)' ) ) . '</label>';
+	$markup .= '<label class="contact-label" for="resume">' . $label_html( 'contact_label_resume', 'Attach your resume' ) . '</label>';
 	$markup .= '<p class="contact-helper">' . esc_html( slc_contact_copy( 'contact_helper_resume', 'PDF or Word document, up to 10 MB.' ) ) . '</p>';
 	$markup .= '<div class="contact-file-row">';
 	$markup .= '<button class="contact-file-choose" type="button" data-contact-choose>' . esc_html( slc_contact_copy( 'contact_file_choose', 'Choose file' ) ) . '</button>';
@@ -322,13 +334,13 @@ function slc_contact_form_markup() {
 	$markup .= '[file resume limit:10485760 filetypes:pdf|doc|docx id:resume class:contact-file-input]';
 	$markup .= '</div>';
 	$markup .= '<div class="contact-pair">';
-	$markup .= $field( 'contact_label_name', 'Name (Required)', '[text* your-name akismet:author autocomplete:name id:your-name class:contact-control]' );
-	$markup .= $field( 'contact_label_company', 'Company (Optional)', '[text company autocomplete:organization id:company class:contact-control]' );
+	$markup .= $field( 'contact_label_name', 'Name', '[text* your-name akismet:author autocomplete:name id:your-name class:contact-control]', true );
+	$markup .= $field( 'contact_label_company', 'Company', '[text* company autocomplete:organization id:company class:contact-control]', true );
 	$markup .= '</div><div class="contact-pair">';
-	$markup .= $field( 'contact_label_email', 'Email (Required)', '[email* your-email akismet:author_email autocomplete:email id:your-email class:contact-control]' );
-	$markup .= $field( 'contact_label_phone', 'Phone (Optional)', '[tel phone autocomplete:tel id:phone class:contact-control]' );
+	$markup .= $field( 'contact_label_email', 'Email', '[email* your-email akismet:author_email autocomplete:email id:your-email class:contact-control]', true );
+	$markup .= $field( 'contact_label_phone', 'Phone', '[tel* phone autocomplete:tel id:phone class:contact-control]', true );
 	$markup .= '</div>';
-	$markup .= '<div class="contact-consent"><p class="contact-label">' . esc_html( slc_contact_copy( 'contact_label_privacy', 'Privacy consent (Required)' ) ) . '</p><label class="contact-check">[acceptance privacy]<span class="contact-check-text">' . $privacy . '</span></label></div>';
+	$markup .= '<div class="contact-consent"><p class="contact-label">' . $label_html( 'contact_label_privacy', 'Privacy consent', true ) . '</p><label class="contact-check">[acceptance privacy]<span class="contact-check-text">' . $privacy . '</span></label></div>';
 	$markup .= '[submit class:btn class:contact-submit "' . esc_attr( slc_contact_copy( 'contact_submit_label', 'Send enquiry' ) ) . '"]';
 
 	return $markup;
@@ -569,4 +581,42 @@ function slc_apply_contact_r07() {
 	slc_replace_saved_image( $id, 'contact_hero_image', 'images/contact/hero.png', 'images/contact/hero-mine.jpg', 'Contact hero, aerial mine with tower and solar' );
 
 	update_option( 'slc_contact_r07', '1', false );
+}
+
+/**
+ * Make Company and Phone required, and drop Optional and Required from the labels.
+ *
+ * A red asterisk marks each required field. The saved label is replaced only
+ * while it still has the previous wording. Runs once.
+ */
+function slc_apply_contact_required() {
+	if ( '1' === get_option( 'slc_contact_required' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_contact_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$id     = $page->ID;
+	$labels = array(
+		array( 'contact_label_type', 'Enquiry type (Required)', 'Enquiry type' ),
+		array( 'contact_label_capability', 'Capability, solution or product (Optional)', 'Capability, solution or product' ),
+		array( 'contact_label_industry', 'Industry (Optional)', 'Industry' ),
+		array( 'contact_label_location', 'Site location (Optional)', 'Site location' ),
+		array( 'contact_label_timeframe', 'Required timeframe (Optional)', 'Required timeframe' ),
+		array( 'contact_label_enquiry', 'Your enquiry (Required)', 'Your enquiry' ),
+		array( 'contact_label_resume', 'Attach your resume (Optional)', 'Attach your resume' ),
+		array( 'contact_label_name', 'Name (Required)', 'Name' ),
+		array( 'contact_label_company', 'Company (Optional)', 'Company' ),
+		array( 'contact_label_email', 'Email (Required)', 'Email' ),
+		array( 'contact_label_phone', 'Phone (Optional)', 'Phone' ),
+		array( 'contact_label_privacy', 'Privacy consent (Required)', 'Privacy consent' ),
+	);
+	foreach ( $labels as $row ) {
+		slc_replace_saved_copy( $id, $row[0], $row[1], $row[2] );
+	}
+
+	update_option( 'slc_contact_required', '1', false );
 }
