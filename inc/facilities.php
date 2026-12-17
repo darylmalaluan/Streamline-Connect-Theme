@@ -13,6 +13,7 @@ add_action( 'init', 'slc_prepare_facilities_page', 25 );
 add_action( 'acf/init', 'slc_seed_facilities_images', 40 );
 add_action( 'acf/init', 'slc_apply_facilities_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_facilities_custom_copy', 44 );
+add_action( 'acf/init', 'slc_apply_facilities_room_links', 45 );
 
 /**
  * The Facilities page, under Products.
@@ -203,7 +204,7 @@ function slc_facilities_card_defaults() {
 			'anchor' => 'site_offices',
 			'text'   => __( 'Practical workspaces configured around your team, equipment and site requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Explore site offices', 'streamlineconnect' ),
-			'url'    => '#site_offices',
+			'url'    => 'https://zeroemissionrooms.com.au/rooms/',
 			'file'   => 'images/facilities/offices.png',
 			'alt'    => __( 'A modular site office with rows of desks and monitors.', 'streamlineconnect' ),
 		),
@@ -212,7 +213,7 @@ function slc_facilities_card_defaults() {
 			'anchor' => 'crib_rooms',
 			'text'   => __( 'Comfortable spaces for meals and breaks, configured to suit crew numbers and site requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Explore crib rooms', 'streamlineconnect' ),
-			'url'    => '#crib_rooms',
+			'url'    => 'https://zeroemissionrooms.com.au/rooms/',
 			'file'   => 'images/facilities/crib.png',
 			'alt'    => __( 'A crib room with tables and chairs.', 'streamlineconnect' ),
 		),
@@ -221,7 +222,7 @@ function slc_facilities_card_defaults() {
 			'anchor' => 'ablution_facilities',
 			'text'   => __( 'Toilet, shower and wash facilities configured to suit workforce numbers and available site services.', 'streamlineconnect' ),
 			'link'   => __( 'Explore ablution facilities', 'streamlineconnect' ),
-			'url'    => '#ablution_facilities',
+			'url'    => 'https://zeroemissionrooms.com.au/rooms/',
 			'file'   => 'images/facilities/ablution.png',
 			'alt'    => __( 'The interior of an ablution block.', 'streamlineconnect' ),
 		),
@@ -230,7 +231,7 @@ function slc_facilities_card_defaults() {
 			'anchor' => 'custom_facilities',
 			'text'   => __( 'Modular facilities configured around specific operational, workforce and site requirements.', 'streamlineconnect' ),
 			'link'   => __( 'Explore custom facilities', 'streamlineconnect' ),
-			'url'    => '#custom_facilities',
+			'url'    => 'https://zeroemissionrooms.com.au/rooms/',
 			'file'   => 'images/facilities/custom.jpg',
 			'alt'    => __( 'A white modular facility with a door and a screened window.', 'streamlineconnect' ),
 		),
@@ -372,4 +373,33 @@ function slc_apply_facilities_custom_copy() {
 	);
 
 	update_option( 'slc_facilities_custom_copy', '1', false );
+}
+
+/**
+ * Point the four facility cards at the Zero Emission Rooms page.
+ *
+ * A saved in-page anchor, or an empty field, is replaced once. A different
+ * saved address is left as the editor set it.
+ */
+function slc_apply_facilities_room_links() {
+	if ( '1' === get_option( 'slc_facilities_room_links' ) || ! function_exists( 'update_field' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_facilities_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	$previous = array( '#site_offices', '#crib_rooms', '#ablution_facilities', '#custom_facilities', '' );
+	foreach ( slc_facilities_card_defaults() as $index => $card ) {
+		slc_replace_saved_copy(
+			$page->ID,
+			'facility_card_' . ( $index + 1 ) . '_url',
+			$previous,
+			$card['url']
+		);
+	}
+
+	update_option( 'slc_facilities_room_links', '1', false );
 }

@@ -105,7 +105,7 @@ We needed offices and amenities that could be deployed without permanent mains p
 							<h3><?php echo wp_kses_post( $card['title'] ); ?></h3>
 							<div><?php echo wp_kses_post( $card['text'] ); ?></div>
 						</div>
-						<a class="text-link text-link--light" href="<?php echo esc_url( $card['url'] ); ?>"><?php echo esc_html( $card['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
+						<a class="text-link text-link--light" href="<?php echo esc_url( $card['url'] ); ?>"<?php echo ( 0 === strpos( $card['url'], 'http' ) && false === strpos( $card['url'], (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $card['link'] ); ?><?php slc_icon( 'arrow-light.svg' ); ?></a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
