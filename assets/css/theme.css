@@ -1063,13 +1063,13 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	}
 
 	.mega-list {
-		gap: 0;
+		gap: var(--space-1);
 	}
 
 	.mega-list a {
 		align-items: flex-start;
-		min-height: var(--touch);
-		padding: var(--space-2) 0;
+		min-height: var(--space-8);
+		padding: var(--space-1) 0;
 	}
 }
 
@@ -1142,7 +1142,7 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 .mega-list {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-3);
+	gap: var(--space-1);
 }
 
 /* One child link in the Capabilities menu. */
@@ -1153,7 +1153,7 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	font-weight: var(--weight-semibold);
 	gap: var(--space-3);
 	letter-spacing: var(--track-tight);
-	min-height: var(--touch);
+	min-height: var(--space-8);
 	text-decoration: none;
 }
 
