@@ -342,6 +342,21 @@
 .project-gallery-grid li {
 	background: #e7e7eb;
 	overflow: hidden;
+	position: relative;
+}
+
+/* Opens a project photograph over the page. */
+.project-photo-open {
+	appearance: none;
+	background: none;
+	border: 0;
+	display: block;
+	height: 100%;
+	inset: 0;
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	width: 100%;
 }
 
 .project-feature-media {
@@ -428,5 +443,113 @@
 		flex: 0 0 auto;
 		width: auto;
 	}
+}
+
+/* The page stays still while a project photograph is open. */
+html.project-lightbox-open {
+	overflow: hidden;
+}
+
+/* Full photograph over the same navy scrim as the About lightbox. The close fades across a full second. */
+.project-lightbox {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	height: 100%;
+	justify-content: center;
+	margin: 0;
+	max-height: none;
+	max-width: none;
+	opacity: 0;
+	overflow: hidden;
+	padding: var(--space-12);
+	transition: display 1s allow-discrete, opacity 1s cubic-bezier(0.45, 0, 0.55, 1), overlay 1s allow-discrete;
+	width: 100%;
+}
+
+.project-lightbox[open] {
+	display: flex;
+	opacity: 1;
+	transition: display var(--duration) allow-discrete, opacity var(--duration) var(--ease), overlay var(--duration) allow-discrete;
+}
+
+@starting-style {
+	.project-lightbox[open] {
+		opacity: 0;
+	}
+}
+
+/* Navy scrim behind the opened photograph. */
+.project-lightbox::backdrop {
+	background: var(--overlay);
+	opacity: 0;
+	transition: display 1s allow-discrete, opacity 1s cubic-bezier(0.45, 0, 0.55, 1), overlay 1s allow-discrete;
+}
+
+.project-lightbox[open]::backdrop {
+	opacity: 1;
+	transition: display var(--duration) allow-discrete, opacity var(--duration) var(--ease), overlay var(--duration) allow-discrete;
+}
+
+@starting-style {
+	.project-lightbox[open]::backdrop {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-lightbox,
+	.project-lightbox[open],
+	.project-lightbox::backdrop,
+	.project-lightbox[open]::backdrop {
+		transition: none;
+	}
+
+	@starting-style {
+		.project-lightbox[open],
+		.project-lightbox[open]::backdrop {
+			opacity: 1;
+		}
+	}
+}
+
+/* White mat around the opened photograph. */
+.project-lightbox-frame {
+	background: var(--white);
+	max-height: calc(100vh - (var(--space-12) * 2));
+	max-width: calc(100vw - (var(--space-12) * 2));
+	padding: 10px;
+	position: relative;
+}
+
+/* X at the top-right corner of the white mat. */
+.project-lightbox-close {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	display: flex;
+	height: var(--touch);
+	justify-content: center;
+	padding: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+	transform: translate(100%, -100%);
+	width: var(--touch);
+}
+
+.project-lightbox-close .icon {
+	height: 20px;
+	width: 20px;
+}
+
+/* The opened photograph, inset by the white mat. */
+.project-lightbox-photo {
+	display: block;
+	height: auto;
+	max-height: calc(100vh - (var(--space-12) * 2) - 20px);
+	max-width: calc(100vw - (var(--space-12) * 2) - 20px);
+	object-fit: contain;
+	width: auto;
 }
 

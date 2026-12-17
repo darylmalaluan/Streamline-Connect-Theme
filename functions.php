@@ -459,6 +459,17 @@ function slc_assets() {
 		);
 	}
 
+	if ( is_singular( 'project' ) ) {
+		$project_lightbox_js = get_theme_file_path( 'assets/js/project-lightbox.js' );
+		wp_enqueue_script(
+			'slc-project-lightbox',
+			get_theme_file_uri( 'assets/js/project-lightbox.js' ),
+			array(),
+			file_exists( $project_lightbox_js ) ? (string) filemtime( $project_lightbox_js ) : '1.0.0',
+			true
+		);
+	}
+
 	$contact_view = is_page( 'contact' ) || is_page_template( 'page-contact.php' );
 	$thanks_view  = is_page( 'thank-you' ) || is_page_template( 'page-thank-you.php' );
 	if ( $contact_view || $thanks_view ) {

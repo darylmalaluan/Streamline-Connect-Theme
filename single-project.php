@@ -71,16 +71,7 @@ while ( have_posts() ) :
 		<div class="wrap">
 			<div class="project-feature-media" data-reveal="fade">
 				<?php if ( $slc_feature ) : ?>
-					<?php
-					echo wp_get_attachment_image(
-						$slc_feature,
-						'full',
-						false,
-						array(
-							'alt' => slc_plain( 'case_feature_alt', get_the_title() ),
-						)
-					);
-					?>
+					<button class="project-photo-open" type="button" data-full="<?php echo esc_url( (string) wp_get_attachment_image_url( $slc_feature, 'full' ) ); ?>" aria-haspopup="dialog" aria-controls="project_lightbox"><?php echo wp_get_attachment_image( $slc_feature, 'full', false, array( 'alt' => slc_plain( 'case_feature_alt', get_the_title() ) ) ); ?></button>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -104,7 +95,7 @@ while ( have_posts() ) :
 					<?php $slc_gallery = slc_attachment_id( slc_raw( $image['field'] ) ); ?>
 					<li>
 						<?php if ( $slc_gallery && slc_attachment_exists( $slc_gallery ) ) : ?>
-							<?php echo wp_get_attachment_image( $slc_gallery, 'large', false, array( 'alt' => $image['alt'] ) ); ?>
+							<button class="project-photo-open" type="button" data-full="<?php echo esc_url( (string) wp_get_attachment_image_url( $slc_gallery, 'full' ) ); ?>" aria-haspopup="dialog" aria-controls="project_lightbox"><?php echo wp_get_attachment_image( $slc_gallery, 'large', false, array( 'alt' => $image['alt'] ) ); ?></button>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
@@ -147,6 +138,13 @@ while ( have_posts() ) :
 			</div>
 		</section>
 	<?php endif; ?>
+	<!-- Opened project photograph. -->
+	<dialog class="project-lightbox" id="project_lightbox">
+		<div class="project-lightbox-frame">
+			<button class="project-lightbox-close" type="button" aria-label="<?php esc_attr_e( 'Close', 'streamlineconnect' ); ?>"><?php slc_icon( 'close.svg' ); ?></button>
+			<img class="project-lightbox-photo" alt="">
+		</div>
+	</dialog>
 </main>
 	<?php
 endwhile;
