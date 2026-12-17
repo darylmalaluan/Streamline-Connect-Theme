@@ -153,10 +153,6 @@
 	text-align: start;
 }
 
-.about-shot-open:focus-visible {
-	outline-offset: calc(-1 * var(--focus-offset));
-}
-
 .about-shot img {
 	display: block;
 	height: 100%;

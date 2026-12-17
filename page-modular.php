@@ -137,11 +137,11 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 	<section class="section section--grey modular-project" aria-labelledby="modular_projects">
 		<div class="wrap">
 			<div class="section-intro" data-reveal>
-				<h2 class="section-heading" id="modular_projects" tabindex="-1"><?php echo slc_inline( 'modular_projects_heading', __( 'Modular projects', 'streamlineconnect' ) ); ?></h2>
+				<h2 class="section-heading" id="modular_projects" tabindex="-1"><?php echo slc_inline( 'modular_projects_heading', __( 'Modular Projects', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'modular_projects_intro', __( 'Explore the modular infrastructure Streamline has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects( true ); ?>
+		<?php slc_the_featured_projects( true, 'Modular Infrastructure' ); ?>
 		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'modular_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'modular_projects_bar', __( 'Explore our projects.', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 

@@ -327,6 +327,20 @@ ul, ol {
 	outline-offset: var(--focus-offset);
 }
 
+/* Buttons and links do not show the orange focus ring. */
+a:focus,
+a:focus-visible,
+button:focus,
+button:focus-visible,
+input[type="button"]:focus,
+input[type="button"]:focus-visible,
+input[type="reset"]:focus,
+input[type="reset"]:focus-visible,
+input[type="submit"]:focus,
+input[type="submit"]:focus-visible {
+	outline: none;
+}
+
 /* Skip link. It sits off screen until it receives focus. */
 .skip-link {
 	background: var(--white);
@@ -468,13 +482,10 @@ ul, ol {
 	color: var(--white);
 }
 
-.section-heading:focus {
-	outline: none;
-}
-
+/* A heading reached by a jump does not show the orange focus ring. */
+.section-heading:focus,
 .section-heading:focus-visible {
-	outline: var(--focus-width) solid var(--orange-500);
-	outline-offset: var(--focus-offset-lg);
+	outline: none;
 }
 
 
@@ -1305,11 +1316,6 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	width: 28px;
 }
 
-.hero-bars button:focus-visible {
-	outline: 2px solid var(--white);
-	outline-offset: 2px;
-}
-
 .hero-bars button::after {
 	background: rgb(255 255 255 / 45%);
 	content: "";
@@ -1340,6 +1346,14 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	position: relative;
 	width: min(var(--content), calc(100% - (var(--gutter) * 2)));
 	z-index: var(--z-base);
+}
+
+/* Phone breadcrumb. Smaller type, with room before the headline. */
+@media (max-width: 767px) {
+	.hero-body > [class$="-crumb"] {
+		font-size: var(--text-2xs);
+		margin-bottom: var(--space-4);
+	}
 }
 
 /* Hero headline column and the On this page panel. */
@@ -1641,11 +1655,6 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 		min-height: 440px;
 		padding: var(--space-6);
 	}
-}
-
-.capabilities .deliver-card:focus-visible {
-	outline: var(--focus-width) solid var(--orange-500);
-	outline-offset: var(--focus-offset);
 }
 
 /* Photograph filling the card. */
@@ -2144,6 +2153,20 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 
 /* HOME-FIGMA-UPDATE: Space before the projects bar sits after the last full-width row. */
 .projects .project:last-of-type {
+	margin-bottom: var(--section);
+}
+
+/* Notice when a Related projects section has no featured projects. */
+.project-notice {
+	color: var(--navy-900);
+	font-size: var(--text-lg);
+	line-height: var(--leading-body);
+	margin: 0;
+	padding-inline: max(var(--gutter), calc((100% - var(--content)) / 2));
+}
+
+/* Space before the bar on Home, where that bar has no top margin. */
+.projects .project-notice {
 	margin-bottom: var(--section);
 }
 
@@ -2903,6 +2926,10 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 @media (max-width: 1023px) {
 	.legal {
 		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.legal:has(> a:nth-of-type(3):not(:last-child)) {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 

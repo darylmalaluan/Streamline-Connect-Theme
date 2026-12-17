@@ -120,7 +120,7 @@ We needed offices and amenities that could be deployed without permanent mains p
 				<div><?php echo slc_rich( 'facility_projects_intro', __( 'Streamline’s Zero Emission offices, crib rooms and ablution blocks supported crews installing a major wireless network at a Pilbara mine site. Powered by integrated solar and battery systems, they provided the project team with offices and amenities without separate diesel generators.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects( true ); ?>
+		<?php slc_the_featured_projects( true, 'Modular Infrastructure' ); ?>
 		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'facility_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'facility_projects_bar', __( 'Explore projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 

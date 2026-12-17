@@ -869,22 +869,91 @@ function slc_project_public_text( $post_id, $key ) {
 }
 
 /**
- * Published projects marked featured, newest first.
+ * Comparable capability label. Ampersands and encoded names match.
  *
- * @return array<int, array<string, mixed>>
+ * @param string $name Capability name.
+ * @return string
  */
-function slc_featured_projects() {
-	$posts = get_posts(
+function slc_featured_capability_key( $name ) {
+	$key = html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
+	$key = str_replace( '&', 'and', $key );
+	$key = strtolower( $key );
+	$key = preg_replace( '/[^a-z0-9]+/', ' ', $key );
+
+	return trim( (string) $key );
+}
+
+/**
+ * Capability term used to limit a Related projects section.
+ *
+ * @param string $capability Capability name.
+ * @return WP_Term|null
+ */
+function slc_featured_capability_term( $capability ) {
+	if ( ! is_string( $capability ) || '' === trim( $capability ) || ! taxonomy_exists( 'capability' ) ) {
+		return null;
+	}
+
+	$name = trim( $capability );
+	$term = get_term_by( 'slug', sanitize_title( $name ), 'capability' );
+	if ( $term instanceof WP_Term ) {
+		return $term;
+	}
+
+	$wanted = slc_featured_capability_key( $name );
+	$terms  = get_terms(
 		array(
-			'post_type'      => 'project',
-			'post_status'    => 'publish',
-			'posts_per_page' => -1,
-			'meta_key'       => 'case_featured',
-			'meta_value'     => '1',
-			'orderby'        => 'date',
-			'order'          => 'DESC',
+			'taxonomy'   => 'capability',
+			'hide_empty' => false,
 		)
 	);
+	if ( ! is_array( $terms ) ) {
+		return null;
+	}
+	foreach ( $terms as $candidate ) {
+		if ( $candidate instanceof WP_Term && slc_featured_capability_key( $candidate->name ) === $wanted ) {
+			return $candidate;
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Published projects marked featured, newest first.
+ *
+ * An empty capability keeps every featured project. A named capability
+ * keeps featured projects ticked with that Capability.
+ *
+ * @param string $capability Capability name. Empty skips the filter.
+ * @return array<int, array<string, mixed>>
+ */
+function slc_featured_projects( $capability = '' ) {
+	$args = array(
+		'post_type'      => 'project',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'meta_key'       => 'case_featured',
+		'meta_value'     => '1',
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+	);
+
+	if ( is_string( $capability ) && '' !== trim( $capability ) ) {
+		$term = slc_featured_capability_term( $capability );
+		if ( ! $term instanceof WP_Term ) {
+			return array();
+		}
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => 'capability',
+				'field'    => 'term_id',
+				'terms'    => array( (int) $term->term_id ),
+			),
+		);
+	}
+
+	$posts = get_posts( $args );
 
 	$rows = array();
 	foreach ( $posts as $project ) {
@@ -953,10 +1022,21 @@ function slc_featured_projects() {
 /**
  * Related-project rows for the pages that share that section.
  *
- * @param bool $reveal Add the home scroll reveal.
+ * @param bool   $reveal     Add the scroll reveal.
+ * @param string $capability Limit to this Capability. Empty keeps every featured project.
  */
-function slc_the_featured_projects( $reveal = false ) {
-	foreach ( slc_featured_projects() as $project_index => $project ) {
+function slc_the_featured_projects( $reveal = false, $capability = '' ) {
+	$projects = slc_featured_projects( $capability );
+	if ( ! $projects ) {
+		$reveal_attr = $reveal ? ' data-reveal style="--i:2"' : '';
+		// Shown when this page has no featured projects for its capability.
+		?>
+		<p class="project-notice" role="status"<?php echo $reveal_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e( 'No projects available.', 'streamlineconnect' ); ?></p>
+		<?php
+		return;
+	}
+
+	foreach ( $projects as $project_index => $project ) {
 		$reveal_attr = $reveal ? ' data-reveal style="--i:' . esc_attr( (string) ( $project_index + 2 ) ) . '"' : '';
 		?>
 		<article class="project"<?php echo $reveal_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>

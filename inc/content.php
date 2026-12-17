@@ -1221,6 +1221,7 @@ add_action( 'acf/init', 'slc_seed_home_images', 40 );
 add_action( 'acf/init', 'slc_migrate_home_overlays', 41 );
 add_action( 'acf/init', 'slc_apply_home_wip_frame', 42 );
 add_action( 'acf/init', 'slc_apply_home_hero_carousel', 48 );
+add_action( 'acf/init', 'slc_apply_home_projects_heading', 49 );
 
 /**
  * Point the saved Home hero at the first carousel photograph.
@@ -1257,6 +1258,26 @@ function slc_apply_home_hero_carousel() {
 		'Two technicians on a lift working at the top of a communications tower.'
 	);
 	update_option( 'slc_home_hero_carousel', '1', false );
+}
+
+/**
+ * Match the Home projects heading to its hero link.
+ *
+ * Drops a trailing full stop only while the heading still says
+ * Related projects. Runs once.
+ */
+function slc_apply_home_projects_heading() {
+	if ( '1' === get_option( 'slc_home_projects_heading' ) || ! function_exists( 'slc_replace_saved_copy' ) || ! function_exists( 'slc_home_page_id' ) ) {
+		return;
+	}
+
+	$home = slc_home_page_id();
+	if ( ! $home ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $home, 'projects_heading', 'Related projects.', 'Related projects' );
+	update_option( 'slc_home_projects_heading', '1', false );
 }
 
 /**

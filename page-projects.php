@@ -44,15 +44,21 @@ get_header();
 	<section class="section" aria-labelledby="project_case_studies">
 		<div class="wrap">
 			<h2 class="section-heading" id="project_case_studies" data-reveal tabindex="-1"><?php echo slc_inline( 'projects_list_heading', __( 'Our Projects', 'streamlineconnect' ) ); ?></h2>
+			<?php $slc_active = slc_requested_project_filter(); ?>
 			<div class="project-filters" data-project-filters data-reveal style="--i:1" role="group" aria-label="<?php esc_attr_e( 'Project filters', 'streamlineconnect' ); ?>">
 				<?php foreach ( slc_project_filters() as $slc_filter => $slc_label ) : ?>
-					<button class="project-filter<?php echo 'all' === $slc_filter ? ' is-selected' : ''; ?>" type="button" data-project-filter="<?php echo esc_attr( $slc_filter ); ?>" aria-pressed="<?php echo 'all' === $slc_filter ? 'true' : 'false'; ?>"><?php echo esc_html( slc_plain( $slc_label[0], $slc_label[1] ) ); ?></button>
+					<button class="project-filter<?php echo $slc_active === $slc_filter ? ' is-selected' : ''; ?>" type="button" data-project-filter="<?php echo esc_attr( $slc_filter ); ?>" aria-pressed="<?php echo $slc_active === $slc_filter ? 'true' : 'false'; ?>"><?php echo esc_html( slc_plain( $slc_label[0], $slc_label[1] ) ); ?></button>
 				<?php endforeach; ?>
 			</div>
-			<?php $slc_cards = slc_project_listing_cards(); ?>
+			<?php
+			$slc_cards   = slc_project_listing_cards();
+			$slc_visible = 0;
+			?>
 			<div class="project-grid" data-reveal="fade" style="--i:2">
 				<?php foreach ( $slc_cards as $card ) : ?>
-					<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>" data-project-capabilities="<?php echo esc_attr( implode( '|', $card['filters'] ) ); ?>">
+					<?php $slc_show = 'all' === $slc_active || in_array( $slc_active, $card['filters'], true ); ?>
+					<?php if ( $slc_show ) { $slc_visible++; } ?>
+					<a class="project-card" href="<?php echo esc_url( $card['url'] ); ?>" data-project-capabilities="<?php echo esc_attr( implode( '|', $card['filters'] ) ); ?>"<?php echo $slc_show ? '' : ' hidden'; ?>>
 						<div class="project-card-media">
 							<?php if ( $card['image'] ) : ?>
 								<?php echo wp_get_attachment_image( $card['image'], 'large', false, array( 'alt' => $card['alt'] ) ); ?>
@@ -77,7 +83,7 @@ get_header();
 						<span class="project-card-action"><span class="bar-link"><?php echo esc_html( slc_plain( 'projects_view_label', __( 'View project', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></span></span>
 					</a>
 				<?php endforeach; ?>
-				<p class="project-empty" id="project_empty" data-project-empty role="status"<?php echo $slc_cards ? ' hidden' : ''; ?>><?php esc_html_e( 'No projects available.', 'streamlineconnect' ); ?></p>
+				<p class="project-empty" id="project_empty" data-project-empty role="status"<?php echo $slc_visible ? ' hidden' : ''; ?>><?php esc_html_e( 'No projects available.', 'streamlineconnect' ); ?></p>
 			</div>
 		</div>
 	</section>

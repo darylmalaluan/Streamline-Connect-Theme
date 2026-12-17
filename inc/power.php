@@ -13,6 +13,7 @@ add_action( 'init', 'slc_prepare_power_page', 25 );
 add_action( 'acf/init', 'slc_seed_power_images', 40 );
 add_action( 'acf/init', 'slc_apply_power_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_power_r07', 44 );
+add_action( 'acf/init', 'slc_apply_power_projects_heading', 45 );
 
 /**
  * The Power and Energy page, under Capabilities.
@@ -234,7 +235,7 @@ function slc_power_field_catalog() {
 	}
 
 	$add( 'tab', '', 'Power project' );
-	$add( 'wysiwyg', 'power_projects_heading', 'Heading', 'Related projects', 'inline' );
+	$add( 'wysiwyg', 'power_projects_heading', 'Heading', 'Power Projects', 'inline' );
 	$add( 'wysiwyg', 'power_projects_intro', 'Intro', 'Explore Streamline’s electrical, renewable energy and remote power projects. See how our teams install power systems around the equipment, site services and operating conditions they need to support.' );
 	$add( 'image', 'power_project_image', 'Photograph' );
 	$add( 'text', 'power_project_alt', 'Photograph description', 'Zero Emission Rooms at a remote site in warm evening light.' );
@@ -408,4 +409,24 @@ function slc_apply_power_r07() {
 	slc_replace_saved_image( $id, 'power_service_4_image', 'images/power/zer.jpg', 'images/power/zer-compound.jpg', 'Power and Energy, Zero Emission Rooms on a gravel pad' );
 
 	update_option( 'slc_power_r07', '1', false );
+}
+
+/**
+ * Match the Related projects heading to the hero link that jumps there.
+ *
+ * Replaces the heading only while it is still empty or still says
+ * Related projects. Runs once.
+ */
+function slc_apply_power_projects_heading() {
+	if ( '1' === get_option( 'slc_power_projects_heading' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_power_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $page->ID, 'power_projects_heading', array( '', 'Related projects' ), 'Power Projects' );
+	update_option( 'slc_power_projects_heading', '1', false );
 }

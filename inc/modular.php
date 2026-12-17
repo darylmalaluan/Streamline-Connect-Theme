@@ -13,6 +13,8 @@ add_action( 'init', 'slc_prepare_modular_page', 25 );
 add_action( 'acf/init', 'slc_seed_modular_images', 40 );
 add_action( 'acf/init', 'slc_apply_modular_wip_frame', 43 );
 add_action( 'acf/init', 'slc_apply_modular_r07', 44 );
+add_action( 'acf/init', 'slc_apply_modular_projects_heading', 45 );
+add_action( 'acf/init', 'slc_apply_modular_projects_nav', 46 );
 
 /**
  * The Modular Infrastructure page, under Capabilities.
@@ -129,7 +131,7 @@ Customers can inspect their solution and participate in Factory Acceptance Testi
 	$add( 'text', 'modular_embleton_url', 'Link', '/about/how-we-deliver/', 'basic', 'Path or full URL.' );
 
 	$add( 'tab', '', 'Modular projects' );
-	$add( 'wysiwyg', 'modular_projects_heading', 'Heading', 'Modular projects', 'inline' );
+	$add( 'wysiwyg', 'modular_projects_heading', 'Heading', 'Modular Projects', 'inline' );
 	$add( 'wysiwyg', 'modular_projects_intro', 'Intro', 'Explore the modular infrastructure Streamline has delivered for remote operations and critical infrastructure. See the customer requirement, the solution we developed, how it was manufactured and integrated, and how the completed facility was delivered and installed on site.' );
 	$add( 'image', 'modular_project_image', 'Photograph' );
 	$add( 'text', 'modular_project_alt', 'Photograph description', 'Zero Emission Rooms lined along a red-dirt track at sunset.' );
@@ -501,4 +503,44 @@ function slc_apply_modular_r07() {
 	slc_replace_saved_image( $id, 'modular_panel_5_image', 'images/modular/panel-4.jpg', 'images/modular/custom-solar.jpg', 'Modular Infrastructure, Zero Emission Room with rooftop solar' );
 
 	update_option( 'slc_modular_r07', '1', false );
+}
+
+/**
+ * Use Related projects for the Modular section heading.
+ *
+ * Replaces the heading only while it is still empty or still says
+ * Modular projects. Runs once.
+ */
+function slc_apply_modular_projects_heading() {
+	if ( '1' === get_option( 'slc_modular_projects_heading' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_modular_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $page->ID, 'modular_projects_heading', array( '', 'Modular projects' ), 'Related projects' );
+	update_option( 'slc_modular_projects_heading', '1', false );
+}
+
+/**
+ * Match the projects heading to the Modular Projects hero link.
+ *
+ * Replaces the heading only while it still says Related projects or
+ * Modular projects. Runs once.
+ */
+function slc_apply_modular_projects_nav() {
+	if ( '1' === get_option( 'slc_modular_projects_nav' ) || ! function_exists( 'slc_replace_saved_copy' ) ) {
+		return;
+	}
+
+	$page = slc_modular_page_post();
+	if ( ! $page instanceof WP_Post ) {
+		return;
+	}
+
+	slc_replace_saved_copy( $page->ID, 'modular_projects_heading', array( 'Related projects', 'Modular projects' ), 'Modular Projects' );
+	update_option( 'slc_modular_projects_nav', '1', false );
 }

@@ -98,11 +98,11 @@ get_header();
 	<section class="section section--grey power-projects" aria-labelledby="related_projects">
 		<div class="wrap">
 			<div class="section-intro" data-reveal>
-				<h2 class="section-heading" id="related_projects" tabindex="-1"><?php echo slc_inline( 'power_projects_heading', __( 'Related projects', 'streamlineconnect' ) ); ?></h2>
+				<h2 class="section-heading" id="related_projects" tabindex="-1"><?php echo slc_inline( 'power_projects_heading', __( 'Power Projects', 'streamlineconnect' ) ); ?></h2>
 				<div><?php echo slc_rich( 'power_projects_intro', __( 'Explore Streamline’s electrical, renewable energy and remote power projects. See how our teams install power systems around the equipment, site services and operating conditions they need to support.', 'streamlineconnect' ) ); ?></div>
 			</div>
 		</div>
-		<?php slc_the_featured_projects( true ); ?>
+		<?php slc_the_featured_projects( true, 'Power & Energy' ); ?>
 		<div class="section-bar" data-reveal style="--i:1"><a class="bar-link" href="<?php echo esc_url( slc_href( 'power_projects_url', slc_url( '/projects/' ) ) ); ?>"><?php echo esc_html( slc_plain( 'power_projects_bar', __( 'View our projects', 'streamlineconnect' ) ) ); ?><?php slc_icon( 'plus-orange.svg' ); ?></a></div>
 	</section>
 

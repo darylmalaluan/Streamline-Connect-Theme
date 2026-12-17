@@ -102,6 +102,7 @@
 	gap: var(--space-6);
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin-top: var(--space-16);
+	position: relative;
 }
 
 @media (max-width: 1023px) {
@@ -123,6 +124,13 @@
 	grid-column: 1 / -1;
 	line-height: var(--leading-body);
 	margin: 0;
+	transition: opacity var(--duration) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-empty {
+		transition: none;
+	}
 }
 
 .project-empty[hidden] {
@@ -137,6 +145,27 @@
 	flex-direction: column;
 	min-width: 0;
 	text-decoration: none;
+	transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-card {
+		transition: none;
+	}
+}
+
+/* Card or notice held clear while a filter change fades it. */
+.project-card.is-leaving,
+.project-card.is-entering,
+.project-empty.is-leaving,
+.project-empty.is-entering {
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Leaving card stays above the card that is moving into its place. */
+.project-card.is-leaving {
+	z-index: 1;
 }
 
 .project-card-media {

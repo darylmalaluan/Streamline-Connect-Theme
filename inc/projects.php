@@ -196,9 +196,27 @@ function slc_seed_projects_image() {
 }
 
 /**
- * Filter chips for the Projects listing, in frame order.
+ * Filter requested in the projects URL, or all projects.
  *
- * @return array<string, array{0: string, 1: string}>
+ * @return string
+ */
+function slc_requested_project_filter() {
+	$raw = filter_input( INPUT_GET, 'project-filter', FILTER_UNSAFE_RAW );
+	if ( ! is_string( $raw ) || '' === $raw ) {
+		return 'all';
+	}
+
+	$key = strtolower( sanitize_text_field( wp_unslash( $raw ) ) );
+	$key = trim( (string) preg_replace( '/[^a-z0-9]+/', ' ', $key ) );
+	$filters = slc_project_filters();
+
+	return isset( $filters[ $key ] ) ? $key : 'all';
+}
+
+/**
+ * Filter chips for the projects listing.
+ *
+ * @return array<string, array<int, string>>
  */
 function slc_project_filters() {
 	return array(

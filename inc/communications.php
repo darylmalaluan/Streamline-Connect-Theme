@@ -139,7 +139,7 @@ function slc_communications_jump_defaults() {
 		),
 		array(
 			'label' => __( 'Communications Projects', 'streamlineconnect' ),
-			'url'   => slc_url( '/projects/' ),
+			'url'   => add_query_arg( 'project-filter', 'communications-infrastructure', slc_url( '/projects/' ) ) . '#project_case_studies',
 		),
 		array(
 			'label' => __( 'How We Deliver', 'streamlineconnect' ),
