@@ -129,9 +129,12 @@ function slc_project_listing_cards() {
 	$cards = array();
 
 	foreach ( slc_project_posts() as $project ) {
-		$image_id = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( 'case_image_1', $project->ID ) ) : 0;
+		$image_id = function_exists( 'slc_attachment_id' ) ? slc_attachment_id( get_field( 'case_feature_image', $project->ID ) ) : 0;
 		$image    = ( $image_id && function_exists( 'slc_attachment_exists' ) && slc_attachment_exists( $image_id ) ) ? $image_id : 0;
-		$alt      = slc_project_card_text( $project->ID, 'case_image_1_alt' );
+		$alt      = function_exists( 'slc_project_public_text' ) ? slc_project_public_text( $project->ID, 'case_feature_alt' ) : '';
+		if ( '' === $alt && $image ) {
+			$alt = trim( (string) get_post_meta( $image, '_wp_attachment_image_alt', true ) );
+		}
 		if ( '' === $alt ) {
 			$alt = get_the_title( $project );
 		}
