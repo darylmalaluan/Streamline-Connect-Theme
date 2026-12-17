@@ -440,7 +440,7 @@ function slc_about_menu() {
 				'links'   => array(
 					array(
 						'label' => __( 'Team capabilities', 'streamlineconnect' ),
-						'url'   => slc_url( '/about/leadership/#leadership_team_heading' ),
+						'url'   => slc_url( '/about/leadership/#directors' ),
 					),
 				),
 			),
@@ -490,6 +490,30 @@ function slc_point_about_menu_deliver() {
 	update_option( 'slc_about_menu_deliver', '1', false );
 }
 add_action( 'acf/init', 'slc_point_about_menu_deliver', 47 );
+
+/**
+ * Point Team capabilities at the Directors section.
+ *
+ * Replaces a saved link only while it still uses the missing heading. Runs once.
+ */
+function slc_point_about_menu_team() {
+	if ( '1' === get_option( 'slc_about_menu_team' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+
+	$settings = function_exists( 'slc_settings_post_id' ) ? slc_settings_post_id() : 0;
+	if ( ! $settings ) {
+		return;
+	}
+
+	$menu = (string) get_post_meta( $settings, 'menu_about_2_link_1_url', true );
+	if ( false !== strpos( $menu, '#leadership_team_heading' ) ) {
+		update_field( 'menu_about_2_link_1_url', str_replace( '#leadership_team_heading', '#directors', $menu ), $settings );
+	}
+
+	update_option( 'slc_about_menu_team', '1', false );
+}
+add_action( 'acf/init', 'slc_point_about_menu_team', 48 );
 
 /**
  * One mega menu panel. A static panel stays in the page flow on the Products index.
