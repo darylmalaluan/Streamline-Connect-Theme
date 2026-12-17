@@ -1356,6 +1356,13 @@ body:not(.home) .site-header, .site-header.is-menu-open, .site-header.is-mega-op
 	}
 }
 
+/* Home hero stripes. On a phone they sit clear of the headline. */
+@media (max-width: 767px) {
+	.hero-mark {
+		margin-bottom: var(--space-4);
+	}
+}
+
 /* Hero headline column and the On this page panel. */
 .hero-copy {
 	align-items: flex-end;
