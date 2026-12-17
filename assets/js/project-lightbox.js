@@ -10,12 +10,22 @@
 		return;
 	}
 
-	function openPhoto(button) {
-		var tile = button.querySelector("img");
-		if (!tile) {
+	function revealPhoto(mine) {
+		if (mine !== token) {
 			return;
 		}
-		photo.src = button.getAttribute("data-full") || tile.currentSrc || tile.getAttribute("src") || "";
+		photo.classList.remove("is-loading");
+	}
+
+	function openPhoto(button) {
+		var tile = button.querySelector("img");
+		var next = tile ? (button.getAttribute("data-full") || tile.currentSrc || tile.getAttribute("src") || "") : "";
+		if (!tile || !next) {
+			return;
+		}
+		token += 1;
+		var mine = token;
+		photo.classList.add("is-loading");
 		photo.alt = tile.alt || "";
 		if (tile.getAttribute("width")) {
 			photo.setAttribute("width", tile.getAttribute("width"));
@@ -24,8 +34,30 @@
 			photo.setAttribute("height", tile.getAttribute("height"));
 		}
 		last = button;
-		token += 1;
-		dialog.showModal();
+		photo.src = next;
+		function whenReady() {
+			if (mine !== token) {
+				return;
+			}
+			if (photo.currentSrc === next && photo.naturalWidth) {
+				revealPhoto(mine);
+				return;
+			}
+			photo.addEventListener("load", function onLoad() {
+				photo.removeEventListener("load", onLoad);
+				revealPhoto(mine);
+			});
+		}
+		if (photo.currentSrc === next && photo.complete && photo.naturalWidth) {
+			revealPhoto(mine);
+		} else if (photo.decode) {
+			photo.decode().then(whenReady).catch(whenReady);
+		} else {
+			whenReady();
+		}
+		if (!dialog.open) {
+			dialog.showModal();
+		}
 		document.documentElement.classList.add("project-lightbox-open");
 	}
 

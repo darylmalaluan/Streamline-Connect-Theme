@@ -4,17 +4,28 @@
 	var close = dialog && dialog.querySelector(".about-lightbox-close");
 	var buttons = Array.prototype.slice.call(document.querySelectorAll(".about-shot-open"));
 	var last = null;
+	var token = 0;
 
 	if (!dialog || !photo || !buttons.length) {
 		return;
 	}
 
-	function openPhoto(button) {
-		var tile = button.querySelector("img");
-		if (!tile) {
+	function revealPhoto(mine) {
+		if (mine !== token) {
 			return;
 		}
-		photo.src = tile.getAttribute("src") || "";
+		photo.classList.remove("is-loading");
+	}
+
+	function openPhoto(button) {
+		var tile = button.querySelector("img");
+		var next = tile ? (tile.currentSrc || tile.getAttribute("src") || "") : "";
+		if (!tile || !next) {
+			return;
+		}
+		token += 1;
+		var mine = token;
+		photo.classList.add("is-loading");
 		photo.alt = tile.alt || "";
 		if (tile.getAttribute("width")) {
 			photo.setAttribute("width", tile.getAttribute("width"));
@@ -23,7 +34,30 @@
 			photo.setAttribute("height", tile.getAttribute("height"));
 		}
 		last = button;
-		dialog.showModal();
+		photo.src = next;
+		function whenReady() {
+			if (mine !== token) {
+				return;
+			}
+			if (photo.currentSrc === next && photo.naturalWidth) {
+				revealPhoto(mine);
+				return;
+			}
+			photo.addEventListener("load", function onLoad() {
+				photo.removeEventListener("load", onLoad);
+				revealPhoto(mine);
+			});
+		}
+		if (photo.currentSrc === next && photo.complete && photo.naturalWidth) {
+			revealPhoto(mine);
+		} else if (photo.decode) {
+			photo.decode().then(whenReady).catch(whenReady);
+		} else {
+			whenReady();
+		}
+		if (!dialog.open) {
+			dialog.showModal();
+		}
 		document.documentElement.classList.add("about-lightbox-open");
 	}
 
@@ -71,11 +105,14 @@
 
 	dialog.addEventListener("close", function () {
 		var wait = fadeMs();
+		var mine = token;
 		if (last) {
 			last.focus({ preventScroll: true });
 		}
 		if (!wait) {
-			releasePhoto();
+			if (mine === token) {
+				releasePhoto();
+			}
 			return;
 		}
 		var done = false;
@@ -85,6 +122,9 @@
 			}
 			done = true;
 			dialog.removeEventListener("transitionend", onEnd);
+			if (mine !== token) {
+				return;
+			}
 			releasePhoto();
 		}
 		function onEnd(event) {

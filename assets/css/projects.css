@@ -550,6 +550,20 @@ html.project-lightbox-open {
 	max-height: calc(100vh - (var(--space-12) * 2) - 20px);
 	max-width: calc(100vw - (var(--space-12) * 2) - 20px);
 	object-fit: contain;
+	opacity: 1;
+	transition: opacity var(--duration) var(--ease);
 	width: auto;
+}
+
+/* The previous photograph stays hidden until the next one is ready. */
+.project-lightbox-photo.is-loading {
+	opacity: 0;
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-lightbox-photo {
+		transition: none;
+	}
 }
 

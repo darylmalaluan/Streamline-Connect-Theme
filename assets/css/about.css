@@ -343,7 +343,21 @@ html.about-lightbox-open {
 	max-height: calc(100vh - (var(--space-12) * 2) - 20px);
 	max-width: calc(100vw - (var(--space-12) * 2) - 20px);
 	object-fit: contain;
+	opacity: 1;
+	transition: opacity var(--duration) var(--ease);
 	width: auto;
+}
+
+/* The previous photograph stays hidden until the next one is ready. */
+.about-lightbox-photo.is-loading {
+	opacity: 0;
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.about-lightbox-photo {
+		transition: none;
+	}
 }
 
 /* Two-up tiles share one shape, so a shorter photograph does not leave a gap. */
