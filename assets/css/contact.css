@@ -410,7 +410,7 @@
 	pointer-events: none;
 	position: absolute;
 	right: var(--space-6);
-	top: calc(50% - 8px);
+	top: calc((54px - 16px) / 2);
 	visibility: visible;
 	width: 16px;
 }
