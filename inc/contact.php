@@ -341,7 +341,8 @@ function slc_contact_form_markup() {
 	$markup .= $field( 'contact_label_phone', 'Phone', '[tel* phone autocomplete:tel id:phone class:contact-control]', true );
 	$markup .= '</div>';
 	$markup .= '<div class="contact-consent"><p class="contact-label">' . $label_html( 'contact_label_privacy', 'Privacy consent', true ) . '</p><label class="contact-check">[acceptance privacy]<span class="contact-check-text">' . $privacy . '</span></label></div>';
-	$markup .= '[submit class:btn class:contact-submit "' . esc_attr( slc_contact_copy( 'contact_submit_label', 'Send enquiry' ) ) . '"]';
+	$markup .= '<span class="contact-submit-wrap">[submit class:btn class:contact-submit "' . esc_attr( slc_contact_copy( 'contact_submit_label', 'Send enquiry' ) ) . '"]';
+	$markup .= '<p class="contact-sending-note" data-contact-sending role="status" hidden>' . esc_html( slc_contact_copy( 'contact_sending_resume', 'Please wait while we upload your resume and attach it to this enquiry.' ) ) . '</p></span>';
 
 	return $markup;
 }

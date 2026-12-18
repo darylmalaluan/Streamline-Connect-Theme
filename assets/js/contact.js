@@ -138,7 +138,19 @@
 		}
 		submit.value = on ? "Sending…" : submitLabel;
 		submit.disabled = on;
+		submit.classList.toggle("is-sending", on);
 		submit.setAttribute("aria-busy", on ? "true" : "false");
+		syncSendingNote(on);
+	}
+
+	function syncSendingNote(on) {
+		var note = form.querySelector("[data-contact-sending]");
+		if (!note) {
+			return;
+		}
+		var careers = typeField && typeField.value === "Careers / Employment";
+		var hasFile = fileInput && fileInput.files && fileInput.files[0];
+		note.hidden = !(on && careers && hasFile);
 	}
 
 	function formEvent(event) {
