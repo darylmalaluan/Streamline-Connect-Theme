@@ -122,6 +122,7 @@
 	updateEnquiryType();
 
 	var submit = form.querySelector(".contact-submit");
+	var submitLabel = submit ? submit.value : "Send enquiry";
 
 	function syncSubmit() {
 		if (!submit) {
@@ -131,14 +132,57 @@
 		submit.classList.toggle("is-inactive", !privacy || !privacy.checked);
 	}
 
+	function setSending(on) {
+		if (!submit) {
+			return;
+		}
+		submit.value = on ? "Sending…" : submitLabel;
+		submit.disabled = on;
+		submit.setAttribute("aria-busy", on ? "true" : "false");
+	}
+
+	function formEvent(event) {
+		return form.contains(event.target);
+	}
+
 	form.addEventListener("change", syncSubmit);
+	document.addEventListener("wpcf7beforesubmit", function (event) {
+		if (!formEvent(event)) {
+			return;
+		}
+		setSending(true);
+	});
+	document.addEventListener("wpcf7submit", function (event) {
+		if (!formEvent(event)) {
+			return;
+		}
+		if (form.getAttribute("data-status") === "sent") {
+			return;
+		}
+		setSending(false);
+		syncSubmit();
+	});
+	new MutationObserver(function () {
+		var status = form.getAttribute("data-status");
+		if (status === "submitting") {
+			setSending(true);
+			return;
+		}
+		if (status === "invalid" || status === "unaccepted" || status === "spam" || status === "aborted" || status === "failed") {
+			setSending(false);
+			syncSubmit();
+		}
+	}).observe(form, { attributes: true, attributeFilter: ["data-status"] });
 	document.addEventListener("wpcf7reset", function () {
 		clearFile();
 		updateEnquiryType();
+		if (form.getAttribute("data-status") !== "sent") {
+			setSending(false);
+		}
 		syncSubmit();
 	});
 	document.addEventListener("wpcf7mailsent", function (event) {
-		if (!form.contains(event.target)) {
+		if (!formEvent(event)) {
 			return;
 		}
 		var next = form.getAttribute("data-thank-you");
