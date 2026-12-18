@@ -397,7 +397,8 @@ function slc_sync_contact_form() {
 			'flamingo_subject: "[enquiry-type] from [your-name]"',
 		)
 	);
-	$hash     = md5( $markup . wp_json_encode( $messages ) . $settings );
+	$attachments = '[resume]';
+	$hash        = md5( $markup . wp_json_encode( $messages ) . $settings . $attachments );
 	if ( get_option( 'slc_contact_form_hash' ) === $hash ) {
 		return;
 	}
@@ -422,6 +423,7 @@ function slc_sync_contact_form() {
 	$mail['subject']            = '[enquiry-type] from [your-name]';
 	$mail['additional_headers'] = 'Reply-To: [your-name] <[your-email]>';
 	$mail['body']               = "Enquiry type: [enquiry-type]\nCapability, solution or product: [capability]\nIndustry: [industry]\nSite location: [site-location]\nRequired timeframe: [timeframe]\n\nEnquiry:\n[enquiry]\n\nResume: [resume]\n\nName: [your-name]\nCompany: [company]\nEmail: [your-email]\nPhone: [phone]";
+	$mail['attachments']        = $attachments;
 	$mail['exclude_blank']      = true;
 
 	$stored = $form->prop( 'messages' );
