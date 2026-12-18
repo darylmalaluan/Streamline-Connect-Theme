@@ -398,7 +398,8 @@ function slc_sync_contact_form() {
 		)
 	);
 	$attachments = '[resume]';
-	$hash        = md5( $markup . wp_json_encode( $messages ) . $settings . $attachments );
+	$body        = "Enquiry type: [enquiry-type]\nCapability, solution or product: [capability]\nIndustry: [industry]\nSite location: [site-location]\nRequired timeframe: [timeframe]\n\nEnquiry:\n[enquiry]\n\nResume: [resume] (see attached file)\n\nName: [your-name]\nCompany: [company]\nEmail: [your-email]\nPhone: [phone]";
+	$hash        = md5( $markup . wp_json_encode( $messages ) . $settings . $attachments . $body );
 	if ( get_option( 'slc_contact_form_hash' ) === $hash ) {
 		return;
 	}
@@ -422,7 +423,7 @@ function slc_sync_contact_form() {
 	$mail['sender']             = '[_site_title] <[_site_admin_email]>';
 	$mail['subject']            = '[enquiry-type] from [your-name]';
 	$mail['additional_headers'] = 'Reply-To: [your-name] <[your-email]>';
-	$mail['body']               = "Enquiry type: [enquiry-type]\nCapability, solution or product: [capability]\nIndustry: [industry]\nSite location: [site-location]\nRequired timeframe: [timeframe]\n\nEnquiry:\n[enquiry]\n\nResume: [resume]\n\nName: [your-name]\nCompany: [company]\nEmail: [your-email]\nPhone: [phone]";
+	$mail['body']               = $body;
 	$mail['attachments']        = $attachments;
 	$mail['exclude_blank']      = true;
 
